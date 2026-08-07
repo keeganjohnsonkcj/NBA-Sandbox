@@ -1,6 +1,4 @@
-You are working on:
-
-`/Users/keegan/Downloads/NBA Sandbox`
+You are working on the **NBA Sandbox** repository root (this project).
 
 This project is **NBA Sandbox / Redraft Lab: 2020**, a 2020-only, Top 3-only counterfactual NBA analysis lab.
 

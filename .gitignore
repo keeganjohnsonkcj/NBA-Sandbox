@@ -9,6 +9,11 @@ __pycache__/
 .coverage
 htmlcov/
 
+# Secrets / local env (never commit)
+.env
+.env.*
+!.env.example
+
 # Local release zip (rebuild with tools/build_release.py)
 redraft-lab-2020-demo.zip
 
