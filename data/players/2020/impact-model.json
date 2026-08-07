@@ -1,0 +1,374 @@
+{
+  "year": 2020,
+  "model_version": "player_impact_model_v1",
+  "description": "Static model inputs for the 2020 curated board. These are internal, hand-authored scores and tier labels used by the transparent directional heuristic win-delta overlay and the 2025 League Fallout Dashboard. They are not sourced statistics and must not be presented as historical facts.",
+  "horizon": "2020-21 through 2024-25",
+  "verification_status": "internal-model-assumptions",
+  "scales": {
+    "impact_tier": "A = franchise-defining outcome, B = high-end starter / borderline star, C = rotation-to-starter, D = did not stick",
+    "rookie_year_impact": "high | moderate | low — how much the player moved the needle in 2020-21",
+    "five_year_outcome_tier": "Plain-language label for where the player landed by 2024-25",
+    "second_contract_status": "max-rookie-extension | large-extension | mid-extension | modest-re-signing | questioned-re-signing | no-second-contract",
+    "current_league_value_status": "How the league appeared to value the player around 2024-25",
+    "scores": "0-10 hand-authored ratings for creation, shooting, defense, and stylistic identity",
+    "franchise_identity_value": "0-10 — how much this player would define a franchise's public identity",
+    "peak_win_impact": "0-8 estimated peak single-season win contribution before team fit adjustments"
+  },
+  "language_policy": "Descriptive and directional. No claims about titles that did not happen, no invented transactions, and no 'would definitely' certainty. Every numeric score remains an internal model assumption even when award/contract context is informed by coverage.",
+  "players": [
+    {
+      "player_id": "anthony-edwards",
+      "impact_tier": "A",
+      "rookie_year_impact": "high",
+      "five_year_outcome_tier": "franchise-cornerstone",
+      "second_contract_status": "max-rookie-extension",
+      "current_league_value_status": "top-tier-perimeter-star",
+      "scores": {
+        "creation": 8,
+        "shooting": 8,
+        "defense": 6,
+        "identity": 9
+      },
+      "franchise_identity_value": 9,
+      "peak_win_impact": 7,
+      "why_this_mattered": "Minnesota's swing at athletic shot-creation became the franchise's lead scorer and the face of its first deep playoff run in two decades.",
+      "five_year_note": "All-Star and All-NBA recognition, a rookie-scale max extension, and a 2024 conference finals appearance as the primary scorer.",
+      "sources": [
+        "basketball-reference-2020-draft",
+        "nba-com-coverage",
+        "espn-retrospectives"
+      ],
+      "verified": false
+    },
+    {
+      "player_id": "james-wiseman",
+      "impact_tier": "D",
+      "rookie_year_impact": "low",
+      "five_year_outcome_tier": "did-not-stick",
+      "second_contract_status": "no-second-contract",
+      "current_league_value_status": "out-of-rotation",
+      "scores": {
+        "creation": 2,
+        "shooting": 2,
+        "defense": 3,
+        "identity": 2
+      },
+      "franchise_identity_value": 2,
+      "peak_win_impact": 0,
+      "why_this_mattered": "The highest-profile miss at the top of the class. Golden State spent a top-two pick during a contention window and got almost no on-court return from it.",
+      "five_year_note": "Injuries and an unstable role in Golden State, then a move away from the drafting team and a further reduced role. No meaningful second contract.",
+      "sources": [
+        "basketball-reference-2020-draft",
+        "the-ringer-retrospectives",
+        "espn-retrospectives"
+      ],
+      "verified": false
+    },
+    {
+      "player_id": "lamelo-ball",
+      "impact_tier": "B",
+      "rookie_year_impact": "high",
+      "five_year_outcome_tier": "high-usage-star-with-availability-risk",
+      "second_contract_status": "max-rookie-extension",
+      "current_league_value_status": "polarizing-max-guard",
+      "scores": {
+        "creation": 9,
+        "shooting": 7,
+        "defense": 3,
+        "identity": 8
+      },
+      "franchise_identity_value": 8,
+      "peak_win_impact": 5,
+      "why_this_mattered": "Charlotte's offensive hub and brand centerpiece. Rookie of the Year and an All-Star by year two, but availability kept the wins from following the highlights.",
+      "five_year_note": "A max rookie extension paired with heavy missed time. The talent is unquestioned; the team-level payoff has stayed thin.",
+      "sources": [
+        "basketball-reference-2020-draft",
+        "nba-com-coverage",
+        "team-beat-coverage"
+      ],
+      "verified": false
+    },
+    {
+      "player_id": "patrick-williams",
+      "impact_tier": "C",
+      "rookie_year_impact": "low",
+      "five_year_outcome_tier": "inconsistent-starter",
+      "second_contract_status": "questioned-re-signing",
+      "current_league_value_status": "contract-widely-questioned",
+      "scores": {
+        "creation": 3,
+        "shooting": 5,
+        "defense": 6,
+        "identity": 3
+      },
+      "franchise_identity_value": 3,
+      "peak_win_impact": 1,
+      "why_this_mattered": "A tools-and-defense bet at four that never found an offensive gear. Chicago paid him anyway, which made him a recurring example in value-per-pick retrospectives.",
+      "five_year_note": "Defensive versatility without scoring growth, then a long re-signing that drew heavy criticism.",
+      "sources": [
+        "basketball-reference-2020-draft",
+        "team-beat-coverage",
+        "the-ringer-retrospectives"
+      ],
+      "verified": false
+    },
+    {
+      "player_id": "isaac-okoro",
+      "impact_tier": "C",
+      "rookie_year_impact": "low",
+      "five_year_outcome_tier": "defensive-role-wing",
+      "second_contract_status": "modest-re-signing",
+      "current_league_value_status": "useful-but-replaceable",
+      "scores": {
+        "creation": 2,
+        "shooting": 5,
+        "defense": 8,
+        "identity": 3
+      },
+      "franchise_identity_value": 3,
+      "peak_win_impact": 1,
+      "why_this_mattered": "Cleveland drafted defensive reliability at five while creation went later. The pick worked as a role player and stalled as a value proposition.",
+      "five_year_note": "Point-of-attack defense with slow offensive growth, then a modest market-rate re-signing.",
+      "sources": [
+        "basketball-reference-2020-draft",
+        "team-beat-coverage"
+      ],
+      "verified": false
+    },
+    {
+      "player_id": "onyeka-okongwu",
+      "impact_tier": "C",
+      "rookie_year_impact": "low",
+      "five_year_outcome_tier": "quality-starting-big",
+      "second_contract_status": "mid-extension",
+      "current_league_value_status": "solid-value-contract",
+      "scores": {
+        "creation": 3,
+        "shooting": 4,
+        "defense": 7,
+        "identity": 4
+      },
+      "franchise_identity_value": 4,
+      "peak_win_impact": 2,
+      "why_this_mattered": "Spent years behind an incumbent center before inheriting the job. A patient, quietly positive outcome rather than a headline one.",
+      "five_year_note": "Backup-to-starter arc in Atlanta on a team-friendly extension.",
+      "sources": [
+        "basketball-reference-2020-draft",
+        "team-beat-coverage"
+      ],
+      "verified": false
+    },
+    {
+      "player_id": "killian-hayes",
+      "impact_tier": "D",
+      "rookie_year_impact": "low",
+      "five_year_outcome_tier": "out-of-league",
+      "second_contract_status": "no-second-contract",
+      "current_league_value_status": "no-nba-role",
+      "scores": {
+        "creation": 5,
+        "shooting": 2,
+        "defense": 5,
+        "identity": 2
+      },
+      "franchise_identity_value": 2,
+      "peak_win_impact": 0,
+      "why_this_mattered": "A lead-guard bet at seven that never produced NBA-level scoring efficiency. One of the clearest reasons the 2020 lottery reads badly in hindsight.",
+      "five_year_note": "Developmental reps in Detroit, no second contract, and no NBA roster spot by the end of the horizon.",
+      "sources": [
+        "basketball-reference-2020-draft",
+        "espn-retrospectives"
+      ],
+      "verified": false
+    },
+    {
+      "player_id": "obi-toppin",
+      "impact_tier": "C",
+      "rookie_year_impact": "low",
+      "five_year_outcome_tier": "bench-energy-four",
+      "second_contract_status": "mid-extension",
+      "current_league_value_status": "useful-rotation-piece",
+      "scores": {
+        "creation": 3,
+        "shooting": 5,
+        "defense": 3,
+        "identity": 3
+      },
+      "franchise_identity_value": 3,
+      "peak_win_impact": 1,
+      "why_this_mattered": "Blocked in New York, then a productive rotation finisher elsewhere. A reminder that fit, not just talent, decides what a lottery pick becomes.",
+      "five_year_note": "Limited minutes behind an incumbent, then a change of scenery and a mid-sized re-signing as a bench scorer.",
+      "sources": [
+        "basketball-reference-2020-draft",
+        "team-beat-coverage"
+      ],
+      "verified": false
+    },
+    {
+      "player_id": "deni-avdija",
+      "impact_tier": "B",
+      "rookie_year_impact": "low",
+      "five_year_outcome_tier": "breakout-starting-forward",
+      "second_contract_status": "mid-extension",
+      "current_league_value_status": "clear-positive-value-contract",
+      "scores": {
+        "creation": 6,
+        "shooting": 6,
+        "defense": 7,
+        "identity": 5
+      },
+      "franchise_identity_value": 5,
+      "peak_win_impact": 3,
+      "why_this_mattered": "A slow-burn connector who kept adding skills and became one of the class's better contracts after a change of scenery.",
+      "five_year_note": "Steady multi-year growth into a starting point-forward role on a favorable extension.",
+      "sources": [
+        "basketball-reference-2020-draft",
+        "team-beat-coverage",
+        "the-ringer-retrospectives"
+      ],
+      "verified": false
+    },
+    {
+      "player_id": "devin-vassell",
+      "impact_tier": "B",
+      "rookie_year_impact": "low",
+      "five_year_outcome_tier": "quality-starter",
+      "second_contract_status": "large-extension",
+      "current_league_value_status": "solid-starter-money",
+      "scores": {
+        "creation": 6,
+        "shooting": 7,
+        "defense": 6,
+        "identity": 4
+      },
+      "franchise_identity_value": 4,
+      "peak_win_impact": 3,
+      "why_this_mattered": "The class's steadiest wing development story: shooting and size grew into real shot creation without ever demanding the offense.",
+      "five_year_note": "Expanded from spot-up wing to starting-caliber scorer, paid on a large extension.",
+      "sources": [
+        "basketball-reference-2020-draft",
+        "team-beat-coverage"
+      ],
+      "verified": false
+    },
+    {
+      "player_id": "tyrese-haliburton",
+      "impact_tier": "A",
+      "rookie_year_impact": "high",
+      "five_year_outcome_tier": "franchise-cornerstone",
+      "second_contract_status": "max-rookie-extension",
+      "current_league_value_status": "top-tier-lead-guard",
+      "scores": {
+        "creation": 9,
+        "shooting": 8,
+        "defense": 5,
+        "identity": 9
+      },
+      "franchise_identity_value": 9,
+      "peak_win_impact": 7,
+      "why_this_mattered": "The single largest value miss in the class. Eleven teams passed on a lead guard who became an All-NBA offensive engine and carried a franchise to the league's biggest stage.",
+      "five_year_note": "All-Rookie in Sacramento, a trade to Indiana, multiple All-Star selections, All-NBA recognition, and a max extension.",
+      "sources": [
+        "basketball-reference-2020-draft",
+        "nba-com-coverage",
+        "the-ringer-retrospectives",
+        "yahoo-sports-coverage"
+      ],
+      "verified": false
+    },
+    {
+      "player_id": "aaron-nesmith",
+      "impact_tier": "C",
+      "rookie_year_impact": "low",
+      "five_year_outcome_tier": "playoff-rotation-wing",
+      "second_contract_status": "mid-extension",
+      "current_league_value_status": "valuable-role-player",
+      "scores": {
+        "creation": 3,
+        "shooting": 7,
+        "defense": 7,
+        "identity": 4
+      },
+      "franchise_identity_value": 4,
+      "peak_win_impact": 2,
+      "why_this_mattered": "Went nowhere in his first stop and became a genuinely important playoff wing in his second. Role clarity did the work.",
+      "five_year_note": "Minimal early impact, then a change of scenery into a starting two-way wing role on a reasonable extension.",
+      "sources": [
+        "basketball-reference-2020-draft",
+        "team-beat-coverage"
+      ],
+      "verified": false
+    },
+    {
+      "player_id": "cole-anthony",
+      "impact_tier": "C",
+      "rookie_year_impact": "moderate",
+      "five_year_outcome_tier": "bench-scoring-guard",
+      "second_contract_status": "mid-extension",
+      "current_league_value_status": "role-narrowing",
+      "scores": {
+        "creation": 6,
+        "shooting": 5,
+        "defense": 3,
+        "identity": 3
+      },
+      "franchise_identity_value": 3,
+      "peak_win_impact": 1,
+      "why_this_mattered": "Early volume in a rebuild made him look like a starter; the role narrowed as the roster around him got better.",
+      "five_year_note": "Productive bench creation on a mid-sized extension, with a shrinking share of the offense.",
+      "sources": [
+        "basketball-reference-2020-draft",
+        "team-beat-coverage"
+      ],
+      "verified": false
+    },
+    {
+      "player_id": "tyrese-maxey",
+      "impact_tier": "A",
+      "rookie_year_impact": "moderate",
+      "five_year_outcome_tier": "all-star-starter",
+      "second_contract_status": "max-rookie-extension",
+      "current_league_value_status": "franchise-guard",
+      "scores": {
+        "creation": 8,
+        "shooting": 8,
+        "defense": 4,
+        "identity": 7
+      },
+      "franchise_identity_value": 7,
+      "peak_win_impact": 5,
+      "why_this_mattered": "Twenty picks of value. A speed-and-shooting guard who grew into an All-Star primary option and got paid like one.",
+      "five_year_note": "Year-over-year scoring and playmaking growth into All-Star and Most Improved recognition, then a max extension.",
+      "sources": [
+        "basketball-reference-2020-draft",
+        "nba-com-coverage",
+        "espn-retrospectives"
+      ],
+      "verified": false
+    },
+    {
+      "player_id": "desmond-bane",
+      "impact_tier": "B",
+      "rookie_year_impact": "moderate",
+      "five_year_outcome_tier": "high-end-starter",
+      "second_contract_status": "large-extension",
+      "current_league_value_status": "premium-trade-asset",
+      "scores": {
+        "creation": 6,
+        "shooting": 9,
+        "defense": 6,
+        "identity": 6
+      },
+      "franchise_identity_value": 6,
+      "peak_win_impact": 4,
+      "why_this_mattered": "A late-first shooter who turned into a starting-caliber scorer and, eventually, the kind of asset a rebuilding team trades for a package of picks.",
+      "five_year_note": "Rapid rise into a high-volume shooting and secondary-creation role, a large extension, and real trade value at the end of the horizon.",
+      "sources": [
+        "basketball-reference-2020-draft",
+        "the-ringer-retrospectives",
+        "yahoo-sports-coverage"
+      ],
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "year": 2020,
+  "description": "Actual 2020 NBA Draft outcomes for picks 1–14 (historical fact layer).",
+  "verification_status": "baseline-source-backed",
+  "picks": [
+    {
+      "pick_number": 1,
+      "team_id": "minnesota-timberwolves",
+      "team_name": "Minnesota Timberwolves",
+      "player_id": "anthony-edwards",
+      "player_name": "Anthony Edwards",
+      "verified": true,
+      "source_notes": "Source-backed baseline fact: NBA.com 2020 Draft results and Basketball-Reference 2020 NBA Draft, accessed 2026-07-30; RealGM cross-check."
+    },
+    {
+      "pick_number": 2,
+      "team_id": "golden-state-warriors",
+      "team_name": "Golden State Warriors",
+      "player_id": "james-wiseman",
+      "player_name": "James Wiseman",
+      "verified": true,
+      "source_notes": "Source-backed baseline fact: NBA.com 2020 Draft results and Basketball-Reference 2020 NBA Draft, accessed 2026-07-30; RealGM cross-check."
+    },
+    {
+      "pick_number": 3,
+      "team_id": "charlotte-hornets",
+      "team_name": "Charlotte Hornets",
+      "player_id": "lamelo-ball",
+      "player_name": "LaMelo Ball",
+      "verified": true,
+      "source_notes": "Source-backed baseline fact: NBA.com 2020 Draft results and Basketball-Reference 2020 NBA Draft, accessed 2026-07-30; RealGM cross-check."
+    },
+    {
+      "pick_number": 4,
+      "team_id": "chicago-bulls",
+      "team_name": "Chicago Bulls",
+      "player_id": "patrick-williams",
+      "player_name": "Patrick Williams",
+      "verified": true,
+      "source_notes": "Source-backed baseline fact: NBA.com 2020 Draft results and Basketball-Reference 2020 NBA Draft, accessed 2026-07-30; RealGM cross-check."
+    },
+    {
+      "pick_number": 5,
+      "team_id": "cleveland-cavaliers",
+      "team_name": "Cleveland Cavaliers",
+      "player_id": "isaac-okoro",
+      "player_name": "Isaac Okoro",
+      "verified": true,
+      "source_notes": "Source-backed baseline fact: NBA.com 2020 Draft results and Basketball-Reference 2020 NBA Draft, accessed 2026-07-30; RealGM cross-check."
+    },
+    {
+      "pick_number": 6,
+      "team_id": "atlanta-hawks",
+      "team_name": "Atlanta Hawks",
+      "player_id": "onyeka-okongwu",
+      "player_name": "Onyeka Okongwu",
+      "verified": true,
+      "source_notes": "Source-backed baseline fact: NBA.com 2020 Draft results and Basketball-Reference 2020 NBA Draft, accessed 2026-07-30; RealGM cross-check."
+    },
+    {
+      "pick_number": 7,
+      "team_id": "detroit-pistons",
+      "team_name": "Detroit Pistons",
+      "player_id": "killian-hayes",
+      "player_name": "Killian Hayes",
+      "verified": true,
+      "source_notes": "Source-backed baseline fact: NBA.com 2020 Draft results and Basketball-Reference 2020 NBA Draft, accessed 2026-07-30; RealGM cross-check."
+    },
+    {
+      "pick_number": 8,
+      "team_id": "new-york-knicks",
+      "team_name": "New York Knicks",
+      "player_id": "obi-toppin",
+      "player_name": "Obi Toppin",
+      "verified": true,
+      "source_notes": "Source-backed baseline fact: NBA.com 2020 Draft results and Basketball-Reference 2020 NBA Draft, accessed 2026-07-30; RealGM cross-check."
+    },
+    {
+      "pick_number": 9,
+      "team_id": "washington-wizards",
+      "team_name": "Washington Wizards",
+      "player_id": "deni-avdija",
+      "player_name": "Deni Avdija",
+      "verified": true,
+      "source_notes": "Source-backed baseline fact: NBA.com 2020 Draft results and Basketball-Reference 2020 NBA Draft, accessed 2026-07-30; RealGM cross-check."
+    },
+    {
+      "pick_number": 10,
+      "team_id": "phoenix-suns",
+      "team_name": "Phoenix Suns",
+      "player_id": "jalen-smith",
+      "player_name": "Jalen Smith",
+      "verified": true,
+      "source_notes": "Source-backed baseline fact: NBA.com 2020 Draft results and Basketball-Reference 2020 NBA Draft, accessed 2026-07-30; RealGM cross-check."
+    },
+    {
+      "pick_number": 11,
+      "team_id": "san-antonio-spurs",
+      "team_name": "San Antonio Spurs",
+      "player_id": "devin-vassell",
+      "player_name": "Devin Vassell",
+      "verified": true,
+      "source_notes": "Source-backed baseline fact: NBA.com 2020 Draft results and Basketball-Reference 2020 NBA Draft, accessed 2026-07-30; RealGM cross-check."
+    },
+    {
+      "pick_number": 12,
+      "team_id": "sacramento-kings",
+      "team_name": "Sacramento Kings",
+      "player_id": "tyrese-haliburton",
+      "player_name": "Tyrese Haliburton",
+      "verified": true,
+      "source_notes": "Source-backed baseline fact: NBA.com 2020 Draft results and Basketball-Reference 2020 NBA Draft, accessed 2026-07-30; RealGM cross-check."
+    },
+    {
+      "pick_number": 13,
+      "team_id": "new-orleans-pelicans",
+      "team_name": "New Orleans Pelicans",
+      "player_id": "kira-lewis-jr",
+      "player_name": "Kira Lewis Jr.",
+      "verified": true,
+      "source_notes": "Source-backed baseline fact: NBA.com 2020 Draft results and Basketball-Reference 2020 NBA Draft, accessed 2026-07-30; RealGM cross-check."
+    },
+    {
+      "pick_number": 14,
+      "team_id": "boston-celtics",
+      "team_name": "Boston Celtics",
+      "player_id": "aaron-nesmith",
+      "player_name": "Aaron Nesmith",
+      "verified": true,
+      "source_notes": "Source-backed baseline fact: Boston selected Aaron Nesmith at pick 14 (Memphis pick conveyance). NBA.com 2020 Draft results and Basketball-Reference 2020 NBA Draft, accessed 2026-07-30; RealGM cross-check."
+    }
+  ]
+}

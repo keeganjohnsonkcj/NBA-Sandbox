@@ -1,0 +1,469 @@
+{
+  "accessed_date": "2026-07-30",
+  "knowledge_layer_pass": {
+    "id": "v1",
+    "reviewed_date": "2026-08-04",
+    "summary": "Authoring-time trust pass: baseline draft/standings/franchise facts remain source-backed; impact scores, fit tags, identity shifts, win deltas, and displacement judgments stay labeled as internal model assumptions."
+  },
+  "basketball_brain_pass": {
+    "id": "v1",
+    "reviewed_date": "2026-08-04",
+    "summary": "Structured player archetypes and team environments feed a deterministic fit explanation layer. Role profiles remain internal model assumptions; team environments are mixed fact+assumption. No new win math."
+  },
+  "verification_policy": {
+    "verified_true_means": "A reviewed static input whose listed verified_fields are historical or otherwise source-backed facts, with a clear source trail in this registry. It does not certify alternate-timeline claims.",
+    "verified_false_means": "The dataset (or row) contains internal model assumptions, interpretive summaries, or mixed fact+judgment fields that must not be presented as sourced historical fact.",
+    "runtime_rule": "App and export read static local JSON only. Source review happens at authoring time; no live fetches.",
+    "model_inputs_rule": "Player impact scores, fit tags, franchise identity shifts, win deltas, displacement value judgments, archetypes, and Basketball Brain fit explanations are model inputs even when informed by basketball knowledge."
+  },
+  "content_policy": {
+    "storage_rule": "Store concise original summaries, model fields, and citations only. Never store or reproduce long-form article text.",
+    "runtime_rule": "The app never calls a live API, a news site, or an LLM. Everything the UI renders comes from this static pack.",
+    "collection_rule": "nba_api and sportsipy are offline collection helpers under tools/collectors/. They write into data/ by hand-reviewed pull requests and are never imported by app/ or logic/.",
+    "attribution_rule": "Where a factual claim came from reporting, cite the outlet by source id rather than paraphrasing at length."
+  },
+  "style_inspiration": {
+    "name": "Grantland",
+    "note": "Voice and format inspiration only. Grantland stopped publishing in 2015 and is not a source for anything in the 2020 lab. We borrow the register — long-horizon, argumentative, self-aware — not the content."
+  },
+  "factual_sources": [
+    {
+      "id": "nba-2020-draft",
+      "name": "NBA.com 2020 NBA Draft",
+      "url": "https://www.nba.com/draft/2020",
+      "source_type": "official",
+      "confirms": [
+        "2020 NBA Draft context",
+        "Lottery pick player/team pairings",
+        "Draft-night context around the top of the board"
+      ]
+    },
+    {
+      "id": "nba-2020-draft-results",
+      "name": "NBA.com 2020 NBA Draft results (picks 1–60)",
+      "url": "https://www.nba.com/news/2020-nba-draft-results-picks-1-60",
+      "source_type": "official",
+      "confirms": [
+        "Full first-round pick order used for curated-board identity facts",
+        "Draft-night conveyance notes (e.g. Boston selecting at 14 and 30)"
+      ]
+    },
+    {
+      "id": "basketball-reference-2020-draft",
+      "name": "Basketball-Reference 2020 NBA Draft",
+      "url": "https://www.basketball-reference.com/draft/NBA_2020.html",
+      "source_type": "reference",
+      "confirms": [
+        "2020 pick numbers",
+        "Drafting team abbreviations",
+        "Player names",
+        "Career statistical sanity checks"
+      ]
+    },
+    {
+      "id": "realgm-2020-draft",
+      "name": "RealGM 2020 NBA Draft",
+      "url": "https://basketball.realgm.com/nba/draft/past_drafts/2020",
+      "source_type": "reference",
+      "confirms": [
+        "Cross-check of pick/team/player pairings for the curated board and picks 1–14"
+      ],
+      "usage": "Authoring-time cross-check only. Not sole authority for model scores."
+    },
+    {
+      "id": "nba-2024-25-standings",
+      "name": "NBA.com 2024-25 Regular Season Standings",
+      "url": "https://www.nba.com/standings?Season=2024-25",
+      "source_type": "official",
+      "confirms": [
+        "2024-25 conference standings",
+        "Team wins and losses",
+        "Conference seeds"
+      ]
+    },
+    {
+      "id": "basketball-reference-2024-25-standings",
+      "name": "Basketball-Reference 2024-25 NBA Standings",
+      "url": "https://www.basketball-reference.com/leagues/NBA_2025_standings.html",
+      "source_type": "reference",
+      "confirms": [
+        "2024-25 team wins and losses",
+        "Conference ordering cross-check"
+      ]
+    },
+    {
+      "id": "nba-teams",
+      "name": "NBA.com Teams",
+      "url": "https://www.nba.com/teams",
+      "source_type": "official",
+      "confirms": [
+        "Current 30-team league list",
+        "Division groupings used to sanity-check conferences"
+      ]
+    },
+    {
+      "id": "nba-com-coverage",
+      "name": "NBA.com awards, transactions, and feature coverage",
+      "url": "https://www.nba.com/news",
+      "source_type": "official",
+      "confirms": [
+        "Award selections (Rookie of the Year, All-Rookie, All-Star, Most Improved)",
+        "Contract and extension announcements",
+        "Season milestone context"
+      ],
+      "usage": "Summarized in our own words for player five-year notes. No article text stored. Award names may inform labels; numeric impact scores remain model assumptions."
+    },
+    {
+      "id": "the-ringer-retrospectives",
+      "name": "The Ringer — draft coverage and class retrospectives",
+      "url": "https://www.theringer.com/nba",
+      "source_type": "editorial",
+      "confirms": [
+        "How the 2020 class was read at the time",
+        "Redraft and value-per-pick retrospectives",
+        "Franchise-identity framing"
+      ],
+      "usage": "Used as an interpretive input for consensus and winners/losers summaries. Opinions are attributed, not presented as fact. No article text stored."
+    },
+    {
+      "id": "espn-retrospectives",
+      "name": "ESPN — draft grades, rankings, and redraft features",
+      "url": "https://www.espn.com/nba/draft",
+      "source_type": "editorial",
+      "confirms": [
+        "Contemporaneous draft grades",
+        "Player ranking movement over the five-year horizon",
+        "Redraft consensus checks"
+      ],
+      "usage": "Summarized only. Grades are cited as opinion, not as model ground truth."
+    },
+    {
+      "id": "yahoo-sports-coverage",
+      "name": "Yahoo Sports — NBA draft and transaction reporting",
+      "url": "https://sports.yahoo.com/nba/",
+      "source_type": "editorial",
+      "confirms": [
+        "Draft-night reporting context",
+        "Trade and extension reporting"
+      ],
+      "usage": "Summarized only. Used to sanity-check the sequence of real-world moves referenced in displacement notes."
+    },
+    {
+      "id": "team-beat-coverage",
+      "name": "Local team beat coverage (aggregate)",
+      "url": null,
+      "source_type": "editorial",
+      "confirms": [
+        "Role, rotation, and development context",
+        "How a re-signing or extension was received locally"
+      ],
+      "usage": "Aggregate interpretive input. Individual outlets are not quoted and no article text is stored."
+    },
+    {
+      "id": "wikipedia-2020-draft",
+      "name": "Wikipedia — 2020 NBA draft",
+      "url": "https://en.wikipedia.org/wiki/2020_NBA_draft",
+      "source_type": "reference",
+      "confirms": [
+        "Low-stakes cross-check of pick order and draft date"
+      ],
+      "usage": "Cross-check only. Never sole authority for important model inputs or verified factual rows."
+    }
+  ],
+  "datasets": {
+    "data/reality/2020/actual-draft.json": {
+      "input_kind": "source_backed_fact",
+      "verified": true,
+      "verified_fields": [
+        "pick_number",
+        "team_id",
+        "team_name",
+        "player_id",
+        "player_name"
+      ],
+      "model_fields": [],
+      "source_ids": [
+        "nba-2020-draft",
+        "nba-2020-draft-results",
+        "basketball-reference-2020-draft",
+        "realgm-2020-draft"
+      ],
+      "note": "Reviewed static input. Historical pick/team/player facts for picks 1–14 are source-backed. Pick 14 is Boston's selection (Memphis conveyance). This does not verify any alternate-timeline claim."
+    },
+    "data/drafts/2020/picks.json": {
+      "input_kind": "source_backed_fact",
+      "verified": true,
+      "verified_fields": [
+        "pick_number",
+        "team_id",
+        "team_name"
+      ],
+      "model_fields": [
+        "editable_in_mvp",
+        "show_readonly_context"
+      ],
+      "source_ids": [
+        "nba-2020-draft",
+        "nba-2020-draft-results",
+        "basketball-reference-2020-draft"
+      ],
+      "note": "Reviewed static input. Draft slot ownership is baseline historical context for the locked Top 3 rewrite loop. Editable flags are product policy, not historical claims."
+    },
+    "data/standings/2024-25.json": {
+      "input_kind": "source_backed_fact",
+      "verified": true,
+      "verified_fields": [
+        "seed",
+        "team_id",
+        "team_name",
+        "wins",
+        "losses"
+      ],
+      "model_fields": [],
+      "source_ids": [
+        "nba-2024-25-standings",
+        "basketball-reference-2024-25-standings"
+      ],
+      "note": "Reviewed static input. 2024-25 standings are the fixed final-horizon baseline before the directional heuristic standings adjustment is applied."
+    },
+    "data/standings/thresholds.json": {
+      "input_kind": "source_backed_fact",
+      "verified": true,
+      "verified_fields": [
+        "season_id",
+        "games_in_season",
+        "home_court_line",
+        "playoff_line",
+        "play_in_line"
+      ],
+      "model_fields": [],
+      "source_ids": [
+        "nba-2024-25-standings",
+        "basketball-reference-2024-25-standings"
+      ],
+      "note": "Reviewed static input. Seed-band lines are read directly off the static standings library. Tie-breakers and play-in results are not modeled."
+    },
+    "data/teams/franchise-index.json": {
+      "input_kind": "source_backed_fact",
+      "verified": true,
+      "verified_fields": [
+        "team_id",
+        "team_name",
+        "conference"
+      ],
+      "model_fields": [],
+      "source_ids": [
+        "nba-teams",
+        "nba-2024-25-standings"
+      ],
+      "note": "Reviewed static input. Team names and conferences are stable baseline facts for this MVP."
+    },
+    "data/players/2020/curated-board.json": {
+      "input_kind": "mixed_fact_and_assumption",
+      "verified": false,
+      "verified_fields": [
+        "name",
+        "original_pick",
+        "original_team_id",
+        "original_team_name"
+      ],
+      "model_fields": [
+        "archetype_tags",
+        "pre_draft_profile",
+        "real_world_outcome_summary"
+      ],
+      "source_ids": [
+        "basketball-reference-2020-draft",
+        "nba-2020-draft-results",
+        "realgm-2020-draft"
+      ],
+      "note": "Mixed row. Identity facts (name, original pick, drafting team) are source-backed. Archetype tags, pre-draft profiles, and outcome summaries are internal model assumptions / interpretive prose — keep verified=false on the row."
+    },
+    "data/players/2020/impact-model.json": {
+      "input_kind": "internal_model_assumption",
+      "verified": false,
+      "verified_fields": [],
+      "model_fields": [
+        "impact_tier",
+        "rookie_year_impact",
+        "five_year_outcome_tier",
+        "second_contract_status",
+        "current_league_value_status",
+        "scores",
+        "franchise_identity_value",
+        "peak_win_impact",
+        "why_this_mattered",
+        "five_year_note"
+      ],
+      "source_ids": [
+        "basketball-reference-2020-draft",
+        "nba-com-coverage",
+        "the-ringer-retrospectives",
+        "espn-retrospectives"
+      ],
+      "note": "Internal model assumption. Award/contract context may be informed by coverage, but every score, tier, and identity value is hand-authored for the transparent win-delta overlay — not a sourced statistic."
+    },
+    "data/players/2020/displacement.json": {
+      "input_kind": "mixed_fact_and_assumption",
+      "verified": false,
+      "verified_fields": [
+        "original_team_id",
+        "original_pick",
+        "eventual_team_id",
+        "real_world_team_id",
+        "real_world_team_name"
+      ],
+      "model_fields": [
+        "real_world_role",
+        "value_type",
+        "lost_value_tier",
+        "value_lost_tier",
+        "direct_or_downstream",
+        "path_removed_summary",
+        "value_lost_summary",
+        "why_it_mattered",
+        "basketball_value_tags",
+        "confidence",
+        "confidence_note",
+        "conference_landscape_changes"
+      ],
+      "source_ids": [
+        "basketball-reference-2020-draft",
+        "yahoo-sports-coverage",
+        "the-ringer-retrospectives"
+      ],
+      "note": "Mixed row (Value Removed v2). Path/destination identities are source-backed. Role, value type, tier, path-removed prose, and why-it-mattered judgments are internal model assumptions — keep verified=false."
+    },
+    "data/teams/2020/top3-context.json": {
+      "input_kind": "internal_model_assumption",
+      "verified": false,
+      "verified_fields": [
+        "team_id",
+        "team_name",
+        "draft_pick_held_2020"
+      ],
+      "model_fields": [
+        "team_need_at_draft",
+        "development_environment",
+        "roster_direction_2020",
+        "team_building_direction",
+        "why_real_pick_made_sense",
+        "timeline_changing_player_profile"
+      ],
+      "source_ids": [
+        "nba-2020-draft",
+        "team-beat-coverage"
+      ],
+      "note": "Internal model assumption. Front-office-style context informed by draft-night framing; not a sourced need ranking."
+    },
+    "data/teams/2020/fit-tags.json": {
+      "input_kind": "internal_model_assumption",
+      "verified": false,
+      "verified_fields": [
+        "team_id",
+        "team_name"
+      ],
+      "model_fields": [
+        "wants",
+        "tolerates",
+        "avoids",
+        "fit_note"
+      ],
+      "source_ids": [
+        "nba-2020-draft",
+        "team-beat-coverage"
+      ],
+      "note": "Internal model assumption. Hand-authored fit vocabulary for dashboard fit language — not a scouting output or sourced fact."
+    },
+    "data/players/2020/archetypes.json": {
+      "input_kind": "internal_model_assumption",
+      "verified": false,
+      "verified_fields": [],
+      "model_fields": [
+        "archetype_label",
+        "primary_roles",
+        "secondary_roles",
+        "offensive_traits",
+        "defensive_traits",
+        "context_needs",
+        "development_runway",
+        "risk_flags",
+        "playoff_scalability",
+        "translation_note"
+      ],
+      "source_ids": [
+        "basketball-reference-2020-draft",
+        "the-ringer-retrospectives",
+        "team-beat-coverage"
+      ],
+      "note": "Internal model assumption. Basketball Brain v1 role profiles for fit explanations — not sourced statistical facts and not alternate-timeline proof."
+    },
+    "data/teams/2020/environments.json": {
+      "input_kind": "mixed_fact_and_assumption",
+      "verified": false,
+      "verified_fields": [
+        "team_id",
+        "team_name"
+      ],
+      "model_fields": [
+        "timeline_state_2020",
+        "primary_needs",
+        "secondary_needs",
+        "usage_environment",
+        "spacing_context",
+        "defensive_context",
+        "development_runway",
+        "veteran_pressure",
+        "role_conflict_risks",
+        "role_unlocks"
+      ],
+      "source_ids": [
+        "nba-2020-draft",
+        "team-beat-coverage"
+      ],
+      "note": "Mixed row. Team identities are source-backed. Need/runway/pressure language is internal model interpretation for Basketball Brain v1 — keep verified=false. Not an all-30 model."
+    },
+    "data/teams/timeline-context.json": {
+      "input_kind": "internal_model_assumption",
+      "verified": false,
+      "verified_fields": [
+        "team_id",
+        "team_name"
+      ],
+      "model_fields": [
+        "window_2020",
+        "window_2025",
+        "identity_2020",
+        "identity_2025",
+        "arc_note"
+      ],
+      "source_ids": [
+        "the-ringer-retrospectives",
+        "espn-retrospectives",
+        "team-beat-coverage"
+      ],
+      "note": "Internal model assumption. Franchise window and identity labels are editorial judgments summarized in our own words."
+    },
+    "data/drafts/2020/consensus.json": {
+      "input_kind": "internal_model_assumption",
+      "verified": false,
+      "verified_fields": [],
+      "model_fields": [
+        "consensus_read",
+        "risers",
+        "fallers",
+        "biggest_value_winners",
+        "biggest_value_losers",
+        "team_grades_summary"
+      ],
+      "source_ids": [
+        "nba-2020-draft",
+        "the-ringer-retrospectives",
+        "espn-retrospectives",
+        "yahoo-sports-coverage"
+      ],
+      "note": "Internal model assumption. Compressed reading of published coverage for methodology color. Opinions are not historical facts; no source text is stored."
+    }
+  },
+  "model_disclaimer": "The alternate timeline cannot be source-verified. Sources back baseline historical facts only. Fallout estimates come from a transparent directional heuristic overlay on static standings — internal model assumptions layered on reviewed static inputs, not a prediction engine."
+}

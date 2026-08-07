@@ -1,0 +1,5 @@
+# Offline data-collection helpers only (tools/collectors/).
+# Never imported by app/ or logic/ — see logic/tests/test_offline_boundary.py.
+nba_api>=1.10.2
+pandas>=2.3.0
+sportsipy>=0.6.0

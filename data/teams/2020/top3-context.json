@@ -1,0 +1,51 @@
+{
+  "year": 2020,
+  "description": "Pre-draft / late-2020 franchise context for Top 3 pick holders. Used for Franchise Impact prose — not a scorecard.",
+  "context_frame": "2020 NBA Draft held November 18, 2020 (COVID-delayed). Context describes franchises entering that draft.",
+  "verification_status": "internal-model-assumptions",
+  "horizon_reminder": "Analysis horizon for reports is through end of 2022–23; these blurbs describe the franchise entering the draft.",
+  "teams": [
+    {
+      "team_id": "minnesota-timberwolves",
+      "team_name": "Minnesota Timberwolves",
+      "draft_pick_held_2020": 1,
+      "roster_direction_2020": "Young core built around Karl-Anthony Towns with recent backcourt upheaval after the D'Angelo Russell acquisition and continued lottery positioning. Looking for a dynamic perimeter creator who could grow beside Towns.",
+      "team_need_at_draft": "Primary on-ball creation and shot pressure on the wing/guard spot; long-term co-star upside next to an elite big.",
+      "development_environment": "Featured usage available for a high pick; coaching/FO continuity was still stabilizing, but the ball could find a featured scorer quickly in a lottery offense.",
+      "why_real_pick_made_sense": "Anthony Edwards offered the clearest athletic shot-creation upside in the class — a developmental alpha scorer who could become the second star Minnesota lacked.",
+      "timeline_changing_player_profile": "A ready-made lead playmaker (LaMelo-type) would accelerate offensive identity via assist gravity; a toolsy big would be redundant next to Towns; a 3-and-D wing would help less than a creator at #1.",
+      "roster_context_summary": "Lottery franchise with Towns as the centerpiece and a need for perimeter creation after years of missing a true co-star initiator/scorer.",
+      "team_building_direction": "Draft for star upside on the perimeter; build a Towns + young creator axis rather than another big-first construction.",
+      "source_notes": "Team id/name and draft_pick_held_2020=1 are identity facts aligned with the source-backed draft slots. Need/development/building-direction prose is an internal model assumption informed by draft-night context — not a sourced front-office document. verified=false.",
+      "verified": false
+    },
+    {
+      "team_id": "golden-state-warriors",
+      "team_name": "Golden State Warriors",
+      "draft_pick_held_2020": 2,
+      "roster_direction_2020": "Championship core (Curry / Thompson / Green) disrupted by injuries and the 2019–20 freefall. Still oriented toward returning to contention with stars, not a full tear-down.",
+      "team_need_at_draft": "A long-term big or two-way piece who could age into the next contention window without forcing the ball out of Curry’s hands immediately.",
+      "development_environment": "High standards, complex read-and-react offense, limited on-ball runway early for rookies behind established stars — development often means fitting scheme and waiting for minutes.",
+      "why_real_pick_made_sense": "James Wiseman was the toolsy five many linked to Golden State’s historical preference for mobile rim-runners who could finish Curry’s gravity and grow into a defensive/finishing pillar.",
+      "timeline_changing_player_profile": "A lead guard creator (LaMelo/Haliburton-type) could alter who initiates when Curry rests but risks on-ball congestion; an elite wing scorer (Edwards-type) would change shot diet and defensive coverages more immediately than a developmental center.",
+      "roster_context_summary": "Aging-but-elite core trying to re-arm after injury-wrecked seasons; draft capital used to add a long-horizon big rather than reset the timeline.",
+      "team_building_direction": "Bridge contention with veterans while stocking a young big/wing who can contribute later without demanding primary creation on Day 1.",
+      "source_notes": "Team id/name and draft_pick_held_2020=2 are identity facts aligned with the source-backed draft slots. Need/development/building-direction prose is an internal model assumption informed by draft-night context — not a sourced front-office document. verified=false.",
+      "verified": false
+    },
+    {
+      "team_id": "charlotte-hornets",
+      "team_name": "Charlotte Hornets",
+      "draft_pick_held_2020": 3,
+      "roster_direction_2020": "Rebuilding toward a modern pace-and-space identity with young pieces and recent veteran additions (including Gordon Hayward’s 2020 free-agent arrival into the same calendar year).",
+      "team_need_at_draft": "A franchise initiator / playmaker to organize offense and create advantages for shooters and athletes.",
+      "development_environment": "Minutes and on-ball responsibility were available for a top pick; Charlotte could feature a young lead guard without a congested superstar hierarchy.",
+      "why_real_pick_made_sense": "LaMelo Ball matched the clearest need — a creative point guard who could become the offensive hub and brand centerpiece of a retooling Hornets team.",
+      "timeline_changing_player_profile": "A scoring wing (Edwards-type) would push Charlotte toward a different primary scorer path and require another playmaking solution; a developmental center shifts them away from the initiator-first rebuild.",
+      "roster_context_summary": "Young/retooling East team hunting an identity guard who could run pick-and-roll and raise the ceiling of surrounding shooters.",
+      "team_building_direction": "Draft the offensive hub first; surround him with shooting, size, and secondary creation.",
+      "source_notes": "Team id/name and draft_pick_held_2020=3 are identity facts aligned with the source-backed draft slots. Need/development/building-direction prose is an internal model assumption informed by draft-night context — not a sourced front-office document. verified=false.",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "year": 2020,
+  "model_version": "team_fit_tags_v1",
+  "description": "Static fit vocabulary for the Top 3 pick holders. Used to explain why an alternate pick reads as a good or awkward fit. Hand-authored internal model assumption, not sourced analysis.",
+  "verification_status": "internal-model-assumptions",
+  "tag_vocabulary": [
+    "on-ball-creation",
+    "secondary-creation",
+    "off-ball-shooting",
+    "movement-shooting",
+    "point-of-attack-defense",
+    "rim-protection",
+    "wing-size",
+    "low-usage-finishing",
+    "immediate-contributor",
+    "long-runway-project"
+  ],
+  "teams": [
+    {
+      "team_id": "minnesota-timberwolves",
+      "team_name": "Minnesota Timberwolves",
+      "wants": [
+        "on-ball-creation",
+        "wing-size",
+        "immediate-contributor"
+      ],
+      "tolerates": [
+        "long-runway-project",
+        "point-of-attack-defense"
+      ],
+      "avoids": [
+        "rim-protection",
+        "low-usage-finishing"
+      ],
+      "fit_note": "An elite big was already in place, so another paint-first player was redundant. The pick needed to create shots.",
+      "verified": false
+    },
+    {
+      "team_id": "golden-state-warriors",
+      "team_name": "Golden State Warriors",
+      "wants": [
+        "off-ball-shooting",
+        "movement-shooting",
+        "rim-protection",
+        "immediate-contributor"
+      ],
+      "tolerates": [
+        "wing-size",
+        "secondary-creation"
+      ],
+      "avoids": [
+        "long-runway-project"
+      ],
+      "fit_note": "A contending core with a short runway. Anything that needed three years to matter was the wrong shape, and anything that could shoot or finish next to gravity was the right one.",
+      "verified": false
+    },
+    {
+      "team_id": "charlotte-hornets",
+      "team_name": "Charlotte Hornets",
+      "wants": [
+        "on-ball-creation",
+        "secondary-creation",
+        "immediate-contributor"
+      ],
+      "tolerates": [
+        "off-ball-shooting",
+        "long-runway-project"
+      ],
+      "avoids": [
+        "low-usage-finishing"
+      ],
+      "fit_note": "A retooling roster with minutes and the ball available. The pick was supposed to organize the offense and give the franchise a face.",
+      "verified": false
+    }
+  ]
+}

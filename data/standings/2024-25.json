@@ -1,0 +1,253 @@
+{
+  "season_id": "2024-25",
+  "season_type": "regular",
+  "games_in_season": 82,
+  "verification_status": "baseline-source-backed",
+  "source_notes": "Source-backed baseline fact: NBA.com 2024-25 Regular Season Standings and Basketball-Reference 2024-25 NBA Standings, accessed 2026-07-30.",
+  "conferences": {
+    "east": [
+      {
+        "seed": 1,
+        "team_id": "cleveland-cavaliers",
+        "team_name": "Cleveland Cavaliers",
+        "wins": 64,
+        "losses": 18,
+        "win_pct": 0.78
+      },
+      {
+        "seed": 2,
+        "team_id": "boston-celtics",
+        "team_name": "Boston Celtics",
+        "wins": 61,
+        "losses": 21,
+        "win_pct": 0.744
+      },
+      {
+        "seed": 3,
+        "team_id": "new-york-knicks",
+        "team_name": "New York Knicks",
+        "wins": 51,
+        "losses": 31,
+        "win_pct": 0.622
+      },
+      {
+        "seed": 4,
+        "team_id": "indiana-pacers",
+        "team_name": "Indiana Pacers",
+        "wins": 50,
+        "losses": 32,
+        "win_pct": 0.61
+      },
+      {
+        "seed": 5,
+        "team_id": "milwaukee-bucks",
+        "team_name": "Milwaukee Bucks",
+        "wins": 48,
+        "losses": 34,
+        "win_pct": 0.585
+      },
+      {
+        "seed": 6,
+        "team_id": "detroit-pistons",
+        "team_name": "Detroit Pistons",
+        "wins": 44,
+        "losses": 38,
+        "win_pct": 0.537
+      },
+      {
+        "seed": 7,
+        "team_id": "orlando-magic",
+        "team_name": "Orlando Magic",
+        "wins": 41,
+        "losses": 41,
+        "win_pct": 0.5
+      },
+      {
+        "seed": 8,
+        "team_id": "atlanta-hawks",
+        "team_name": "Atlanta Hawks",
+        "wins": 40,
+        "losses": 42,
+        "win_pct": 0.488
+      },
+      {
+        "seed": 9,
+        "team_id": "chicago-bulls",
+        "team_name": "Chicago Bulls",
+        "wins": 39,
+        "losses": 43,
+        "win_pct": 0.476
+      },
+      {
+        "seed": 10,
+        "team_id": "miami-heat",
+        "team_name": "Miami Heat",
+        "wins": 37,
+        "losses": 45,
+        "win_pct": 0.451
+      },
+      {
+        "seed": 11,
+        "team_id": "toronto-raptors",
+        "team_name": "Toronto Raptors",
+        "wins": 30,
+        "losses": 52,
+        "win_pct": 0.366
+      },
+      {
+        "seed": 12,
+        "team_id": "brooklyn-nets",
+        "team_name": "Brooklyn Nets",
+        "wins": 26,
+        "losses": 56,
+        "win_pct": 0.317
+      },
+      {
+        "seed": 13,
+        "team_id": "philadelphia-76ers",
+        "team_name": "Philadelphia 76ers",
+        "wins": 24,
+        "losses": 58,
+        "win_pct": 0.293
+      },
+      {
+        "seed": 14,
+        "team_id": "charlotte-hornets",
+        "team_name": "Charlotte Hornets",
+        "wins": 19,
+        "losses": 63,
+        "win_pct": 0.232
+      },
+      {
+        "seed": 15,
+        "team_id": "washington-wizards",
+        "team_name": "Washington Wizards",
+        "wins": 18,
+        "losses": 64,
+        "win_pct": 0.22
+      }
+    ],
+    "west": [
+      {
+        "seed": 1,
+        "team_id": "oklahoma-city-thunder",
+        "team_name": "Oklahoma City Thunder",
+        "wins": 68,
+        "losses": 14,
+        "win_pct": 0.829
+      },
+      {
+        "seed": 2,
+        "team_id": "houston-rockets",
+        "team_name": "Houston Rockets",
+        "wins": 52,
+        "losses": 30,
+        "win_pct": 0.634
+      },
+      {
+        "seed": 3,
+        "team_id": "los-angeles-lakers",
+        "team_name": "Los Angeles Lakers",
+        "wins": 50,
+        "losses": 32,
+        "win_pct": 0.61
+      },
+      {
+        "seed": 4,
+        "team_id": "denver-nuggets",
+        "team_name": "Denver Nuggets",
+        "wins": 50,
+        "losses": 32,
+        "win_pct": 0.61
+      },
+      {
+        "seed": 5,
+        "team_id": "la-clippers",
+        "team_name": "LA Clippers",
+        "wins": 50,
+        "losses": 32,
+        "win_pct": 0.61
+      },
+      {
+        "seed": 6,
+        "team_id": "minnesota-timberwolves",
+        "team_name": "Minnesota Timberwolves",
+        "wins": 49,
+        "losses": 33,
+        "win_pct": 0.598
+      },
+      {
+        "seed": 7,
+        "team_id": "golden-state-warriors",
+        "team_name": "Golden State Warriors",
+        "wins": 48,
+        "losses": 34,
+        "win_pct": 0.585
+      },
+      {
+        "seed": 8,
+        "team_id": "memphis-grizzlies",
+        "team_name": "Memphis Grizzlies",
+        "wins": 48,
+        "losses": 34,
+        "win_pct": 0.585
+      },
+      {
+        "seed": 9,
+        "team_id": "sacramento-kings",
+        "team_name": "Sacramento Kings",
+        "wins": 40,
+        "losses": 42,
+        "win_pct": 0.488
+      },
+      {
+        "seed": 10,
+        "team_id": "dallas-mavericks",
+        "team_name": "Dallas Mavericks",
+        "wins": 39,
+        "losses": 43,
+        "win_pct": 0.476
+      },
+      {
+        "seed": 11,
+        "team_id": "phoenix-suns",
+        "team_name": "Phoenix Suns",
+        "wins": 36,
+        "losses": 46,
+        "win_pct": 0.439
+      },
+      {
+        "seed": 12,
+        "team_id": "portland-trail-blazers",
+        "team_name": "Portland Trail Blazers",
+        "wins": 36,
+        "losses": 46,
+        "win_pct": 0.439
+      },
+      {
+        "seed": 13,
+        "team_id": "san-antonio-spurs",
+        "team_name": "San Antonio Spurs",
+        "wins": 34,
+        "losses": 48,
+        "win_pct": 0.415
+      },
+      {
+        "seed": 14,
+        "team_id": "new-orleans-pelicans",
+        "team_name": "New Orleans Pelicans",
+        "wins": 21,
+        "losses": 61,
+        "win_pct": 0.256
+      },
+      {
+        "seed": 15,
+        "team_id": "utah-jazz",
+        "team_name": "Utah Jazz",
+        "wins": 17,
+        "losses": 65,
+        "win_pct": 0.207
+      }
+    ]
+  }
+}

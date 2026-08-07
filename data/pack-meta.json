@@ -1,0 +1,50 @@
+{
+  "pack": "redraft-lab-2020",
+  "umbrella": "nba-sandbox",
+  "branch": "redraft-lab-2020",
+  "draft_year": 2020,
+  "ui_title": "Redraft Lab: 2020",
+  "format": "json",
+  "runtime": "static-local-only",
+  "live_apis": false,
+  "llm_calls": false,
+  "verification_status": "baseline-facts-reviewed-model-assumptions-labeled",
+  "verification_policy": "Baseline draft, team, and 2024-25 standings facts are reviewed static inputs (verified=true where listed). Player grades, team-fit context, displacement judgments, and fallout effects remain internal model assumptions (verified=false). See sources/verification-notes.json knowledge_layer_pass v1.",
+  "allowed_reference_sources": [
+    "https://www.basketball-reference.com/draft/NBA_2020.html",
+    "https://www.nba.com/news/2020-nba-draft-results-picks-1-60",
+    "https://www.nba.com/draft/2020",
+    "https://basketball.realgm.com/nba/draft/past_drafts/2020",
+    "https://en.wikipedia.org/wiki/2020_NBA_draft (low-stakes cross-check only)",
+    "The Ringer, ESPN, Yahoo Sports, and team beat coverage (summarized only)"
+  ],
+  "notes": [
+    "The 2020 NBA Draft was held on November 18, 2020 (COVID-delayed). Team context files use a pre-draft / late-2020 framing.",
+    "Pick/team/player identities for picks 1–14 are source-backed reviewed static inputs (verified=true on actual-draft rows).",
+    "Knowledge-layer files (impact model, displacement judgments, fit tags, timeline context, consensus) are hand-authored internal model assumptions, not sourced statistics.",
+    "Curated-board rows mix source-backed identity facts with assumption fields; row verified=false on purpose.",
+    "Grantland is a voice reference only. It is not a source for anything in this pack.",
+    "Knowledge Layer Pass v1 (2026-08-04): clarified fact vs assumption labeling; no model-math changes.",
+    "Basketball Brain v1 (2026-08-04): archetypes.json + environments.json feed deterministic fit explanations; no win-delta math changes.",
+    "Value Removed v2 (2026-08-04): deepened displacement notes + sharper Ripple Effects copy; no win-delta math changes."
+  ],
+  "files": [
+    "drafts/2020/picks.json",
+    "drafts/2020/meta.md",
+    "drafts/2020/consensus.json",
+    "reality/2020/actual-draft.json",
+    "reality/2020/sources.md",
+    "players/2020/curated-board.json",
+    "players/2020/impact-model.json",
+    "players/2020/displacement.json",
+    "players/2020/archetypes.json",
+    "teams/2020/top3-context.json",
+    "teams/2020/fit-tags.json",
+    "teams/2020/environments.json",
+    "teams/timeline-context.json",
+    "teams/franchise-index.json",
+    "standings/seasons.json",
+    "standings/thresholds.json"
+  ],
+  "source_registry": "sources/verification-notes.json"
+}

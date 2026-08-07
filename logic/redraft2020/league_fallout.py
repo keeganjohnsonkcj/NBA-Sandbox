@@ -1,0 +1,489 @@
+"""
+2025 League Fallout Dashboard payload.
+
+Turns the standings overlay plus the static knowledge layer into the handful of
+things a reader actually wants first: what happened, who gained, who paid, whose
+identity changed, and how each conference looks at the end of the horizon.
+
+Everything here is presentation logic over already-computed numbers. It invents
+no new estimates and makes no claims about titles.
+"""
+
+from __future__ import annotations
+
+from typing import Any, Dict, List, Optional
+
+from . import knowledge
+from .data_pack import DataPack
+from .win_delta import FINAL_HORIZON_SEASON, short_team_name
+
+FALLOUT_MODEL = "league_fallout_v1"
+LANGUAGE_NOTE = "Directional model, not a prediction."
+
+CONFERENCE_LABELS = {"east": "Eastern Conference", "west": "Western Conference"}
+
+BAND_PHRASE = {
+    "home": "home court",
+    "playoff": "the automatic playoff band",
+    "playin": "the play-in band",
+    "lottery": "the lottery",
+}
+
+WINDOW_PHRASE = {
+    "contending": "a contender",
+    "closing-window": "a closing window",
+    "rising": "a rising team",
+    "retooling": "a retooling roster",
+    "rebuilding": "a rebuild",
+    "stalled": "a stalled roster",
+}
+
+
+def build_league_fallout(
+    diff: Dict[str, Any],
+    pack: DataPack,
+    standings_delta: Optional[Dict[str, Any]],
+    displacement: Optional[Dict[str, Any]],
+) -> Dict[str, Any]:
+    """Build the dashboard payload. Always returns a dict, even on a baseline board."""
+    sd = standings_delta or {}
+    disp = displacement or {}
+    cards = list(sd.get("impact_cards") or [])
+    material = bool(sd.get("material_standings_shift")) and bool(cards)
+
+    if not material:
+        return _baseline_payload(sd, disp)
+
+    spotlights = _build_spotlights(cards, pack)
+    conference = _build_conference_fallout(sd, cards)
+    metrics = _build_key_metrics(sd, cards, conference, disp)
+    lead = spotlights["lead"]
+
+    return {
+        "model": FALLOUT_MODEL,
+        "season_id": FINAL_HORIZON_SEASON,
+        "result_kind": "material",
+        "headline": lead["headline"] if lead else "The board changes, the standings barely do",
+        "subhead": _subhead(cards, conference, disp),
+        "result_line": _result_line(spotlights, conference),
+        "biggest_winner": spotlights["winner"],
+        "biggest_loser": spotlights["loser"],
+        "most_changed_identity": spotlights["identity"],
+        "conference_fallout": conference,
+        "key_metrics": metrics,
+        "value_removed_elsewhere": {
+            "summary": disp.get("summary") or "",
+            "entries": list(disp.get("entries") or []),
+            "conference_landscape_changes": bool(
+                disp.get("conference_landscape_changes")
+            ),
+            "trust_label": disp.get("trust_label") or "Internal model assumption",
+            "language_note": disp.get("language_note")
+            or "Value pulled from reality inside a directional heuristic overlay.",
+            "scope_note": disp.get("scope_note") or "",
+        },
+        "language_note": LANGUAGE_NOTE,
+        "confidence": sd.get("confidence") or "Low",
+    }
+
+
+def _baseline_payload(sd: Dict[str, Any], disp: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        "model": FALLOUT_MODEL,
+        "season_id": FINAL_HORIZON_SEASON,
+        "result_kind": "baseline",
+        "headline": "Reality holds",
+        "subhead": "The Top 3 matches the real 2020 board, so there is no fallout to score.",
+        "result_line": (
+            "Every team finishes 2024-25 exactly where it really did. "
+            "Change a pick to see the league bend."
+        ),
+        "biggest_winner": None,
+        "biggest_loser": None,
+        "most_changed_identity": None,
+        "conference_fallout": _empty_conference_fallout(sd),
+        "key_metrics": [
+            {"label": "Franchises changed", "value": "0", "note": "Baseline board"},
+            {"label": "2024-25 seed movers", "value": "0", "note": "No re-sort applied"},
+            {"label": "Band changes", "value": "0", "note": "No line crossed"},
+            {
+                "label": "Value removed elsewhere",
+                "value": "None",
+                "note": "Nobody left a real-world path",
+            },
+        ],
+        "value_removed_elsewhere": {
+            "summary": disp.get("summary")
+            or "Nobody was pulled out of a real-world path.",
+            "entries": [],
+            "conference_landscape_changes": False,
+            "trust_label": "Internal model assumption",
+            "language_note": (
+                "Value pulled from reality inside a directional heuristic overlay."
+            ),
+            "scope_note": disp.get("scope_note") or "",
+        },
+        "language_note": LANGUAGE_NOTE,
+        "confidence": sd.get("confidence") or "Medium",
+    }
+
+
+def _build_spotlights(
+    cards: List[Dict[str, Any]], pack: DataPack
+) -> Dict[str, Optional[Dict[str, Any]]]:
+    ranked = sorted(
+        cards, key=lambda c: int(c.get("impact_score") or 0), reverse=True
+    )
+    winners = sorted(
+        (c for c in cards if int(c.get("peak_win_delta") or 0) > 0),
+        key=lambda c: (int(c.get("peak_win_delta") or 0), int(c.get("impact_score") or 0)),
+        reverse=True,
+    )
+    losers = sorted(
+        (c for c in cards if int(c.get("peak_win_delta") or 0) < 0),
+        key=lambda c: (-int(c.get("peak_win_delta") or 0), int(c.get("impact_score") or 0)),
+        reverse=True,
+    )
+
+    winner = _spotlight(winners[0], "winner", pack) if winners else None
+    loser = _spotlight(losers[0], "loser", pack) if losers else None
+
+    identity_pool = sorted(
+        cards,
+        key=lambda c: (
+            int(c.get("identity_shift") or 0),
+            abs(int(c.get("skill_swing_delta") or 0)),
+        ),
+        reverse=True,
+    )
+    claimed = {c["team_id"] for c in (winner, loser) if c}
+    identity_card = next(
+        (c for c in identity_pool if c.get("team_id") not in claimed), None
+    )
+    if identity_card is None and identity_pool:
+        # Only re-use a spotlighted team when the change really is identity-only.
+        sole = identity_pool[0]
+        if int(sole.get("peak_win_delta") or 0) == 0:
+            identity_card = sole
+    identity = _spotlight(identity_card, "identity", pack) if identity_card else None
+
+    lead_card = ranked[0] if ranked else None
+    lead = _spotlight(lead_card, "lead", pack) if lead_card else None
+    return {"winner": winner, "loser": loser, "identity": identity, "lead": lead}
+
+
+def _spotlight(card: Dict[str, Any], kind: str, pack: DataPack) -> Dict[str, Any]:
+    team_name = card.get("team_name") or card.get("team_id")
+    peak = int(card.get("peak_win_delta") or 0)
+    total = int(card.get("total_win_delta") or 0)
+    alt = card.get("alt_player_name") or "the alternate pick"
+    real = card.get("real_player_name") or "the real pick"
+    return {
+        "kind": kind,
+        "team_id": card.get("team_id"),
+        "team_name": team_name,
+        "short_name": short_team_name(team_name),
+        "conference": card.get("conference"),
+        "pick_number": card.get("pick_number"),
+        "player_line": f"{alt} instead of {real}",
+        "alt_player_name": alt,
+        "real_player_name": real,
+        "peak_win_delta": peak,
+        "peak_season": card.get("peak_season"),
+        "total_win_delta": total,
+        "final_actual_seed": card.get("final_actual_seed"),
+        "final_seed": card.get("final_seed"),
+        "row_note": card.get("final_row_note") or "",
+        "band_from": card.get("final_actual_band"),
+        "band_to": card.get("final_band"),
+        "band_changed": bool(card.get("final_band_changed")),
+        "headline": card.get("headline") or "",
+        "why": _why_line(card, kind),
+        "identity_shift": int(card.get("identity_shift") or 0),
+        "skill_swing_axis": card.get("skill_swing_axis"),
+        "skill_swing_delta": int(card.get("skill_swing_delta") or 0),
+        "window_2020": card.get("window_2020"),
+        "window_2025": card.get("window_2025"),
+        "primary_factor": card.get("primary_factor"),
+        "confidence": card.get("confidence") or "Low",
+    }
+
+
+def _why_line(card: Dict[str, Any], kind: str) -> str:
+    alt = card.get("alt_player_name") or "the alternate pick"
+    real = card.get("real_player_name") or "the real pick"
+    axis = card.get("skill_swing_axis") or "fit"
+    swing = int(card.get("skill_swing_delta") or 0)
+    peak = int(card.get("peak_win_delta") or 0)
+    band_from = card.get("final_actual_band")
+    band_to = card.get("final_band")
+    band_bit = ""
+    if card.get("final_band_changed") and band_from and band_to:
+        direction = "up into" if knowledge.BAND_ORDER[band_to] < knowledge.BAND_ORDER[band_from] else "down into"
+        band_bit = f" They finish 2024-25 {direction} {BAND_PHRASE.get(band_to, band_to)}."
+
+    if kind == "identity" and peak == 0:
+        return (
+            f"{alt} instead of {real} moves {axis} by {swing:+d} on our scale without "
+            f"moving the win column. The franchise looks different; the record does not."
+            f"{band_bit}"
+        )
+    if kind == "loser":
+        return (
+            f"Trading {real} for {alt} costs {abs(peak)} wins at peak and {axis} drops "
+            f"{swing:+d}. The playoff path gets harder.{band_bit}"
+        )
+    if kind == "winner":
+        return (
+            f"{alt} instead of {real} is worth {peak:+d} wins at peak and {swing:+d} in "
+            f"{axis}. The title window gets cleaner, which is not the same as a title."
+            f"{band_bit}"
+        )
+    return f"{alt} instead of {real}: {peak:+d} wins at peak, {axis} {swing:+d}.{band_bit}"
+
+
+def _build_conference_fallout(
+    sd: Dict[str, Any], cards: List[Dict[str, Any]]
+) -> Dict[str, Any]:
+    horizon = sd.get("final_horizon_standings") or {}
+    thresholds = (sd.get("thresholds") or {}).get(FINAL_HORIZON_SEASON) or {}
+    out: Dict[str, Any] = {}
+
+    for conf in ("east", "west"):
+        rows = horizon.get(conf) or []
+        movers = [
+            {
+                "team_id": r.get("team_id"),
+                "team_name": r.get("team_name"),
+                "short_name": short_team_name(r.get("team_name")),
+                "actual_seed": r.get("actual_seed"),
+                "seed": r.get("seed"),
+                "win_delta": r.get("win_delta", 0),
+                "row_note": r.get("row_note") or "",
+                "direction": "up"
+                if r.get("seed") is not None
+                and r.get("actual_seed") is not None
+                and int(r["seed"]) < int(r["actual_seed"])
+                else "down",
+                "directly_affected": bool(r.get("directly_affected")),
+                "band_changed": bool(r.get("band_changed")),
+            }
+            for r in rows
+            if r.get("note_kind") in {"direct", "relative"}
+        ]
+        movers.sort(key=lambda m: (0 if m["directly_affected"] else 1, -abs(int(m["actual_seed"] or 0) - int(m["seed"] or 0))))
+
+        band_changes = [
+            _band_change_line(r) for r in rows if r.get("band_changed")
+        ]
+        direct = [
+            short_team_name(r.get("team_name"))
+            for r in rows
+            if r.get("directly_affected")
+        ]
+        conf_thresholds = thresholds.get(conf) or {}
+        out[conf] = {
+            "conference": conf,
+            "label": CONFERENCE_LABELS[conf],
+            "summary": _conference_summary(conf, movers, band_changes, direct),
+            "direct_teams": direct,
+            "movers": movers[:6],
+            "mover_count": len(movers),
+            "band_changes": band_changes[:4],
+            "home_court_line": conf_thresholds.get("home_court_line"),
+            "playoff_line": conf_thresholds.get("playoff_line"),
+            "play_in_line": conf_thresholds.get("play_in_line"),
+            "has_movement": bool(movers or band_changes),
+        }
+
+    out["balance_note"] = _balance_note(out["east"], out["west"])
+    return out
+
+
+def _empty_conference_fallout(sd: Dict[str, Any]) -> Dict[str, Any]:
+    thresholds = (sd.get("thresholds") or {}).get(FINAL_HORIZON_SEASON) or {}
+    out: Dict[str, Any] = {}
+    for conf in ("east", "west"):
+        conf_thresholds = thresholds.get(conf) or {}
+        out[conf] = {
+            "conference": conf,
+            "label": CONFERENCE_LABELS[conf],
+            "summary": "Unchanged from real life.",
+            "direct_teams": [],
+            "movers": [],
+            "mover_count": 0,
+            "band_changes": [],
+            "home_court_line": conf_thresholds.get("home_court_line"),
+            "playoff_line": conf_thresholds.get("playoff_line"),
+            "play_in_line": conf_thresholds.get("play_in_line"),
+            "has_movement": False,
+        }
+    out["balance_note"] = "Both conferences finish exactly as they really did."
+    return out
+
+
+def _band_change_line(row: Dict[str, Any]) -> str:
+    name = short_team_name(row.get("team_name"))
+    src = BAND_PHRASE.get(row.get("actual_band"), row.get("actual_band"))
+    dst = BAND_PHRASE.get(row.get("band"), row.get("band"))
+    verb = "climb from" if row.get("band_direction") == "up" else "slide from"
+    return f"{name} {verb} {src} into {dst} ({row.get('actual_seed')}→{row.get('seed')})."
+
+
+def _conference_summary(
+    conf: str,
+    movers: List[Dict[str, Any]],
+    band_changes: List[str],
+    direct: List[str],
+) -> str:
+    if not movers and not band_changes:
+        return "Shape holds. No seed moves worth reporting."
+    ups = sum(1 for m in movers if m["direction"] == "up")
+    downs = sum(1 for m in movers if m["direction"] == "down")
+    parts = []
+    if band_changes:
+        parts.append(
+            f"{len(band_changes)} team{'s' if len(band_changes) != 1 else ''} cross a real line"
+        )
+    parts.append(f"{ups} up, {downs} down")
+    if direct:
+        parts.append(f"driven by {', '.join(direct)}")
+    return "; ".join(parts) + "."
+
+
+def _balance_note(east: Dict[str, Any], west: Dict[str, Any]) -> str:
+    e, w = east["mover_count"], west["mover_count"]
+    if not e and not w:
+        return "Neither conference reshuffles."
+    if e and not w:
+        return "All the movement lands in the East. The West finishes as it really did."
+    if w and not e:
+        return "All the movement lands in the West. The East finishes as it really did."
+    if abs(e - w) <= 1:
+        return "Both conferences absorb the rewrite about evenly."
+    heavier = "West" if w > e else "East"
+    return f"The {heavier} absorbs most of the reshuffle."
+
+
+def _build_key_metrics(
+    sd: Dict[str, Any],
+    cards: List[Dict[str, Any]],
+    conference: Dict[str, Any],
+    disp: Dict[str, Any],
+) -> List[Dict[str, str]]:
+    peaks = [int(c.get("peak_win_delta") or 0) for c in cards]
+    biggest = max(peaks, key=abs) if peaks else 0
+    biggest_card = next(
+        (c for c in cards if int(c.get("peak_win_delta") or 0) == biggest), {}
+    )
+    movers = conference["east"]["mover_count"] + conference["west"]["mover_count"]
+    bands = len(conference["east"]["band_changes"]) + len(
+        conference["west"]["band_changes"]
+    )
+    entries = list(disp.get("entries") or [])
+    high = [e for e in entries if e.get("value_lost_tier") == "high"]
+    swing = sum(abs(int(c.get("total_win_delta") or 0)) for c in cards)
+
+    if high:
+        removed_value = f"{len(high)} major"
+        removed_note = f"{high[0]['player_name']} leaves his real path"
+    elif entries:
+        removed_value = f"{len(entries)} minor"
+        removed_note = "No franchise-defining path removed"
+    else:
+        removed_value = "None"
+        removed_note = "Every alternate pick was already a real Top 3 selection"
+
+    return [
+        {
+            "label": "Franchises changed",
+            "value": str(len(cards)),
+            "note": "Only picks 1-3 are rewritten",
+        },
+        {
+            "label": "Biggest single-season swing",
+            "value": f"{biggest:+d} W",
+            "note": f"{short_team_name(biggest_card.get('team_name'))}, {biggest_card.get('peak_season', '')}".strip(
+                ", "
+            ),
+        },
+        {
+            "label": "Five-year win swing",
+            "value": f"{swing} W",
+            "note": "Total movement across all affected teams",
+        },
+        {
+            "label": "2024-25 seed movers",
+            "value": str(movers),
+            "note": "Direct impacts plus relative reshuffle",
+        },
+        {
+            "label": "Real lines crossed",
+            "value": str(bands),
+            "note": "Home court, playoff, or play-in band changes",
+        },
+        {
+            "label": "Value removed elsewhere",
+            "value": removed_value,
+            "note": removed_note,
+        },
+    ]
+
+
+def _subhead(
+    cards: List[Dict[str, Any]],
+    conference: Dict[str, Any],
+    disp: Dict[str, Any],
+) -> str:
+    movers = conference["east"]["mover_count"] + conference["west"]["mover_count"]
+    bands = len(conference["east"]["band_changes"]) + len(
+        conference["west"]["band_changes"]
+    )
+    count = len(cards)
+    bits = [
+        f"{count} franchise changes direction"
+        if count == 1
+        else f"{count} franchises change direction"
+    ]
+    bits.append(f"{movers} seed mover{'s' if movers != 1 else ''} in 2024-25")
+    if bands:
+        bits.append(f"{bands} real line{'s' if bands != 1 else ''} crossed")
+    if disp.get("conference_landscape_changes"):
+        bits.append("value removed from a real-world destination")
+    bits.append(LANGUAGE_NOTE.lower())
+    return " · ".join(bits)
+
+
+def _result_line(
+    spotlights: Dict[str, Optional[Dict[str, Any]]],
+    conference: Dict[str, Any],
+) -> str:
+    winner = spotlights.get("winner")
+    loser = spotlights.get("loser")
+    identity = spotlights.get("identity")
+    parts: List[str] = []
+
+    if winner:
+        seed_bit = (
+            f" and finish {winner['final_actual_seed']}→{winner['final_seed']} in 2024-25"
+            if winner.get("final_seed") != winner.get("final_actual_seed")
+            else ""
+        )
+        parts.append(
+            f"{winner['short_name']} gain {winner['peak_win_delta']:+d} wins at peak{seed_bit}."
+        )
+    if loser:
+        parts.append(
+            f"{loser['short_name']} pay {abs(loser['peak_win_delta'])} wins for it."
+        )
+    if identity and identity.get("peak_win_delta") == 0:
+        parts.append(
+            f"{identity['short_name']} change what they look like without changing what they win."
+        )
+    if not parts:
+        parts.append("Win totals move, but the 2024-25 seeds mostly hold.")
+
+    balance = conference.get("balance_note")
+    if balance:
+        parts.append(balance)
+    return " ".join(parts)

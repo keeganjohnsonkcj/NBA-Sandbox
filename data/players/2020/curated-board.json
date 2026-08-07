@@ -1,0 +1,298 @@
+{
+  "year": 2020,
+  "description": "Locked curated selectable board for Top 3 Rewrite (15 players). Only these player_ids may be assigned to picks 1–3. Identity fields are source-backed historical facts; archetype tags, pre-draft profiles, and outcome summaries are internal model assumptions.",
+  "on_curated_board": true,
+  "verification_status": "identity-source-backed-profiles-are-assumptions",
+  "horizon": "through end of 2022-23 NBA season",
+  "players": [
+    {
+      "player_id": "anthony-edwards",
+      "name": "Anthony Edwards",
+      "position": "SG",
+      "original_pick": 1,
+      "original_team_id": "minnesota-timberwolves",
+      "original_team_name": "Minnesota Timberwolves",
+      "archetype_tags": [
+        "athletic-scorer",
+        "shot-creator",
+        "two-way-wing-guard",
+        "primary-option-upside"
+      ],
+      "pre_draft_profile": "Explosive 6-4/6-5 scoring guard from Georgia with elite burst, vertical athleticism, and shot-making range. Pre-draft evaluators saw a high-usage creator who could grow into a primary scorer; questions centered on shot selection, playmaking polish, and defensive consistency.",
+      "real_world_outcome_summary": "Through 2022–23 with Minnesota: All-Rookie First Team (2020–21), rapid scoring leap, and 2023 All-Star. Became the franchise’s lead creator and a playoff centerpiece by Year 3 (~24.6 ppg in 2022–23).",
+      "source_notes": "Identity fact (reviewed static input): Anthony Edwards was pick #1 by Minnesota Timberwolves in the 2020 NBA Draft (Basketball-Reference / NBA.com draft results / RealGM cross-check; sources accessed 2026-07-30). Archetype tags, pre-draft profile, and real-world outcome summary are internal model assumptions / interpretive prose — not sourced statistics. Row verified=false because assumption fields remain on the same object.",
+      "verified": false
+    },
+    {
+      "player_id": "james-wiseman",
+      "name": "James Wiseman",
+      "position": "C",
+      "original_pick": 2,
+      "original_team_id": "golden-state-warriors",
+      "original_team_name": "Golden State Warriors",
+      "archetype_tags": [
+        "rim-runner",
+        "vertical-spacer",
+        "toolsy-big",
+        "developmental-center"
+      ],
+      "pre_draft_profile": "Toolsy 7-footer from Memphis with length, mobility, and rim-running flash after a brief college sample. Drafted as a long-term five who could finish lobs and protect paint; concerns were feel, foul discipline, and readiness for a structured NBA role.",
+      "real_world_outcome_summary": "Through 2022–23: limited Golden State impact amid injuries and uneven minutes; did not become a stable rotation cornerstone in the championship-window years. Mid-2022–23 real-world path included a move away from GS (comparison footnote only under MVP stay-with-drafter rules).",
+      "source_notes": "Identity fact (reviewed static input): James Wiseman was pick #2 by Golden State Warriors in the 2020 NBA Draft (Basketball-Reference / NBA.com draft results / RealGM cross-check; sources accessed 2026-07-30). Archetype tags, pre-draft profile, and real-world outcome summary are internal model assumptions / interpretive prose — not sourced statistics. Row verified=false because assumption fields remain on the same object.",
+      "verified": false
+    },
+    {
+      "player_id": "lamelo-ball",
+      "name": "LaMelo Ball",
+      "position": "PG",
+      "original_pick": 3,
+      "original_team_id": "charlotte-hornets",
+      "original_team_name": "Charlotte Hornets",
+      "archetype_tags": [
+        "lead-playmaker",
+        "passer",
+        "shot-maker",
+        "on-ball-creator"
+      ],
+      "pre_draft_profile": "Flashy 6-6 initiator with elite vision and creation after Illawarra (NBL). Seen as a franchise-changing playmaker if shooting and defense held; risk profile included shot selection and defensive load.",
+      "real_world_outcome_summary": "Through 2022–23 with Charlotte: 2020–21 Rookie of the Year, All-Rookie First Team, 2022 All-Star. Clear offensive hub when healthy; availability/injury interruptions limited full-season continuity.",
+      "source_notes": "Identity fact (reviewed static input): LaMelo Ball was pick #3 by Charlotte Hornets in the 2020 NBA Draft (Basketball-Reference / NBA.com draft results / RealGM cross-check; sources accessed 2026-07-30). Archetype tags, pre-draft profile, and real-world outcome summary are internal model assumptions / interpretive prose — not sourced statistics. Row verified=false because assumption fields remain on the same object.",
+      "verified": false
+    },
+    {
+      "player_id": "patrick-williams",
+      "name": "Patrick Williams",
+      "position": "SF",
+      "original_pick": 4,
+      "original_team_id": "chicago-bulls",
+      "original_team_name": "Chicago Bulls",
+      "archetype_tags": [
+        "versatile-forward",
+        "two-way-wing",
+        "connector",
+        "developmental-3and-d"
+      ],
+      "pre_draft_profile": "Florida State forward with length, switchability, and secondary scoring. Projected as a two-way wing who could guard up and finish; offense was more complementary than primary.",
+      "real_world_outcome_summary": "Through 2022–23 with Chicago: useful wing/forward minutes with defensive versatility, but offense stayed secondary and availability hiccups capped star ascent. Solid rotation piece rather than lead creator.",
+      "source_notes": "Identity fact (reviewed static input): Patrick Williams was pick #4 by Chicago Bulls in the 2020 NBA Draft (Basketball-Reference / NBA.com draft results / RealGM cross-check; sources accessed 2026-07-30). Archetype tags, pre-draft profile, and real-world outcome summary are internal model assumptions / interpretive prose — not sourced statistics. Row verified=false because assumption fields remain on the same object.",
+      "verified": false
+    },
+    {
+      "player_id": "isaac-okoro",
+      "name": "Isaac Okoro",
+      "position": "SF",
+      "original_pick": 5,
+      "original_team_id": "cleveland-cavaliers",
+      "original_team_name": "Cleveland Cavaliers",
+      "archetype_tags": [
+        "3-and-d-wing",
+        "on-ball-defender",
+        "transition-athlete",
+        "low-usage-finisher"
+      ],
+      "pre_draft_profile": "Auburn wing known for on-ball defense, motor, and finishing. Offense projected as catch-and-shoot / cutter rather than creator; teams drafting him bought defensive reliability first.",
+      "real_world_outcome_summary": "Through 2022–23 with Cleveland: stuck as a defensive wing with gradual shooting growth, All-Rookie Second Team votes/recognition in the class conversation, and a clear complementary role next to higher-usage guards.",
+      "source_notes": "Identity fact (reviewed static input): Isaac Okoro was pick #5 by Cleveland Cavaliers in the 2020 NBA Draft (Basketball-Reference / NBA.com draft results / RealGM cross-check; sources accessed 2026-07-30). Archetype tags, pre-draft profile, and real-world outcome summary are internal model assumptions / interpretive prose — not sourced statistics. Row verified=false because assumption fields remain on the same object.",
+      "verified": false
+    },
+    {
+      "player_id": "onyeka-okongwu",
+      "name": "Onyeka Okongwu",
+      "position": "C",
+      "original_pick": 6,
+      "original_team_id": "atlanta-hawks",
+      "original_team_name": "Atlanta Hawks",
+      "archetype_tags": [
+        "rim-protector",
+        "energy-big",
+        "roll-man",
+        "defensive-anchor-upside"
+      ],
+      "pre_draft_profile": "USC big with bounce, second-jump activity, and paint defense. Fit as a modern roll/switch-adjacent five behind or beside a stretch big; offense mostly finishing and putbacks.",
+      "real_world_outcome_summary": "Through 2022–23 with Atlanta: productive energy big in bursts, especially as Capela complement/backup. Valuable rotation rim-runner/defender without becoming a high-usage offensive hub.",
+      "source_notes": "Identity fact (reviewed static input): Onyeka Okongwu was pick #6 by Atlanta Hawks in the 2020 NBA Draft (Basketball-Reference / NBA.com draft results / RealGM cross-check; sources accessed 2026-07-30). Archetype tags, pre-draft profile, and real-world outcome summary are internal model assumptions / interpretive prose — not sourced statistics. Row verified=false because assumption fields remain on the same object.",
+      "verified": false
+    },
+    {
+      "player_id": "killian-hayes",
+      "name": "Killian Hayes",
+      "position": "PG",
+      "original_pick": 7,
+      "original_team_id": "detroit-pistons",
+      "original_team_name": "Detroit Pistons",
+      "archetype_tags": [
+        "combo-creator",
+        "passer",
+        "size-at-point",
+        "developmental-guard"
+      ],
+      "pre_draft_profile": "Franco-American guard with size, craft, and passing from Ulm. Seen as a long-term lead guard if shooting caught up; early concerns were jumper and turnovers.",
+      "real_world_outcome_summary": "Through 2022–23 with Detroit: developmental lead-guard reps with uneven shooting efficiency and incomplete two-way impact. Remained a project more than a stabilized franchise point guard by horizon end.",
+      "source_notes": "Identity fact (reviewed static input): Killian Hayes was pick #7 by Detroit Pistons in the 2020 NBA Draft (Basketball-Reference / NBA.com draft results / RealGM cross-check; sources accessed 2026-07-30). Archetype tags, pre-draft profile, and real-world outcome summary are internal model assumptions / interpretive prose — not sourced statistics. Row verified=false because assumption fields remain on the same object.",
+      "verified": false
+    },
+    {
+      "player_id": "obi-toppin",
+      "name": "Obi Toppin",
+      "position": "PF",
+      "original_pick": 8,
+      "original_team_id": "new-york-knicks",
+      "original_team_name": "New York Knicks",
+      "archetype_tags": [
+        "athletic-four",
+        "vertical-spacer",
+        "bench-spark",
+        "roll-and-dunk"
+      ],
+      "pre_draft_profile": "Dayton PF with elite athleticism, finishing, and weakside rim pressure. Projected as an energy four who could stretch later; creation was limited.",
+      "real_world_outcome_summary": "Through 2022–23 with New York: high-energy bench/rotation forward, strong finisher, limited on-ball creation. Useful spark plug rather than starting cornerstone.",
+      "source_notes": "Identity fact (reviewed static input): Obi Toppin was pick #8 by New York Knicks in the 2020 NBA Draft (Basketball-Reference / NBA.com draft results / RealGM cross-check; sources accessed 2026-07-30). Archetype tags, pre-draft profile, and real-world outcome summary are internal model assumptions / interpretive prose — not sourced statistics. Row verified=false because assumption fields remain on the same object.",
+      "verified": false
+    },
+    {
+      "player_id": "deni-avdija",
+      "name": "Deni Avdija",
+      "position": "SF",
+      "original_pick": 9,
+      "original_team_id": "washington-wizards",
+      "original_team_name": "Washington Wizards",
+      "archetype_tags": [
+        "point-forward-lite",
+        "connector",
+        "size-wing",
+        "secondary-creator"
+      ],
+      "pre_draft_profile": "Israeli wing/forward from Maccabi with size, feel, and secondary creation. Attractive as a connector who could handle and pass; scoring punch and shooting consistency were questions.",
+      "real_world_outcome_summary": "Through 2022–23 with Washington: gradual multi-year growth as a versatile forward with improved scoring/playmaking touches, still more complementary than alpha.",
+      "source_notes": "Identity fact (reviewed static input): Deni Avdija was pick #9 by Washington Wizards in the 2020 NBA Draft (Basketball-Reference / NBA.com draft results / RealGM cross-check; sources accessed 2026-07-30). Archetype tags, pre-draft profile, and real-world outcome summary are internal model assumptions / interpretive prose — not sourced statistics. Row verified=false because assumption fields remain on the same object.",
+      "verified": false
+    },
+    {
+      "player_id": "devin-vassell",
+      "name": "Devin Vassell",
+      "position": "SG",
+      "original_pick": 11,
+      "original_team_id": "san-antonio-spurs",
+      "original_team_name": "San Antonio Spurs",
+      "archetype_tags": [
+        "3-and-d-wing",
+        "spot-up-shooter",
+        "secondary-scorer",
+        "two-way-wing"
+      ],
+      "pre_draft_profile": "Florida State wing with shooting touch, length, and defensive tools. Classic Spurs-style 3-and-D / secondary scorer projection.",
+      "real_world_outcome_summary": "Through 2022–23 with San Antonio: expanded scoring and shot volume in a rebuilding context, emerging as a young wing building block with shooting and size.",
+      "source_notes": "Identity fact (reviewed static input): Devin Vassell was pick #11 by San Antonio Spurs in the 2020 NBA Draft (Basketball-Reference / NBA.com draft results / RealGM cross-check; sources accessed 2026-07-30). Archetype tags, pre-draft profile, and real-world outcome summary are internal model assumptions / interpretive prose — not sourced statistics. Row verified=false because assumption fields remain on the same object.",
+      "verified": false
+    },
+    {
+      "player_id": "tyrese-haliburton",
+      "name": "Tyrese Haliburton",
+      "position": "PG",
+      "original_pick": 12,
+      "original_team_id": "sacramento-kings",
+      "original_team_name": "Sacramento Kings",
+      "archetype_tags": [
+        "pass-first-creator",
+        "shooting-point",
+        "pace-and-space",
+        "connector-star"
+      ],
+      "pre_draft_profile": "Iowa State guard with elite feel, shooting, and low-turnover creation. Seen as a high-floor facilitator who could run offense without needing max usage early.",
+      "real_world_outcome_summary": "Through 2022–23: All-Rookie First Team with Sacramento, then (in real life) mid-2021–22 trade to Indiana and 2023 All-Star. Real transaction is a comparison footnote only — MVP alternate timelines keep stay-with-drafter.",
+      "source_notes": "Identity fact (reviewed static input): Tyrese Haliburton was pick #12 by Sacramento Kings in the 2020 NBA Draft (Basketball-Reference / NBA.com draft results / RealGM cross-check; sources accessed 2026-07-30). Archetype tags, pre-draft profile, and real-world outcome summary are internal model assumptions / interpretive prose — not sourced statistics. Row verified=false because assumption fields remain on the same object.",
+      "verified": false
+    },
+    {
+      "player_id": "aaron-nesmith",
+      "name": "Aaron Nesmith",
+      "position": "SF",
+      "original_pick": 14,
+      "original_team_id": "boston-celtics",
+      "original_team_name": "Boston Celtics",
+      "archetype_tags": [
+        "shooting-wing",
+        "3-and-d",
+        "spot-up-specialist",
+        "developmental-wing"
+      ],
+      "pre_draft_profile": "Vanderbilt shooter with size and heat-check range. Boston (via Memphis pick conveyance) bet on shooting gravity and wing defense upside.",
+      "real_world_outcome_summary": "Through 2022–23: limited Boston rotation impact early; later real-world Indiana chapter falls partly outside/near horizon edge — keep summaries focused on early Boston developmental wing role when using as Top 3 alternate.",
+      "source_notes": "Identity fact (reviewed static input): Aaron Nesmith was pick #14 by Boston Celtics in the 2020 NBA Draft (Basketball-Reference / NBA.com draft results / RealGM cross-check; sources accessed 2026-07-30). Pick 14 drafting team is Boston (Memphis conveyance on draft night); identity fact reviewed against NBA.com draft results and Basketball-Reference. Archetype tags, pre-draft profile, and real-world outcome summary are internal model assumptions / interpretive prose — not sourced statistics. Row verified=false because assumption fields remain on the same object.",
+      "verified": false
+    },
+    {
+      "player_id": "cole-anthony",
+      "name": "Cole Anthony",
+      "position": "PG",
+      "original_pick": 15,
+      "original_team_id": "orlando-magic",
+      "original_team_name": "Orlando Magic",
+      "archetype_tags": [
+        "scoring-guard",
+        "pick-and-roll-creator",
+        "microwave-scorer",
+        "aggressive-initiator"
+      ],
+      "pre_draft_profile": "North Carolina scoring guard with burst and PNR creation. Projected as an aggressive second-unit or eventually starting initiator if efficiency stabilized.",
+      "real_world_outcome_summary": "Through 2022–23 with Orlando: scoring punch and creation off the bench/starting looks in a rebuild, with efficiency swings. More bucket-getter than pure table-setter.",
+      "source_notes": "Identity fact (reviewed static input): Cole Anthony was pick #15 by Orlando Magic in the 2020 NBA Draft (Basketball-Reference / NBA.com draft results / RealGM cross-check; sources accessed 2026-07-30). Archetype tags, pre-draft profile, and real-world outcome summary are internal model assumptions / interpretive prose — not sourced statistics. Row verified=false because assumption fields remain on the same object.",
+      "verified": false
+    },
+    {
+      "player_id": "tyrese-maxey",
+      "name": "Tyrese Maxey",
+      "position": "PG",
+      "original_pick": 21,
+      "original_team_id": "philadelphia-76ers",
+      "original_team_name": "Philadelphia 76ers",
+      "archetype_tags": [
+        "speed-scorer",
+        "pick-and-roll-scorer",
+        "secondary-creator",
+        "pressure-guard"
+      ],
+      "pre_draft_profile": "Kentucky guard with elite speed and finishing. Drafted as a pressure creator / secondary scorer who could grow playmaking beside a star.",
+      "real_world_outcome_summary": "Through 2022–23 with Philadelphia: breakout scoring seasons, major playoff usage, and clear starting-caliber creation next to Embiid. Outperformed draft slot as a high-pressure guard.",
+      "source_notes": "Identity fact (reviewed static input): Tyrese Maxey was pick #21 by Philadelphia 76ers in the 2020 NBA Draft (Basketball-Reference / NBA.com draft results / RealGM cross-check; sources accessed 2026-07-30). Archetype tags, pre-draft profile, and real-world outcome summary are internal model assumptions / interpretive prose — not sourced statistics. Row verified=false because assumption fields remain on the same object.",
+      "verified": false
+    },
+    {
+      "player_id": "desmond-bane",
+      "name": "Desmond Bane",
+      "position": "SG",
+      "original_pick": 30,
+      "original_team_id": "boston-celtics",
+      "original_team_name": "Boston Celtics",
+      "archetype_tags": [
+        "movement-shooter",
+        "secondary-creator",
+        "shot-maker",
+        "off-ball-wing"
+      ],
+      "pre_draft_profile": "TCU senior shooter with size and craft. Selected by Boston and traded to Memphis on draft night — classic late-lottery/early-second shooting bet.",
+      "real_world_outcome_summary": "Through 2022–23 with Memphis: rapid rise into a high-level shooting/secondary creation wing and core piece beside Ja Morant. One of the class’s clearest value outliers.",
+      "draft_night_note": "Selected by Boston at 30; rights/player path to Memphis on draft night. Product original_team_id remains selecting team (boston-celtics) with this note.",
+      "source_notes": "Identity fact (reviewed static input): Desmond Bane was pick #30 by Boston Celtics in the 2020 NBA Draft (Basketball-Reference / NBA.com draft results / RealGM cross-check; sources accessed 2026-07-30). Selected by Boston at 30 with draft-night path to Memphis; original_team_id remains the selecting team per product rules. Archetype tags, pre-draft profile, and real-world outcome summary are internal model assumptions / interpretive prose — not sourced statistics. Row verified=false because assumption fields remain on the same object.",
+      "verified": false
+    }
+  ],
+  "fact_fields": [
+    "player_id",
+    "name",
+    "position",
+    "original_pick",
+    "original_team_id",
+    "original_team_name"
+  ],
+  "assumption_fields": [
+    "archetype_tags",
+    "pre_draft_profile",
+    "real_world_outcome_summary"
+  ],
+  "identity_source_ids": [
+    "basketball-reference-2020-draft",
+    "nba-2020-draft-results",
+    "realgm-2020-draft"
+  ]
+}

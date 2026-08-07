@@ -1,0 +1,22 @@
+{
+  "description": "Reusable NBA Sandbox season standings library (actual regular-season). Shared shape for future labs.",
+  "horizon_seasons": [
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25"
+  ],
+  "verification_status": "assembled-pending-hand-verification",
+  "notes": [
+    "Records assembled for demo credibility; treat verified=false until citation pass vs Basketball-Reference / NBA.com.",
+    "Play-in era: seeds 7\u201310 may reflect final seed order after play-in where applicable \u2014 confirm on verification pass."
+  ],
+  "files": [
+    "2020-21.json",
+    "2021-22.json",
+    "2022-23.json",
+    "2023-24.json",
+    "2024-25.json"
+  ]
+}

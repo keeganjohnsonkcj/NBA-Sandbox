@@ -1,0 +1,7 @@
+# The Redraft Lab app and logic layer run on the Python standard library only.
+# There are intentionally no runtime dependencies: no live APIs, no LLM calls.
+#
+# Offline data-collection helpers live in tools/collectors/ and have their own
+# dependency file. Install those separately and only when curating data:
+#
+#   python3 -m pip install -r requirements-collectors.txt

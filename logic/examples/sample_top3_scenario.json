@@ -1,0 +1,10 @@
+{
+  "scenario_id": "demo-wolves-take-lamelo",
+  "mode": "top3",
+  "year": 2020,
+  "selections": [
+    { "pick_number": 1, "player_id": "lamelo-ball" },
+    { "pick_number": 2, "player_id": "anthony-edwards" },
+    { "pick_number": 3, "player_id": "james-wiseman" }
+  ]
+}

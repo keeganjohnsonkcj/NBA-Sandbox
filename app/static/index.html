@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Redraft Lab: 2020</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">NBA Sandbox</p>
+        <h1>Redraft Lab: 2020</h1>
+      </div>
+      <p class="meta" id="metaLine">Loading...</p>
+    </header>
+
+    <section class="draft-stage">
+      <div class="stage-copy">
+        <p class="eyebrow">Top 3 Rewrite</p>
+        <h2>Rewrite the Top 3. Open an alternate timeline.</h2>
+        <p>Keep the 2020 draft order fixed, swap picks 1-3, then read a plausible five-year arc through 2024–25.</p>
+        <p class="microcopy" id="packWarnText">Static local sandbox. Plausible timelines — not exact season predictions.</p>
+      </div>
+
+      <div class="draft-board">
+        <div id="editorError" class="error" hidden></div>
+        <div id="editablePicks" class="picks"></div>
+        <div class="actions">
+          <button type="button" id="resetBtn">Reset</button>
+          <button type="button" id="generateBtn" class="primary">Run timeline</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured-panel" id="featuredPanel" hidden>
+      <div class="featured-header">
+        <div>
+          <p class="eyebrow">Start here</p>
+          <h2>Famous forks</h2>
+        </div>
+        <p class="featured-honesty">
+          One click loads a classic “what if” and runs the timeline.
+        </p>
+      </div>
+      <div id="featuredRoot" class="featured-grid"></div>
+    </section>
+
+    <section class="landscape-panel" id="landscapePanel" hidden>
+      <div class="landscape-header">
+        <div>
+          <p class="eyebrow">Scenario Landscape</p>
+          <h2>Interesting Top 3 rewrites</h2>
+        </div>
+        <p class="landscape-honesty">
+          Rankings inside this sandbox timeline model — interesting rewrites, not exact season predictions.
+        </p>
+      </div>
+      <div id="landscapeRoot" class="landscape-grid"></div>
+    </section>
+
+    <section class="utility-row">
+      <details class="quiet-details">
+        <summary>Picks 4-14 historical board</summary>
+        <p class="hint">
+          Real picks 4–14 are context only. They are not recalculated. Useful for
+          understanding value removed / displacement — not a full alternate board.
+        </p>
+        <div id="readonlyPicks" class="readonly"></div>
+      </details>
+
+      <details class="quiet-details" id="assumptionsPanel" hidden>
+        <summary>Model notes</summary>
+        <ul id="assumptionsList"></ul>
+      </details>
+    </section>
+
+    <section class="system-note" id="warningsPanel" hidden>
+      <h2>Review notes</h2>
+      <ul id="warningsList"></ul>
+    </section>
+
+    <section class="report-panel" id="reportPanel" hidden>
+      <div class="report-header">
+        <div>
+          <p class="eyebrow">Alternate timeline</p>
+          <h2>Your 2020–25 rewrite</h2>
+        </div>
+        <p id="materialBadge" class="badge"></p>
+      </div>
+      <div id="noChangeCallout" class="callout" hidden></div>
+      <div id="reportRoot"></div>
+    </section>
+  </main>
+  <script src="/api-adapter.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "model_version": "standings_thresholds_v1",
+  "description": "Actual seed-band thresholds for each horizon season, read off the static standings library. Used so the dashboard can say a team crossed a real line instead of just moving a number.",
+  "band_definitions": [
+    { "key": "home", "label": "Home court", "seeds": [1, 4], "meaning": "Top-4 seed; first-round home court in the real bracket." },
+    { "key": "playoff", "label": "Playoff", "seeds": [5, 6], "meaning": "Automatic playoff berth without the play-in." },
+    { "key": "playin", "label": "Play-in", "seeds": [7, 10], "meaning": "Play-in tournament range." },
+    { "key": "lottery", "label": "Lottery", "seeds": [11, 15], "meaning": "Missed the postseason entirely." }
+  ],
+  "caveats": [
+    "Thresholds are actual win totals at each seed, not tie-breaker-aware cut lines.",
+    "The 2020-21 season was 72 games; every other horizon season was 82.",
+    "Seeds 7-10 reflect regular-season order, not play-in results."
+  ],
+  "verification_status": "derived-from-static-standings-library",
+  "seasons": [
+    {
+      "season_id": "2020-21",
+      "games_in_season": 72,
+      "east": { "home_court_line": 41, "playoff_line": 40, "play_in_line": 33 },
+      "west": { "home_court_line": 47, "playoff_line": 42, "play_in_line": 33 },
+      "note": "Shortened season. Win totals are not comparable to the 82-game years."
+    },
+    {
+      "season_id": "2021-22",
+      "games_in_season": 82,
+      "east": { "home_court_line": 51, "playoff_line": 46, "play_in_line": 43 },
+      "west": { "home_court_line": 52, "playoff_line": 48, "play_in_line": 34 },
+      "note": "A crowded East: the tenth seed still won 43 games."
+    },
+    {
+      "season_id": "2022-23",
+      "games_in_season": 82,
+      "east": { "home_court_line": 51, "playoff_line": 45, "play_in_line": 40 },
+      "west": { "home_court_line": 45, "playoff_line": 44, "play_in_line": 40 },
+      "note": "The flattest West of the horizon. A few wins moved several seeds."
+    },
+    {
+      "season_id": "2023-24",
+      "games_in_season": 82,
+      "east": { "home_court_line": 48, "playoff_line": 47, "play_in_line": 36 },
+      "west": { "home_court_line": 51, "playoff_line": 49, "play_in_line": 46 },
+      "note": "The hardest West play-in line of the horizon at 46 wins."
+    },
+    {
+      "season_id": "2024-25",
+      "games_in_season": 82,
+      "east": { "home_court_line": 50, "playoff_line": 44, "play_in_line": 37 },
+      "west": { "home_court_line": 50, "playoff_line": 49, "play_in_line": 39 },
+      "note": "Final horizon season. The West playoff line sat five games above the East."
+    }
+  ]
+}

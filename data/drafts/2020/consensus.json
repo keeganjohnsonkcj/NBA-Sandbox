@@ -1,0 +1,96 @@
+{
+  "year": 2020,
+  "model_version": "draft_consensus_v1",
+  "description": "Concise summaries of how the 2020 class was read at the time and how it reads now. Stored as short original summaries plus citations. Interpretive / internal model assumptions — not historical facts. No article text is copied into this repository.",
+  "content_policy": "Summaries are written in our own words. Sources are cited by id in data/sources/verification-notes.json. Long-form quotations are never stored.",
+  "verification_status": "internal-model-assumptions",
+  "at_the_time": {
+    "consensus_read": "A weak, unusually flat class with no consensus number one. Draft night was widely described as a coin flip between an athletic scoring guard, a toolsy center, and a creative point guard.",
+    "top_tier_debate": [
+      "anthony-edwards",
+      "james-wiseman",
+      "lamelo-ball"
+    ],
+    "risers": [
+      "james-wiseman",
+      "killian-hayes"
+    ],
+    "fallers": [
+      "tyrese-haliburton",
+      "tyrese-maxey",
+      "desmond-bane"
+    ],
+    "common_criticism": "Evaluators leaned on physical tools over production and feel, which is the exact mistake the class later punished.",
+    "sources": [
+      "nba-2020-draft",
+      "espn-retrospectives",
+      "the-ringer-retrospectives",
+      "yahoo-sports-coverage"
+    ]
+  },
+  "five_year_retrospective": {
+    "headline": "The 2020 class got dramatically better the further you moved from the top of the board.",
+    "biggest_value_winners": [
+      {
+        "player_id": "tyrese-haliburton",
+        "why": "Went twelfth and became an All-NBA lead guard who defined a contender's identity."
+      },
+      {
+        "player_id": "tyrese-maxey",
+        "why": "Went twenty-first and became an All-Star primary option on a max extension."
+      },
+      {
+        "player_id": "desmond-bane",
+        "why": "Went thirtieth and became a starting-caliber shooter with real trade value."
+      },
+      {
+        "player_id": "anthony-edwards",
+        "why": "The only top-three pick that clearly justified its slot."
+      }
+    ],
+    "biggest_value_losers": [
+      {
+        "player_id": "james-wiseman",
+        "why": "A top-two pick spent during a contention window that produced almost no on-court return."
+      },
+      {
+        "player_id": "killian-hayes",
+        "why": "A lottery lead guard who never found NBA scoring efficiency and left the league inside the horizon."
+      },
+      {
+        "player_id": "patrick-williams",
+        "why": "Tools and defense without offensive growth, followed by a re-signing that drew heavy criticism."
+      },
+      {
+        "player_id": "isaac-okoro",
+        "why": "A useful defender taken ahead of several starters and stars."
+      }
+    ],
+    "team_grades_summary": [
+      {
+        "team_id": "minnesota-timberwolves",
+        "grade_read": "Vindicated. The pick became the franchise."
+      },
+      {
+        "team_id": "golden-state-warriors",
+        "grade_read": "The costliest miss in the class, because of when it happened rather than how far the player fell."
+      },
+      {
+        "team_id": "charlotte-hornets",
+        "grade_read": "Right player for the brand, unresolved as a wins proposition."
+      },
+      {
+        "team_id": "indiana-pacers",
+        "grade_read": "Did not pick in the lottery and still ended up with the class's best player."
+      }
+    ],
+    "sources": [
+      "basketball-reference-2020-draft",
+      "the-ringer-retrospectives",
+      "espn-retrospectives",
+      "yahoo-sports-coverage",
+      "team-beat-coverage"
+    ]
+  },
+  "why_this_lab_exists": "The 2020 draft is the cleanest test case for a redraft lab because the consensus board and the five-year outcome disagree almost everywhere, and because one of the misses happened to a team that was actively trying to win."
+}

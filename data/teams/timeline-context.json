@@ -1,0 +1,96 @@
+{
+  "model_version": "team_timeline_context_v1",
+  "description": "Where each franchise touched by the 2020 lab stood in 2020 versus 2024-25. Used to phrase fallout in franchise-window language instead of raw win totals. Window/identity labels are internal model assumptions, not sourced classifications.",
+  "horizon": "2020-21 through 2024-25",
+  "window_states": [
+    "contending",
+    "closing-window",
+    "rising",
+    "retooling",
+    "rebuilding",
+    "stalled"
+  ],
+  "verification_status": "internal-model-assumptions",
+  "teams": [
+    {
+      "team_id": "minnesota-timberwolves",
+      "team_name": "Minnesota Timberwolves",
+      "window_2020": "rebuilding",
+      "window_2025": "contending",
+      "identity_2020": "An elite offensive big without a perimeter co-star.",
+      "identity_2025": "A defense-first team fronted by an explosive perimeter scorer.",
+      "arc_note": "The 2020 pick became the identity. Remove it and the whole five-year climb needs a different engine.",
+      "verified": false
+    },
+    {
+      "team_id": "golden-state-warriors",
+      "team_name": "Golden State Warriors",
+      "window_2020": "closing-window",
+      "window_2025": "closing-window",
+      "identity_2020": "A championship core coming off an injury-wrecked season, trying to re-arm without resetting.",
+      "identity_2025": "A late-career star still carrying the offense while the roster around him churns.",
+      "arc_note": "Golden State needed the pick to shorten the runway, not extend it. This is the franchise where a different 2020 choice changes the most about the late-career star's remaining seasons.",
+      "verified": false
+    },
+    {
+      "team_id": "charlotte-hornets",
+      "team_name": "Charlotte Hornets",
+      "window_2020": "retooling",
+      "window_2025": "rebuilding",
+      "identity_2020": "A young roster hunting an offensive hub and a public identity.",
+      "identity_2025": "A lottery team built around a high-usage guard who is rarely available.",
+      "arc_note": "Charlotte got its face-of-the-franchise pick and still ended the horizon in the lottery. The identity landed; the wins did not.",
+      "verified": false
+    },
+    {
+      "team_id": "sacramento-kings",
+      "team_name": "Sacramento Kings",
+      "window_2020": "stalled",
+      "window_2025": "stalled",
+      "identity_2020": "A long-running lottery team searching for a stable backcourt.",
+      "identity_2025": "A play-in-adjacent roster still reshuffling its core.",
+      "arc_note": "Named here because the 2020 draft's largest value slid to Sacramento and then out of it. Removing that pick removes the trade that reshaped the frontcourt.",
+      "verified": false
+    },
+    {
+      "team_id": "indiana-pacers",
+      "team_name": "Indiana Pacers",
+      "window_2020": "stalled",
+      "window_2025": "contending",
+      "identity_2020": "A steady mid-tier East team without a lead creator.",
+      "identity_2025": "The fastest offense in the league, organized entirely around one passer.",
+      "arc_note": "Indiana is the clearest displacement case in this lab. Its five-year rise depended on a player it did not draft.",
+      "verified": false
+    },
+    {
+      "team_id": "philadelphia-76ers",
+      "team_name": "Philadelphia 76ers",
+      "window_2020": "contending",
+      "window_2025": "stalled",
+      "identity_2020": "A star-led East contender searching for guard creation.",
+      "identity_2025": "A high-payroll roster leaning on a homegrown guard through repeated absences.",
+      "arc_note": "The late-first pick became the floor-raiser. Pull it into the Top 3 and Philadelphia's worst stretches get worse.",
+      "verified": false
+    },
+    {
+      "team_id": "memphis-grizzlies",
+      "team_name": "Memphis Grizzlies",
+      "window_2020": "rising",
+      "window_2025": "retooling",
+      "identity_2020": "A young, fast, defense-first core needing shooting.",
+      "identity_2025": "A team that converted its shooting into a large trade return.",
+      "arc_note": "The draft-night acquisition at the end of round one supplied the spacing. Remove it and the spacing problem never gets solved the same way.",
+      "verified": false
+    },
+    {
+      "team_id": "portland-trail-blazers",
+      "team_name": "Portland Trail Blazers",
+      "window_2020": "closing-window",
+      "window_2025": "rebuilding",
+      "identity_2020": "A guard-led playoff team nearing the end of its run.",
+      "identity_2025": "A young roster built around forwards acquired in trades.",
+      "arc_note": "Portland is a secondary displacement case: it acquired 2020-class value rather than drafting it.",
+      "verified": false
+    }
+  ]
+}
