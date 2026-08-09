@@ -41,4 +41,5 @@ StandingRow
 
 - Static local files only — **no live APIs**
 - `source_notes` + `verification_status` required
-- Win totals may be demo-assembled; flip verified only after citation pass
+- **2024-25** is the only source-backed historical baseline
+- **2020-21…2023-24** are unverified provisional baselines for directional arcs — never present them as verified facts

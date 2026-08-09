@@ -121,4 +121,4 @@ Run the tests:
 python3 -m unittest discover -s logic/tests
 ```
 
-No live APIs, no LLM calls. Baseline historical facts are reviewed static inputs; model-assumption rows remain `verified=false` on purpose.
+No live APIs, no LLM calls. Draft/franchise facts and **2024–25** standings are reviewed static inputs; **2020–21…2023–24** standings are unverified provisional baselines; model-assumption rows remain `verified=false` on purpose.

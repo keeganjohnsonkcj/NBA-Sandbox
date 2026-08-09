@@ -13,7 +13,8 @@ Prefer credible alternate history over arcade chaos or fake precision. Show a de
 
 | Layer | Definition | Example |
 |-------|------------|---------|
-| **Historical fact** | Source-backed record from the static local data pack (`verified: true` where listed) | Real 2020 picks 1–14; actual standings files |
+| **Historical fact** | Source-backed record from the static local data pack (`verified: true` where listed) | Real 2020 picks 1–14; **2024–25** standings baseline |
+| **Unverified provisional baseline** | Local standings used for directional arcs only (`verified: false`) | **2020–21…2023–24** standings tables |
 | **Structured assumption** | Locked MVP rule | Stay-with-drafter through the fallout horizon; no exceptions |
 | **Internal model assumption** | Hand-authored knowledge input (`verified: false`) | Impact scores, fit tags, displacement value tiers |
 | **Speculative analysis** | Schema-bound fallout estimate / mock-report claims | Win deltas, seed movement, identity spotlights |

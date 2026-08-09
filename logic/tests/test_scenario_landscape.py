@@ -38,10 +38,14 @@ CACHE_PATH = default_cache_path()
 LANDSCAPE_PATH = default_landscape_path()
 
 
-@unittest.skipUnless(CACHE_PATH.exists(), "scenario cache not built")
 class ScenarioLandscapeShapeTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
+        if not CACHE_PATH.exists():
+            raise AssertionError(
+                f"Required release artifact missing: {CACHE_PATH}. "
+                "Run: python3 tools/build_scenario_cache.py"
+            )
         cls.cache = load_scenario_cache()
         cls.landscape = build_scenario_landscape(cache=cls.cache)
         cls.pack = load_data_pack()
@@ -120,8 +124,15 @@ class ScenarioLandscapeShapeTest(unittest.TestCase):
             self.assertNotIn(probe, payload)
 
 
-@unittest.skipUnless(CACHE_PATH.exists(), "scenario cache not built")
 class ScenarioLandscapeCheckModeTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        if not CACHE_PATH.exists():
+            raise AssertionError(
+                f"Required release artifact missing: {CACHE_PATH}. "
+                "Run: python3 tools/build_scenario_cache.py"
+            )
+
     def test_check_mode_passes_for_current_file(self) -> None:
         self.assertEqual(build_landscape(["--quiet"]), 0)
         self.assertEqual(build_landscape(["--check", "--quiet"]), 0)

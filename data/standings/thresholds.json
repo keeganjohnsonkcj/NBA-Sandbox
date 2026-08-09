@@ -8,11 +8,11 @@
     { "key": "lottery", "label": "Lottery", "seeds": [11, 15], "meaning": "Missed the postseason entirely." }
   ],
   "caveats": [
-    "Thresholds are actual win totals at each seed, not tie-breaker-aware cut lines.",
+    "Thresholds are baseline win totals at each seed, not tie-breaker-aware cut lines. Early-season baselines remain unverified provisional.",
     "The 2020-21 season was 72 games; every other horizon season was 82.",
     "Seeds 7-10 reflect regular-season order, not play-in results."
   ],
-  "verification_status": "derived-from-static-standings-library",
+  "verification_status": "mixed-final-horizon-verified-earlier-provisional",
   "seasons": [
     {
       "season_id": "2020-21",

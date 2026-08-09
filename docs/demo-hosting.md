@@ -8,18 +8,17 @@ Rebuild before publishing:
 
 ```bash
 python3 tools/quality_gate.py
-# or just:
-python3 app/export/build_demo_html.py
-cp app/export/redraft-lab-2020-demo.html dist/index.html
 ```
+
+GitHub Pages CI runs the same quality gate on `main` before uploading `_site/` from the rebuilt `dist/index.html`. Marker-only smoke checks are not enough to deploy.
 
 ## Fastest resume link (recommended)
 
 ### GitHub Pages
 
 1. Create a public GitHub repo (example name: `redraft-lab-2020`).
-2. Push this project (or at least `dist/index.html`).
-3. Settings → Pages → Deploy from branch → `/dist` (or put `index.html` at repo root / `docs/`).
+2. Push this project with generated cache/landscape/`dist` kept current via `tools/quality_gate.py`.
+3. Settings → Pages → source: GitHub Actions (workflow: Deploy GitHub Pages).
 4. Resume URL looks like:
 
 `https://YOUR_USERNAME.github.io/redraft-lab-2020/`

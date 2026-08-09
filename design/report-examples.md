@@ -20,10 +20,11 @@ Generator: deterministic mock — **not** an LLM and **not** a season simulator.
 
 ---
 
-## Biggest winners / losers
+## Paths added / paths forgone
 
-- Winners ≤3 bullets with `layer` tags  
-- Losers ≤3 bullets with `layer` tags  
+- `paths_added` ≤3 bullets with `layer` tags — draft-board additions only (not modeled fallout winners)
+- `paths_forgone` ≤3 bullets with `layer` tags — draft-board paths forgone only (not modeled fallout losers)
+- Modeled franchise winner/loser judgments live only under `league_fallout`
 
 ---
 

@@ -33,4 +33,4 @@ Obey array/string caps in the schema.
 
 ## Model-produced fields (then validated in code)
 
-`summary`, `winners`, `losers`, `butterfly_effects`, `franchise_impact`, `confidence`, `confidence_rationale`, `appendix`
+`summary`, `paths_added`, `paths_forgone`, `butterfly_effects`, `franchise_impact`, `confidence`, `confidence_rationale`, `appendix`

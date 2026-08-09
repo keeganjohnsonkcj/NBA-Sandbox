@@ -2,8 +2,8 @@
   "season_id": "2023-24",
   "season_type": "regular",
   "games_in_season": 82,
-  "verification_status": "pending-hand-verification",
-  "source_notes": "PLACEHOLDER \u2014 confirm final W-L and seed order against Basketball-Reference / NBA.com standings pages; record access date.",
+  "verification_status": "unverified-provisional-baseline",
+  "source_notes": "Unverified provisional baseline assembled for directional five-year arcs. Not a source-backed historical fact until cited against Basketball-Reference / NBA.com standings. Do not treat W-L or seed order as verified.",
   "conferences": {
     "east": [
       {
@@ -249,5 +249,6 @@
         "win_pct": 0.268
       }
     ]
-  }
+  },
+  "verified": false
 }

@@ -3,7 +3,7 @@
   "knowledge_layer_pass": {
     "id": "v1",
     "reviewed_date": "2026-08-04",
-    "summary": "Authoring-time trust pass: baseline draft/standings/franchise facts remain source-backed; impact scores, fit tags, identity shifts, win deltas, and displacement judgments stay labeled as internal model assumptions."
+    "summary": "Authoring-time trust pass: baseline draft, franchise identity, and 2024-25 standings remain source-backed; 2020-21 through 2023-24 standings are unverified provisional baselines; impact scores, fit tags, identity shifts, win deltas, and displacement judgments stay labeled as internal model assumptions."
   },
   "basketball_brain_pass": {
     "id": "v1",
@@ -209,6 +209,62 @@
       ],
       "note": "Reviewed static input. Draft slot ownership is baseline historical context for the locked Top 3 rewrite loop. Editable flags are product policy, not historical claims."
     },
+    "data/standings/2020-21.json": {
+      "input_kind": "unverified_provisional_baseline",
+      "verified": false,
+      "verified_fields": [],
+      "model_fields": [
+        "seed",
+        "team_id",
+        "team_name",
+        "wins",
+        "losses"
+      ],
+      "source_ids": [],
+      "note": "Unverified provisional baseline for directional 2020-21 arcs only. Not a source-backed historical fact."
+    },
+    "data/standings/2021-22.json": {
+      "input_kind": "unverified_provisional_baseline",
+      "verified": false,
+      "verified_fields": [],
+      "model_fields": [
+        "seed",
+        "team_id",
+        "team_name",
+        "wins",
+        "losses"
+      ],
+      "source_ids": [],
+      "note": "Unverified provisional baseline for directional 2021-22 arcs only. Not a source-backed historical fact."
+    },
+    "data/standings/2022-23.json": {
+      "input_kind": "unverified_provisional_baseline",
+      "verified": false,
+      "verified_fields": [],
+      "model_fields": [
+        "seed",
+        "team_id",
+        "team_name",
+        "wins",
+        "losses"
+      ],
+      "source_ids": [],
+      "note": "Unverified provisional baseline for directional 2022-23 arcs only. Not a source-backed historical fact."
+    },
+    "data/standings/2023-24.json": {
+      "input_kind": "unverified_provisional_baseline",
+      "verified": false,
+      "verified_fields": [],
+      "model_fields": [
+        "seed",
+        "team_id",
+        "team_name",
+        "wins",
+        "losses"
+      ],
+      "source_ids": [],
+      "note": "Unverified provisional baseline for directional 2023-24 arcs only. Not a source-backed historical fact."
+    },
     "data/standings/2024-25.json": {
       "input_kind": "source_backed_fact",
       "verified": true,
@@ -227,21 +283,21 @@
       "note": "Reviewed static input. 2024-25 standings are the fixed final-horizon baseline before the directional heuristic standings adjustment is applied."
     },
     "data/standings/thresholds.json": {
-      "input_kind": "source_backed_fact",
-      "verified": true,
-      "verified_fields": [
+      "input_kind": "mixed_fact_and_assumption",
+      "verified": false,
+      "verified_fields": [],
+      "model_fields": [
         "season_id",
         "games_in_season",
         "home_court_line",
         "playoff_line",
         "play_in_line"
       ],
-      "model_fields": [],
       "source_ids": [
         "nba-2024-25-standings",
         "basketball-reference-2024-25-standings"
       ],
-      "note": "Reviewed static input. Seed-band lines are read directly off the static standings library. Tie-breakers and play-in results are not modeled."
+      "note": "Mixed. 2024-25 band lines are derived from the source-backed final-horizon standings; earlier season lines inherit unverified provisional baselines. Tie-breakers and play-in results are not modeled."
     },
     "data/teams/franchise-index.json": {
       "input_kind": "source_backed_fact",
@@ -465,5 +521,5 @@
       "note": "Internal model assumption. Compressed reading of published coverage for methodology color. Opinions are not historical facts; no source text is stored."
     }
   },
-  "model_disclaimer": "The alternate timeline cannot be source-verified. Sources back baseline historical facts only. Fallout estimates come from a transparent directional heuristic overlay on static standings — internal model assumptions layered on reviewed static inputs, not a prediction engine."
+  "model_disclaimer": "The alternate timeline cannot be source-verified. Sources back draft/franchise facts and the 2024–25 standings baseline only; 2020–21 through 2023–24 standings are unverified provisional baselines. Fallout estimates and adjusted tables are modeled outputs from a directional heuristic overlay — not a prediction engine."
 }

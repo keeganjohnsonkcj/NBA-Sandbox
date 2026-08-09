@@ -9,7 +9,7 @@
   "live_apis": false,
   "llm_calls": false,
   "verification_status": "baseline-facts-reviewed-model-assumptions-labeled",
-  "verification_policy": "Baseline draft, team, and 2024-25 standings facts are reviewed static inputs (verified=true where listed). Player grades, team-fit context, displacement judgments, and fallout effects remain internal model assumptions (verified=false). See sources/verification-notes.json knowledge_layer_pass v1.",
+  "verification_policy": "Baseline draft, team, and 2024-25 standings facts are reviewed static inputs (verified=true where listed). Standings for 2020-21 through 2023-24 are unverified provisional baselines for directional arcs only. Player grades, team-fit context, displacement judgments, and fallout effects remain internal model assumptions (verified=false). See sources/verification-notes.json knowledge_layer_pass v1.",
   "allowed_reference_sources": [
     "https://www.basketball-reference.com/draft/NBA_2020.html",
     "https://www.nba.com/news/2020-nba-draft-results-picks-1-60",
@@ -26,7 +26,8 @@
     "Grantland is a voice reference only. It is not a source for anything in this pack.",
     "Knowledge Layer Pass v1 (2026-08-04): clarified fact vs assumption labeling; no model-math changes.",
     "Basketball Brain v1 (2026-08-04): archetypes.json + environments.json feed deterministic fit explanations; no win-delta math changes.",
-    "Value Removed v2 (2026-08-04): deepened displacement notes + sharper Ripple Effects copy; no win-delta math changes."
+    "Value Removed v2 (2026-08-04): deepened displacement notes + sharper Ripple Effects copy; no win-delta math changes.",
+    "Stabilization pass (2026-08-09): early standings labeled unverified provisional; path bullets separated from fallout winner/loser judgments."
   ],
   "files": [
     "drafts/2020/picks.json",

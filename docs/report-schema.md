@@ -18,8 +18,8 @@ TimelineReport
   confidence_rationale: string[]          # max 3
   what_changed: WhatChanged
   summary: string                         # max ~120 words
-  winners: Bullet[]                       # max 3
-  losers: Bullet[]                        # max 3
+  paths_added: Bullet[]                   # max 3; draft-board additions (not fallout winners)
+  paths_forgone: Bullet[]                 # max 3; draft-board paths forgone (not fallout losers)
   butterfly_effects: Bullet[]             # max 3; speculation
   franchise_impact: FranchiseBlurb[]      # max 3
   appendix: { facts, assumptions, speculation }
@@ -106,7 +106,7 @@ StandingsDelta
   model: "transparent_win_delta_v1"
   seasons: ["2020-21", ... "2024-25"]
   material_standings_shift: boolean
-  actual_standings_reference: object      # pointers / verification notes (not a second library)
+  actual_standings_reference: object      # path + baseline_trust per season (not a second library)
   projected_adjusted_standings: object|null
     # season_id -> { east: StandingRow[15], west: StandingRow[15] }
   affected_team_win_deltas: TeamWinDelta[]
@@ -126,6 +126,11 @@ ImpactCard
   confidence: "Medium" | "Low"
   uncertainty_note: string
 
+TeamWinDelta.by_season[].components (transparency only)
+  alt_season_curve, real_season_curve   # always both; rookies may differ; later seasons repeat the shared multiplier
+  # No legacy single season_curve field — win_delta = round(alt_peak×alt_curve − real_peak×real_curve) (clamped)
+
+
 FinalHorizon
   season_id: "2024-25"
   note: string                            # not-a-simulation disclaimer
@@ -136,7 +141,7 @@ FinalHorizon
 
 Shared standings library files: `data/standings/*.json` (NBA Sandbox reusable shape).
 
-UI: report shows **Projected Standings After 5 Years** (2024-25 East/West) as the quick visual, plus “Standings Fallout” impact cards and optional expanded Actual vs Adjusted tables.
+UI: report shows **Projected Standings After 5 Years** (2024-25 East/West) as the quick visual, plus “Standings Fallout” impact cards and optional expanded Baseline vs Modeled Adjustment tables.
 
 ---
 
@@ -169,7 +174,7 @@ generated ones field-for-field.
 4. Deterministic mock only (**no LLM calls** in app or export)  
 5. No `section_labels`  
 6. Standings overlay is **not** a simulation engine — transparent labeled deltas only  
-7. Unaffected teams keep actual wins; conferences stay East/West  
+7. Unaffected teams keep baseline wins; conferences stay East/West; adjusted tables are modeled outputs
 8. Python is the single generator. The export reads cached Python output; it never recomputes  
 9. Cached reports strip `source_status` URLs so an offline file cannot imply a live fetch  
 

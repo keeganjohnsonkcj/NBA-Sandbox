@@ -66,8 +66,8 @@ PARITY_SECTIONS = (
     "confidence",
     "summary",
     "what_changed",
-    "winners",
-    "losers",
+    "paths_added",
+    "paths_forgone",
     "butterfly_effects",
     "franchise_impact",
     "standings_delta",
@@ -186,8 +186,9 @@ class ScenarioCacheFileTest(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.path = default_cache_path()
         if not cls.path.exists():
-            raise unittest.SkipTest(
-                f"{cls.path} missing — run tools/build_scenario_cache.py"
+            raise AssertionError(
+                f"Required release artifact missing: {cls.path}. "
+                "Run: python3 tools/build_scenario_cache.py"
             )
         cls.cache = load_scenario_cache()
         cls.keys = cls.cache["scenario_keys"]
@@ -285,8 +286,12 @@ class CachedVersusLivePythonTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls) -> None:
-        if not default_cache_path().exists():
-            raise unittest.SkipTest("scenario cache missing")
+        path = default_cache_path()
+        if not path.exists():
+            raise AssertionError(
+                f"Required release artifact missing: {path}. "
+                "Run: python3 tools/build_scenario_cache.py"
+            )
         cls.cache = load_scenario_cache()
         cls.index = scenario_index(cls.cache)
 

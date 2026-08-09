@@ -220,8 +220,13 @@ class SourceIntegrityTest(unittest.TestCase):
         "data/reality/2020/actual-draft.json",
         "data/drafts/2020/picks.json",
         "data/standings/2024-25.json",
-        "data/standings/thresholds.json",
         "data/teams/franchise-index.json",
+    )
+    UNVERIFIED_STANDINGS_PATHS = (
+        "data/standings/2020-21.json",
+        "data/standings/2021-22.json",
+        "data/standings/2022-23.json",
+        "data/standings/2023-24.json",
     )
     BANNED_AFFIRMATIVE = (
         "true simulator",
@@ -268,6 +273,26 @@ class SourceIntegrityTest(unittest.TestCase):
             self.assertTrue(row.get("source_ids"), path)
             self.assertTrue(row.get("verified_fields"), path)
             self.assertTrue(row.get("note"), path)
+
+    def test_early_standings_are_unverified_provisional_baselines(self) -> None:
+        for path in self.UNVERIFIED_STANDINGS_PATHS:
+            row = self.datasets[path]
+            self.assertFalse(row["verified"], path)
+            self.assertEqual(
+                row.get("input_kind"), "unverified_provisional_baseline", path
+            )
+            self.assertIn("unverified provisional", (row.get("note") or "").lower())
+            season = path.rsplit("/", 1)[-1].removesuffix(".json")
+            doc = self.pack.standings_for(season)
+            self.assertEqual(
+                doc.get("verification_status"), "unverified-provisional-baseline", path
+            )
+            self.assertFalse(doc.get("verified", True), path)
+
+    def test_thresholds_dataset_is_not_labeled_fully_source_backed(self) -> None:
+        row = self.datasets["data/standings/thresholds.json"]
+        self.assertFalse(row["verified"])
+        self.assertEqual(row.get("input_kind"), "mixed_fact_and_assumption")
 
     def test_model_assumption_datasets_are_not_mislabeled_as_facts(self) -> None:
         for path in self.MODEL_ASSUMPTION_PATHS:

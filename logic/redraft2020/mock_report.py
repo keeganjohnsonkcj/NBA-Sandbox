@@ -18,9 +18,9 @@ from .report_schema import (
     HORIZON,
     MAX_BUTTERFLIES,
     MAX_FRANCHISE_IMPACT,
-    MAX_LOSERS,
+    MAX_PATHS_ADDED,
+    MAX_PATHS_FORGONE,
     MAX_SUMMARY_WORDS,
-    MAX_WINNERS,
     TITLE_CONTEXT,
     schema_what_changed_from_diff,
 )
@@ -95,8 +95,10 @@ def build_mock_timeline_report(
     summary = _build_summary(
         changed_rows, unchanged, rich_by_pick, material_change, pack
     )
-    winners = _build_winners(changed_rows, rich_by_pick, material_change, pack)
-    losers = _build_losers(changed_rows, rich_by_pick, material_change, pack)
+    paths_added = _build_paths_added(changed_rows, rich_by_pick, material_change, pack)
+    paths_forgone = _build_paths_forgone(
+        changed_rows, rich_by_pick, material_change, pack
+    )
     franchise_impact = _build_franchise_impact(
         changed_rows, rich_by_pick, diff, pack
     )
@@ -147,8 +149,8 @@ def build_mock_timeline_report(
         "confidence_rationale": rationale,
         "what_changed": what_changed,
         "summary": summary,
-        "winners": winners,
-        "losers": losers,
+        "paths_added": paths_added,
+        "paths_forgone": paths_forgone,
         "butterfly_effects": butterflies,
         "franchise_impact": franchise_impact,
         "appendix": appendix,
@@ -167,7 +169,7 @@ def _build_methodology() -> List[Dict[str, str]]:
     return [
         {
             "label": "Source-backed facts",
-            "body": "The real 2020 draft slots, picks 1–14 outcomes, franchise index, and 2024-25 standings are reviewed static inputs with source notes. Runtime reads local JSON only.",
+            "body": "The real 2020 draft slots, picks 1–14 outcomes, franchise index, and 2024–25 standings are reviewed static inputs with source notes. Seasons 2020–21 through 2023–24 are unverified provisional baselines, not cited historical facts. Runtime reads local JSON only.",
         },
         {
             "label": "Player/archetype inputs",
@@ -199,7 +201,7 @@ def _build_methodology() -> List[Dict[str, str]]:
         },
         {
             "label": "Five-year standings horizon",
-            "body": "The 2024-25 table is a fallout estimate from simplified win deltas on static standings — not a full season simulation, possession model, or prediction engine.",
+            "body": "The 2024–25 table is a fallout estimate from simplified win deltas on the source-backed final-horizon baseline. Earlier seasons in the five-year arc use unverified provisional baselines. This is not a full season simulation, possession model, or prediction engine.",
         },
     ]
 
@@ -292,22 +294,23 @@ def _pick_list(changed_rows: List[Dict[str, Any]]) -> str:
     return f"picks {', '.join(nums[:-1])}, and {nums[-1]}"
 
 
-def _build_winners(
+def _build_paths_added(
     changed_rows: List[Dict[str, Any]],
     rich_by_pick: Dict[int, Dict[str, Any]],
     material_change: bool,
     pack: DataPack,
 ) -> List[Dict[str, str]]:
+    """Draft-board additions only — not modeled fallout winners."""
     if not material_change:
         return [
             {
-                "text": "No material draft change — no alternate winners versus real life.",
+                "text": "No material draft change — no alternate paths added versus real life.",
                 "layer": "fact",
             }
         ]
     bullets: List[Dict[str, str]] = []
     for row in changed_rows:
-        if len(bullets) >= MAX_WINNERS:
+        if len(bullets) >= MAX_PATHS_ADDED:
             break
         rich = rich_by_pick[row["pick_number"]]
         alt = _player(pack, row["alt_player_id"])
@@ -320,30 +323,32 @@ def _build_winners(
                 "text": (
                     f"{rich['team_name']} add {alt.get('name')} ({alt.get('position')}, "
                     f"{_tags(alt)}) into a context where {env} "
+                    f"This is a board-path change, not a modeled franchise win. "
                     f"Uncertainty: early role chemistry remains speculative."
                 ),
                 "layer": "assumption",
             }
         )
-    return bullets[:MAX_WINNERS]
+    return bullets[:MAX_PATHS_ADDED]
 
 
-def _build_losers(
+def _build_paths_forgone(
     changed_rows: List[Dict[str, Any]],
     rich_by_pick: Dict[int, Dict[str, Any]],
     material_change: bool,
     pack: DataPack,
 ) -> List[Dict[str, str]]:
+    """Draft-board paths forgone — not modeled fallout losers."""
     if not material_change:
         return [
             {
-                "text": "No material draft change — no alternate losers versus real life.",
+                "text": "No material draft change — no alternate paths forgone versus real life.",
                 "layer": "fact",
             }
         ]
     bullets: List[Dict[str, str]] = []
     for row in changed_rows:
-        if len(bullets) >= MAX_LOSERS:
+        if len(bullets) >= MAX_PATHS_FORGONE:
             break
         rich = rich_by_pick[row["pick_number"]]
         real = _player(pack, row["real_player_id"])
@@ -355,12 +360,13 @@ def _build_losers(
                     f"{rich['team_name']} forgo {real.get('name')} "
                     f"({real.get('position')}; {_tags(real)}). "
                     f"In real life, {why} "
-                    f"Losing that path is a concrete board change; multi-year regret magnitude is uncertain."
+                    f"That is a concrete board-path change; multi-year regret magnitude is uncertain "
+                    f"and is not a modeled franchise-loss judgment."
                 ),
                 "layer": "fact",
             }
         )
-    return bullets[:MAX_LOSERS]
+    return bullets[:MAX_PATHS_FORGONE]
 
 
 def _build_butterflies(
@@ -599,7 +605,7 @@ def _build_appendix(
         "Picks 4–14 are UI historical context only and are not embedded in this report."
     )
     facts.append(
-        "Actual standings reference files live under data/standings/ (2020-21…2024-25)."
+        "Standings reference files live under data/standings/ (2020-21…2024-25); only 2024-25 is source-backed."
     )
 
     assumptions = list((diff.get("layers") or {}).get("assumptions") or [])

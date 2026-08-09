@@ -142,9 +142,10 @@ def validate_top3_scenario(
         warnings.append(
             f"Data pack verification_status="
             f"{pack.pack_meta.get('verification_status', 'unknown')}; "
-            "baseline draft/standings facts are reviewed static inputs, while "
-            "impact scores, fit tags, displacement judgments, and fallout "
-            "estimates remain internal model assumptions."
+            "baseline draft facts and 2024–25 standings are reviewed static "
+            "inputs; 2020–21 through 2023–24 standings are unverified "
+            "provisional baselines; impact scores, fit tags, displacement "
+            "judgments, and fallout estimates remain internal model assumptions."
         )
 
     if errors:

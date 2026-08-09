@@ -7,10 +7,11 @@
     "2023-24",
     "2024-25"
   ],
-  "verification_status": "assembled-pending-hand-verification",
+  "verification_status": "mixed-final-horizon-verified-earlier-provisional",
   "notes": [
-    "Records assembled for demo credibility; treat verified=false until citation pass vs Basketball-Reference / NBA.com.",
-    "Play-in era: seeds 7\u201310 may reflect final seed order after play-in where applicable \u2014 confirm on verification pass."
+    "2024-25 is the only source-backed historical standings baseline in this pack.",
+    "2020-21 through 2023-24 are unverified provisional baselines for directional five-year arcs — not cited historical facts.",
+    "Play-in era: seeds 7\u201310 may reflect final seed order after play-in where applicable."
   ],
   "files": [
     "2020-21.json",

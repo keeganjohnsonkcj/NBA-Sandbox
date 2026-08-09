@@ -34,7 +34,11 @@ def get_assumption_manifesto() -> Dict[str, Any]:
         },
         {
             "id": "horizon_standings",
-            "statement": "Standings fallout uses seasons 2020-21 through 2024-25 from the shared standings library.",
+            "statement": (
+                "Standings fallout covers 2020-21 through 2024-25: 2024-25 is the "
+                "source-backed baseline; 2020-21 through 2023-24 are unverified "
+                "provisional baselines; adjusted tables are modeled outputs."
+            ),
         },
         {
             "id": "stay_with_drafter",
@@ -46,7 +50,10 @@ def get_assumption_manifesto() -> Dict[str, Any]:
         },
         {
             "id": "unaffected_teams",
-            "statement": "Teams not involved in the Top 3 rewrite keep actual win totals; only relative seeds may move.",
+            "statement": (
+                "Teams not involved in the Top 3 rewrite keep baseline win totals; "
+                "only relative seeds may move. Adjusted standings are modeled outputs."
+            ),
         },
         {
             "id": "no_trades_ui",

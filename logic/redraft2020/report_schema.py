@@ -14,8 +14,12 @@ CONFIDENCE_BANDS = frozenset({"Medium", "Low"})
 BULLET_LAYERS = frozenset({"fact", "assumption", "speculation"})
 
 MAX_SUMMARY_WORDS = 120
-MAX_WINNERS = 3
-MAX_LOSERS = 3
+# Draft-change path bullets (not modeled fallout winner/loser judgments).
+MAX_PATHS_ADDED = 3
+MAX_PATHS_FORGONE = 3
+# Legacy aliases — prefer MAX_PATHS_* in new code.
+MAX_WINNERS = MAX_PATHS_ADDED
+MAX_LOSERS = MAX_PATHS_FORGONE
 MAX_BUTTERFLIES = 3
 MAX_FRANCHISE_IMPACT = 3
 MAX_CONFIDENCE_RATIONALE = 3
@@ -31,8 +35,8 @@ REQUIRED_TOP_LEVEL = (
     "confidence_rationale",
     "what_changed",
     "summary",
-    "winners",
-    "losers",
+    "paths_added",
+    "paths_forgone",
     "butterfly_effects",
     "franchise_impact",
     "appendix",
@@ -185,8 +189,16 @@ def validate_timeline_report(report: Dict[str, Any]) -> Tuple[bool, List[str]]:
     elif _word_count(summary) > MAX_SUMMARY_WORDS:
         errors.append(f"summary exceeds max ~{MAX_SUMMARY_WORDS} words")
 
-    _validate_bullets(report.get("winners"), "winners", MAX_WINNERS, errors)
-    _validate_bullets(report.get("losers"), "losers", MAX_LOSERS, errors)
+    # Legacy keys must stay absent — they contradicted league_fallout judgments.
+    for legacy in ("winners", "losers"):
+        if legacy in report:
+            errors.append(
+                f"{legacy} is removed; use paths_added / paths_forgone for draft-change facts"
+            )
+    _validate_bullets(report.get("paths_added"), "paths_added", MAX_PATHS_ADDED, errors)
+    _validate_bullets(
+        report.get("paths_forgone"), "paths_forgone", MAX_PATHS_FORGONE, errors
+    )
     _validate_bullets(
         report.get("butterfly_effects"),
         "butterfly_effects",
@@ -281,8 +293,8 @@ def _validate_language(report: Dict[str, Any], errors: List[str]) -> None:
     strings: List[str] = []
     for key in (
         "summary",
-        "winners",
-        "losers",
+        "paths_added",
+        "paths_forgone",
         "butterfly_effects",
         "franchise_impact",
         "league_fallout",

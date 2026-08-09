@@ -4,6 +4,30 @@
 
 const FALLOUT_SEASONS = ["2020-21", "2021-22", "2022-23", "2023-24", "2024-25"];
 const DEFAULT_SEASON = "2024-25";
+
+function seasonBaselineMeta(sd, season) {
+  return ((sd && sd.actual_standings_reference) || {})[season] || {};
+}
+
+function seasonBaselineIsUnverified(sd, season) {
+  const meta = seasonBaselineMeta(sd, season);
+  if (meta.verified === true || meta.baseline_trust === "source_backed") return false;
+  if (meta.baseline_trust === "unverified_provisional") return true;
+  const status = String(meta.verification_status || "");
+  if (status.includes("unverified") || status.includes("pending") || status.includes("PLACEHOLDER")) {
+    return true;
+  }
+  // Fail closed for early seasons when metadata is missing.
+  return season !== DEFAULT_SEASON;
+}
+
+function seasonBaselineLabel(sd, season) {
+  const meta = seasonBaselineMeta(sd, season);
+  if (meta.baseline_label) return meta.baseline_label;
+  return seasonBaselineIsUnverified(sd, season)
+    ? "Unverified provisional baseline"
+    : "Source-backed baseline";
+}
 const BAND_LABELS = {
   home: "1-4 · Home court",
   playoff: "5-6 · Playoff",
@@ -752,26 +776,31 @@ function renderFiveYearTimeline(report) {
   const metrics = renderKeyMetrics(lf);
   const arc = timelineArcSummary(cards, lf);
 
+  const sd = report.standings_delta || {};
   return `
     <section id="dossier-timeline" class="dossier-section timeline-arc dossier-anchor">
       <div class="section-head">
         <p class="hero-kicker">5-year timeline</p>
         <h3>2020–21 → 2024–25</h3>
         <p class="muted">Plausible simulated timeline from existing win-delta paths — not game-by-game seasons.</p>
+        <p class="muted tiny">2020–21…2023–24 rest on unverified provisional baselines; only 2024–25 is a source-backed historical table.</p>
       </div>
       <p class="timeline-arc-summary">${escapeHtml(arc)}</p>
       <ol class="timeline-beats">
         ${beats
-          .map(
-            (beat) => `
+          .map((beat) => {
+            const unverified = seasonBaselineIsUnverified(sd, beat.season);
+            const trust = unverified ? "Unverified provisional baseline" : "Source-backed baseline";
+            return `
           <li class="timeline-beat ${beat.tone}">
-            <span class="beat-season">${escapeHtml(beat.season)}</span>
+            <span class="beat-season">${escapeHtml(beat.season)}${unverified ? `<em class="beat-trust">unverified</em>` : ""}</span>
             <div class="beat-copy">
               <span class="beat-line">${escapeHtml(beat.line)}</span>
               <p class="beat-story">${escapeHtml(beat.story)}</p>
+              <p class="beat-trust-note">${escapeHtml(trust)}</p>
             </div>
-          </li>`
-          )
+          </li>`;
+          })
           .join("")}
       </ol>
       <div class="timeline-paths">${teamPaths}</div>
@@ -931,10 +960,11 @@ function renderConferenceFallout(report, seasonId) {
   );
 
   const strip = seasons
-    .map(
-      (s) =>
-        `<button type="button" class="season-chip ${s === season ? "active" : ""}" data-season="${escapeHtml(s)}">${escapeHtml(s)}</button>`
-    )
+    .map((s) => {
+      const unverified = seasonBaselineIsUnverified(sd, s);
+      const trust = unverified ? " · unverified" : "";
+      return `<button type="button" class="season-chip ${s === season ? "active" : ""} ${unverified ? "season-unverified" : ""}" data-season="${escapeHtml(s)}" title="${escapeHtml(seasonBaselineLabel(sd, s))}">${escapeHtml(s)}${trust}</button>`;
+    })
     .join('<span class="season-sep">|</span>');
 
   const tables = conferenceTablesForSeason(sd, season);
@@ -958,12 +988,17 @@ function renderConferenceFallout(report, seasonId) {
     )
     .join("");
 
+  const seasonTrust = seasonBaselineLabel(sd, season);
+  const seasonUnverified = seasonBaselineIsUnverified(sd, season);
   const balance =
     isFinal && (lf.conference_fallout || {}).balance_note
       ? lf.conference_fallout.balance_note
       : sd.material_standings_shift
-        ? "Only teams in the rewrite get win deltas. Everyone else keeps their real record and may still shift a seat."
-        : "Baseline board — conference shape stays real.";
+        ? "Only teams in the rewrite get win deltas. Everyone else keeps their baseline record and may still shift a seat."
+        : "Baseline board — conference shape stays on the loaded baseline.";
+  const trustNote = seasonUnverified
+    ? `${seasonTrust}: ${season} W-L/seeds are not cited historical facts.`
+    : `${seasonTrust}: ${season} is the reviewed final-horizon table.`;
 
   return `
     <article id="dossier-conference" class="fallout-board dossier-section dossier-anchor">
@@ -972,6 +1007,7 @@ function renderConferenceFallout(report, seasonId) {
           <p class="hero-kicker">Conference board · detail</p>
           <h3>${escapeHtml(season)} · playoff-race bands</h3>
           <p class="muted">${escapeHtml(balance)}</p>
+          <p class="muted tiny"><span class="source-pill ${seasonUnverified ? "assumption" : "verified"}">${escapeHtml(seasonTrust)}</span> ${escapeHtml(trustNote)}</p>
         </div>
         <div class="band-legend">
           <span><i class="band-dot home"></i>Home court</span>
@@ -993,7 +1029,7 @@ function renderConferenceFallout(report, seasonId) {
         </button>
       </div>
       <div class="conference-grid">${confBlocks}</div>
-      <p class="muted tiny">Actual vs adjusted where seats moved. Full method notes live in Trust.</p>
+      <p class="muted tiny">Baseline vs modeled adjustment where seats moved. Full method notes live in Trust.</p>
     </article>`;
 }
 
@@ -1460,7 +1496,7 @@ function renderStandingsDetails(sd) {
       ${listHtml(sd.how_this_estimate_works)}
     </details>
     <details class="estimate-details">
-      <summary>Actual vs adjusted, season by season</summary>
+      <summary>Baseline vs modeled adjustment, season by season</summary>
       ${expanded || "<p class='hint'>No seed movement large enough to highlight.</p>"}
     </details>
     <details class="estimate-details">
@@ -1518,10 +1554,10 @@ function renderSeasonCompare(sd, season) {
         .join("");
       return `
         <div class="standings-table-wrap">
-          <h4>${season} · ${conf.toUpperCase()}</h4>
+          <h4>${season} · ${conf.toUpperCase()} · ${escapeHtml(seasonBaselineLabel(sd, season))}</h4>
           <div class="standings-pair">
             <div>
-              <h5>Actual</h5>
+              <h5>Baseline</h5>
               <table class="standings-table"><thead><tr><th>#</th><th>Team</th><th>W</th></tr></thead><tbody>${actualBody}</tbody></table>
             </div>
             <div>
@@ -1548,6 +1584,7 @@ function renderMethodology(items) {
 
 function sourceStatusLabel(row) {
   const kind = row.input_kind || "";
+  if (kind === "unverified_provisional_baseline") return "unverified provisional baseline";
   if (kind === "source_backed_fact" || row.verified) return "source-backed fact";
   if (kind === "mixed_fact_and_assumption") return "mixed / reviewed static input";
   return "internal model assumption";

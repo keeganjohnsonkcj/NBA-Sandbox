@@ -77,4 +77,4 @@ rankings in JavaScript. Format docs: `docs/data-model.md`.
 
 ## Status
 
-**Knowledge Layer Pass v1** — baseline draft/standings/franchise facts are reviewed static inputs; impact/fit/displacement/consensus remain clearly labeled internal model assumptions.
+**Knowledge Layer Pass v1** — baseline draft, franchise, and **2024–25** standings facts are reviewed static inputs; **2020–21…2023–24** standings are unverified provisional baselines; impact/fit/displacement/consensus remain clearly labeled internal model assumptions.

@@ -88,10 +88,12 @@ class TestReportShape(unittest.TestCase):
         self.assertIn("No material draft change", report["summary"])
         self.assertEqual(report["franchise_impact"], [])
         self.assertEqual(report["confidence"], "Medium")
-        self.assertIn("No material draft change", report["winners"][0]["text"])
-        self.assertIn("No material draft change", report["losers"][0]["text"])
-        self.assertEqual(report["winners"][0]["layer"], "fact")
-        self.assertEqual(report["losers"][0]["layer"], "fact")
+        self.assertIn("No material draft change", report["paths_added"][0]["text"])
+        self.assertIn("No material draft change", report["paths_forgone"][0]["text"])
+        self.assertEqual(report["paths_added"][0]["layer"], "fact")
+        self.assertEqual(report["paths_forgone"][0]["layer"], "fact")
+        self.assertNotIn("winners", report)
+        self.assertNotIn("losers", report)
 
     def test_confidence_never_high(self):
         for raw in (SAMPLE, REALITY):
@@ -169,7 +171,7 @@ class TestReportShape(unittest.TestCase):
         blob = " ".join(
             [
                 report["summary"],
-                report["winners"][0]["text"],
+                report["paths_added"][0]["text"],
                 report["franchise_impact"][0]["summary"],
             ]
         ).lower()
@@ -187,7 +189,11 @@ class TestReportShape(unittest.TestCase):
                 )
             )
         )
-        self.assertIn("uncertain", report["winners"][0]["text"].lower() + report["franchise_impact"][0]["summary"].lower())
+        self.assertIn(
+            "uncertain",
+            report["paths_added"][0]["text"].lower()
+            + report["franchise_impact"][0]["summary"].lower(),
+        )
 
 
 class TestInvalidReportRejection(unittest.TestCase):

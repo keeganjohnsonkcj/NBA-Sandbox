@@ -72,7 +72,8 @@ reappear in the shipped file. See `docs/data-model.md` for the cache format.
 ## What is intentionally rough
 
 - Win deltas are a transparent directional heuristic overlay / static standings adjustment — plausible simulated timelines, **not** a game-by-game season engine or prediction oracle
-- Baseline draft and standings facts are reviewed static inputs; impact scores, fit tags, timelines,
+- Baseline draft facts and **2024–25** standings are reviewed static inputs; **2020–21 through 2023–24**
+  standings are unverified provisional baselines; impact scores, fit tags, timelines,
   and displacement value judgments remain hand-authored **`verified=false`** internal model assumptions
 - Results page follows a front-office dossier order (Results Page Format Pass v1): verdict → rewrite →
   league fallout → 2025 conference board → ripple/value removed → team dossiers → trust

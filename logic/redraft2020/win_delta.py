@@ -21,6 +21,13 @@ FINAL_HORIZON_NOTE = (
     "Projected from simplified win deltas, not a full season simulation."
 )
 
+# Only the final-horizon season is treated as a source-backed historical baseline.
+# Earlier seasons remain unverified provisional baselines for directional arcs.
+SOURCE_BACKED_STANDINGS_SEASONS = frozenset({FINAL_HORIZON_SEASON})
+UNVERIFIED_STANDINGS_STATUS = "unverified-provisional-baseline"
+BASELINE_TRUST_SOURCE_BACKED = "source_backed"
+BASELINE_TRUST_UNVERIFIED = "unverified_provisional"
+
 # Peak → mild fade (fractions of peak impact). Deterministic, not physics.
 # The rookie season is filled in per player from rookie_year_impact.
 SEASON_CURVE = {
@@ -103,29 +110,35 @@ def compute_team_season_deltas(
         for season in STANDINGS_SEASONS:
             if season == ROOKIE_SEASON:
                 # Each player arrives at his own rookie-season readiness.
-                raw = gain_peak * knowledge.rookie_curve(pack, alt_id) - loss_peak * knowledge.rookie_curve(
-                    pack, real_id
-                )
-                curve = round(knowledge.rookie_curve(pack, alt_id), 2)
+                alt_curve = round(knowledge.rookie_curve(pack, alt_id), 2)
+                real_curve = round(knowledge.rookie_curve(pack, real_id), 2)
+                raw = gain_peak * alt_curve - loss_peak * real_curve
             else:
-                curve = SEASON_CURVE[season]
-                raw = (gain_peak - loss_peak) * curve
+                shared = SEASON_CURVE[season]
+                alt_curve = shared
+                real_curve = shared
+                raw = (gain_peak - loss_peak) * shared
             delta = int(round(raw))
             delta = max(-MAX_SEASON_DELTA, min(MAX_SEASON_DELTA, delta))
+            components: Dict[str, Any] = {
+                "alt_player_id": alt_id,
+                "real_player_id": real_id,
+                "alt_peak_impact": gain_peak,
+                "real_peak_impact": loss_peak,
+                # Always both curves: rookie seasons may differ; later seasons
+                # repeat the shared multiplier on each side. No legacy
+                # single season_curve field — that misrepresented rookies.
+                "alt_season_curve": alt_curve,
+                "real_season_curve": real_curve,
+                "fit_bonus_alt": alt_fit["bonus"],
+                "fit_bonus_real": real_fit["bonus"],
+            }
             season_rows.append(
                 {
                     "season_id": season,
                     "win_delta": delta,
                     "delta_label": _label_for_delta(delta),
-                    "components": {
-                        "alt_player_id": alt_id,
-                        "real_player_id": real_id,
-                        "alt_peak_impact": gain_peak,
-                        "real_peak_impact": loss_peak,
-                        "season_curve": curve,
-                        "fit_bonus_alt": alt_fit["bonus"],
-                        "fit_bonus_real": real_fit["bonus"],
-                    },
+                    "components": components,
                 }
             )
         out.append(
@@ -145,10 +158,52 @@ def compute_team_season_deltas(
                 },
                 "notes": [
                     "Static impact-model scores plus a team fit adjustment — not a season simulator.",
-                    "Unaffected teams stay at actual wins; only Top 3 rewrite teams receive deltas.",
+                    "Unaffected teams stay at baseline wins; only Top 3 rewrite teams receive deltas.",
                 ],
             }
         )
+    return out
+
+
+def standings_baseline_trust(season_id: str, verification_status: Optional[str] = None) -> str:
+    """
+    Classify a season baseline as source-backed or unverified provisional.
+
+    Fail closed: only seasons in SOURCE_BACKED_STANDINGS_SEASONS (currently
+    2024–25) may resolve to source-backed, and only with an explicit
+    baseline-source-backed status. Early seasons, unknown seasons, empty
+    statuses, and accidental mislabels all return unverified.
+    """
+    if season_id not in SOURCE_BACKED_STANDINGS_SEASONS:
+        return BASELINE_TRUST_UNVERIFIED
+    status = (verification_status or "").strip().lower()
+    if status == "baseline-source-backed":
+        return BASELINE_TRUST_SOURCE_BACKED
+    return BASELINE_TRUST_UNVERIFIED
+
+
+def standings_baseline_label(trust: str) -> str:
+    if trust == BASELINE_TRUST_SOURCE_BACKED:
+        return "Source-backed baseline"
+    return "Unverified provisional baseline"
+
+
+def build_actual_standings_reference(pack: DataPack) -> Dict[str, Any]:
+    """Season → path/trust metadata for UI honesty labels (not a second library)."""
+    out: Dict[str, Any] = {}
+    for season in STANDINGS_SEASONS:
+        actual = pack.standings_for(season)
+        status = actual.get("verification_status") or UNVERIFIED_STANDINGS_STATUS
+        trust = standings_baseline_trust(season, status)
+        out[season] = {
+            "path": f"data/standings/{season}.json",
+            "games_in_season": actual.get("games_in_season"),
+            "verification_status": status,
+            "baseline_trust": trust,
+            "baseline_label": standings_baseline_label(trust),
+            "verified": trust == BASELINE_TRUST_SOURCE_BACKED,
+            "source_notes": actual.get("source_notes"),
+        }
     return out
 
 
@@ -162,17 +217,12 @@ def build_adjusted_standings(
         for row in team["by_season"]:
             delta_map[(team["team_id"], row["season_id"])] = int(row["win_delta"])
 
-    actual_ref = {}
+    actual_ref = build_actual_standings_reference(pack)
     projected = {}
     playoff_notes: List[str] = []
 
     for season in STANDINGS_SEASONS:
         actual = pack.standings_for(season)
-        actual_ref[season] = {
-            "games_in_season": actual.get("games_in_season"),
-            "verification_status": actual.get("verification_status"),
-            "source_notes": actual.get("source_notes"),
-        }
         projected[season] = {"east": [], "west": []}
         for conf in ("east", "west"):
             rows = deepcopy(actual["conferences"][conf])
@@ -227,17 +277,20 @@ def build_adjusted_standings(
         "standings_implications": implications,
         "playoff_seed_notes": playoff_notes[:12],
         "unaffected_teams_note": (
-            "Teams not involved in the Top 3 rewrite keep actual win totals; "
-            "only relative seeding may change when affected teams move."
+            "Teams not involved in the Top 3 rewrite keep baseline win totals; "
+            "only relative seeding may change when affected teams move. "
+            "Adjusted tables are modeled outputs."
         ),
         "how_this_estimate_works": [
-            "Actual East/West standings come from the static NBA Sandbox standings library.",
+            "Only the 2024–25 standings table is a source-backed historical baseline.",
+            "Seasons 2020–21 through 2023–24 are unverified provisional baselines used for directional arcs — not cited historical facts.",
             "Only teams involved in the Top 3 rewrite receive estimated win deltas.",
-            "Unaffected teams stay at (or near) real win totals; the table is then re-sorted.",
+            "Unaffected teams stay at (or near) baseline win totals; adjusted tables and fallout are modeled outputs.",
             "This is a transparent heuristic overlay — not a full season simulation.",
         ],
         "uncertainty_notes": [
             "Win deltas are labeled estimates from a transparent heuristic — not predictions.",
+            "Early-horizon baselines (2020–21…2023–24) remain unverified provisional inputs.",
             "Opponent strength, injuries, coaching, and transactions are not modeled.",
             "Play-in and tie-breaker nuances are ignored beyond win totals.",
             "Confidence for standings fallout stays Low/Medium by product policy.",
@@ -748,9 +801,7 @@ def build_standings_delta_section(
             "band_definitions": knowledge.band_definitions(pack),
             "thresholds": _threshold_reference(pack),
             "material_standings_shift": False,
-            "actual_standings_reference": {
-                s: {"path": f"data/standings/{s}.json"} for s in STANDINGS_SEASONS
-            },
+            "actual_standings_reference": build_actual_standings_reference(pack),
             "projected_adjusted_standings": None,
             "final_horizon_standings": baseline,
             "affected_team_win_deltas": [],
@@ -765,15 +816,17 @@ def build_standings_delta_section(
             "playoff_seed_notes": [
                 "No material draft change — no standings shift applied."
             ],
-            "unaffected_teams_note": "All teams remain at actual standings.",
+            "unaffected_teams_note": "All teams remain at baseline standings.",
             "how_this_estimate_works": [
-                "Actual East/West standings come from the static NBA Sandbox standings library.",
+                "Only the 2024–25 standings table is a source-backed historical baseline.",
+                "Seasons 2020–21 through 2023–24 are unverified provisional baselines used for directional arcs — not cited historical facts.",
                 "Only teams involved in the Top 3 rewrite receive estimated win deltas.",
-                "Unaffected teams stay at (or near) real win totals; the table is then re-sorted.",
+                "Unaffected teams stay at (or near) baseline win totals; the table is then re-sorted.",
                 "This is a transparent heuristic overlay — not a full season simulation.",
             ],
             "uncertainty_notes": [
-                "Baseline reality standings only; no alternate fallout."
+                "Baseline reality standings only; no alternate fallout.",
+                "Early-horizon baselines (2020–21…2023–24) remain unverified provisional inputs.",
             ],
             "confidence": "Medium",
         }

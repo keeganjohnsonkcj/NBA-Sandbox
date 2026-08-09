@@ -24,7 +24,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Prepare site root from dist
+      - name: Run full quality gate
+        run: |
+          set -euo pipefail
+          python3 tools/quality_gate.py
+
+      - name: Prepare site root from rebuilt dist
         run: |
           set -euo pipefail
           rm -rf _site
@@ -39,9 +44,9 @@ jobs:
           html = Path("_site/index.html").read_text(encoding="utf-8", errors="replace")
           size = Path("_site/index.html").stat().st_size
           assert size > 1_000_000, f"demo HTML too small: {size}"
-          for needle in ("Redraft Lab", "Famous forks", "pick-row"):
+          for needle in ("Redraft Lab", "Famous forks", "pick-row", "Unverified provisional"):
               assert needle in html, f"missing marker: {needle}"
-          print(f"Prepared site root: {size} bytes")
+          print(f"Prepared site root from quality-gated dist/: {size} bytes")
           PY
           ls -la _site
 
