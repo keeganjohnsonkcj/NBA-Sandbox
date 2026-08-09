@@ -50,7 +50,7 @@ BASELINE = ("anthony-edwards", "james-wiseman", "lamelo-ball")
 # that moves value across conferences, and the two ends of the cache ordering.
 SMOKE_SCENARIOS = (
     BASELINE,
-    # Famous forks pinned on the landing surface
+    # Famous forks pinned inside Interesting Scenarios
     ("lamelo-ball", "anthony-edwards", "james-wiseman"),
     ("anthony-edwards", "lamelo-ball", "james-wiseman"),
     ("desmond-bane", "tyrese-haliburton", "tyrese-maxey"),

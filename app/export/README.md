@@ -25,10 +25,10 @@ Same product rules as the local app: **2020 Top 3 only**, **directional heuristi
 ## What works
 
 - Redraft Lab: 2020 title + Internal concept demo labeling
-- Top 3 dropdowns (curated 15-player board)
+- Top 3 dropdowns (curated 15-player board) as the primary action, plus Run timeline
+- Collapsed **Interesting Scenarios** accordion (Famous forks + Scenario Landscape cards; click to load a Top 3)
 - Read-only picks 4–14
-- Scenario Landscape insight cards (click to load a Top 3 into the dropdowns)
-- Run timeline → the alternate-timeline results view (rewrite → verdict → 5-year arc → teams → why → trust)
+- Run timeline → alternate-timeline results (rewrite → verdict → Most Fascinating Scenario → 5-year arc → teams → why → trust)
 - Big headline result, biggest winner / biggest loser / most changed identity, compact key metrics
 - East and West standings side by side with Home court / Playoff / Play-in / Lottery bands,
   concise row notes (`Warriors 7→2 +7W`, `Hornets 14→15 -6W`, `Wolves 6→8 -2W`), and a

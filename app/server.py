@@ -97,7 +97,7 @@ def bootstrap_payload() -> Dict[str, Any]:
             key=lambda row: (row.get("original_pick") or 999, row["name"]),
         )
     ]
-    # Famous forks for the landing surface — emotional hooks, not landscape extremes.
+    # Famous forks inside Interesting Scenarios — emotional hooks, not landscape extremes.
     # Each selection triplet is a valid cached Top 3 key.
     presets = [
         {

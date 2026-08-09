@@ -106,9 +106,10 @@ class ExportBuildTest(unittest.TestCase):
             "noChangeCallout",
             "warningsPanel",
             "assumptionsPanel",
-            "featuredPanel",
+            "interestingScenariosPanel",
+            "featuredGroup",
             "featuredRoot",
-            "landscapePanel",
+            "landscapeGroup",
             "landscapeRoot",
         ):
             self.assertIn(f'id="{element_id}"', self.html, element_id)
@@ -372,6 +373,7 @@ class ResultsPageFormatTest(unittest.TestCase):
             "renderRewriteBoard(report)",
             "renderDossierNav(report)",
             "renderDossierHeader(report)",
+            "renderMostFascinatingScenario(report)",
             "renderFiveYearTimeline(report)",
             "renderTeamDossiers(report)",
             "renderWhyItHappened(report)",
@@ -381,7 +383,7 @@ class ResultsPageFormatTest(unittest.TestCase):
         ]
         # Positions inside renderReport's template, not function definitions.
         report_fn = self.app_js.index("function renderReport(report)")
-        report_body = self.app_js[report_fn : report_fn + 1200]
+        report_body = self.app_js[report_fn : report_fn + 1400]
         positions = [report_body.index(marker) for marker in order]
         self.assertEqual(positions, sorted(positions))
 
@@ -473,10 +475,12 @@ class ResultsPageFormatTest(unittest.TestCase):
     def test_export_shell_and_renderer_keep_dossier_markers(self) -> None:
         self.assertIn("Your 2020–25 rewrite", self.html)
         self.assertIn("Alternate timeline", self.html)
-        self.assertIn("featuredPanel", self.html)
+        self.assertIn("interestingScenariosPanel", self.html)
+        self.assertIn("Interesting Scenarios", self.html)
         self.assertIn("Famous forks", self.html)
-        self.assertIn("landscapePanel", self.html)
+        self.assertIn("landscapeGroup", self.html)
         self.assertIn("function renderFeaturedForks", self.html)
+        self.assertIn("function renderMostFascinatingScenario", self.html)
         self.assertIn("function renderDossierHeader", self.html)
         self.assertIn("function renderDossierNav", self.html)
         self.assertIn("function renderFiveYearTimeline", self.html)
@@ -485,6 +489,7 @@ class ResultsPageFormatTest(unittest.TestCase):
         self.assertIn("Load this Top 3", self.html)
         self.assertIn("Load &amp; run timeline", self.html)
         self.assertIn('id="dossier-verdict"', self.html)
+        self.assertIn('id="dossier-fascinating"', self.html)
         self.assertIn('id="dossier-timeline"', self.html)
         self.assertIn("dossier-nav-chip", self.html)
         self.assertIn("timeline-arc-summary", self.html)
@@ -495,12 +500,22 @@ class ResultsPageFormatTest(unittest.TestCase):
             "renderFeaturedForks",
             "loadFeaturedFork",
             "featuredForkList",
+            "renderMostFascinatingScenario",
+            "mostFascinatingScenario",
             "seasonBeatProse",
             "timelineArcSummary",
         ):
             self.assertIn(f"function {symbol}", self.app_js, symbol)
         self.assertIn("featured-card", self.app_js)
+        self.assertIn("interestingScenariosPanel", self.app_js)
         self.assertIn(".featured-grid", self.app_css)
+        self.assertIn(".interesting-scenarios", self.app_css)
+        self.assertIn(".fascinating-scenario", self.app_css)
+        # Closed <details> must hide non-summary children (Chromium flex-summary leak).
+        self.assertIn(
+            ".quiet-details:not([open]) > *:not(summary)",
+            self.app_css,
+        )
         self.assertIn(".timeline-arc-summary", self.app_css)
         self.assertIn("Rookie year", self.app_js)
 

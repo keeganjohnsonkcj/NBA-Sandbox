@@ -94,7 +94,7 @@ Folders are scoped to **Redraft Lab: 2020** for now (under the NBA Sandbox umbre
 
 **Logic + local UI + offline export available.** Open the app with `python3 app/server.py` → http://127.0.0.1:8765/
 
-Landing surface includes **Famous forks** (Ball to Minnesota, Warriors skip Wiseman, later stars Top 3) — one click loads the rewrite and runs the timeline. Public hosting notes: `docs/demo-hosting.md`.
+The primary surface is picks 1–3 + **Run timeline**. Collapsed **Interesting Scenarios** holds Famous forks (Ball to Minnesota, Warriors skip Wiseman, later stars Top 3) and landscape Top 3 cards — one click loads a rewrite and runs the timeline. Public hosting notes: `docs/demo-hosting.md`.
 
 Rebuild the shareable artifacts:
 

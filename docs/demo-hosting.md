@@ -31,4 +31,4 @@ GitHub Pages CI runs the same quality gate on `main` before uploading `_site/` f
 
 ## What employers should click
 
-Lead with a famous fork on the page (“Ball to Minnesota”, “Warriors skip Wiseman”, or “Later stars go Top 3”), then skim the 5-year timeline story.
+Open **Interesting Scenarios**, load a Famous fork (“Ball to Minnesota”, “Warriors skip Wiseman”, or “Later stars go Top 3”) or a landscape card, then skim the Quick Verdict, Most Fascinating Scenario, and 5-year timeline story.

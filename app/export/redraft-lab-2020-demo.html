@@ -227,6 +227,10 @@ button:disabled {
   margin-top: 14px;
 }
 
+.utility-row.scenarios-row {
+  grid-template-columns: 1fr;
+}
+
 .quiet-details,
 .system-note {
   padding: 14px 16px;
@@ -239,6 +243,40 @@ button:disabled {
   cursor: pointer;
   color: #dfe6ed;
   font-weight: 750;
+}
+
+.quiet-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  list-style: none;
+}
+
+.quiet-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.quiet-details > summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 1px solid var(--line-strong);
+  color: var(--gold);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+.quiet-details[open] > summary::after {
+  content: "−";
+}
+
+/* Chromium: display:flex on <summary> can leak closed <details> contents. */
+.quiet-details:not([open]) > *:not(summary) {
+  display: none;
 }
 
 .readonly {
@@ -1720,41 +1758,31 @@ li {
   text-transform: uppercase;
 }
 
-/* ------------------------------------------------------- famous forks / featured */
+/* ------------------------------------------------------- interesting scenarios / featured */
 
-.featured-panel {
-  margin: 18px 0 0;
-  padding: 20px 22px;
-  border: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(212, 175, 55, 0.08), rgba(255, 255, 255, 0.015));
-  box-shadow: var(--shadow);
+.interesting-scenarios {
+  width: 100%;
 }
 
-.featured-header,
-.landscape-header {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
+.interesting-scenarios-body {
+  display: grid;
   gap: 18px;
-  margin-bottom: 14px;
+  margin-top: 12px;
 }
 
-.featured-header h2,
-.landscape-header h2 {
-  margin: 0;
-  font-family: var(--display);
-  font-size: clamp(1.4rem, 2.4vw, 2rem);
+.interesting-group-label {
+  margin: 0 0 4px;
+  color: var(--cream);
+  font-size: 0.82rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.featured-honesty,
-.landscape-honesty {
-  max-width: 420px;
-  margin: 0;
+.interesting-group-note {
+  margin: 0 0 10px;
   color: var(--muted);
   font-size: 0.78rem;
-  text-align: right;
   line-height: 1.35;
 }
 
@@ -1864,18 +1892,49 @@ li {
 
 /* ------------------------------------------------------- scenario landscape */
 
-.landscape-panel {
-  margin: 18px 0;
-  padding: 20px 22px;
-  border: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
-  box-shadow: var(--shadow);
-}
-
 .landscape-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 10px;
+}
+
+.fascinating-scenario {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.08), rgba(255, 255, 255, 0.015));
+}
+
+.fascinating-scenario .section-head {
+  margin-bottom: 8px;
+}
+
+.fascinating-scenario .section-head h3 {
+  margin: 4px 0 0;
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+}
+
+.fascinating-line {
+  margin: 0 0 8px;
+  color: var(--gold);
+  font-size: 0.95rem;
+  font-weight: 750;
+}
+
+.fascinating-explanation {
+  margin: 0;
+  max-width: 68ch;
+  color: #d7dde4;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.fascinating-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.35;
 }
 
 .landscape-card {
@@ -1976,19 +2035,8 @@ li {
   .draft-stage,
   .conference-grid,
   .utility-row,
-  .fallout-head,
-  .landscape-header {
+  .fallout-head {
     grid-template-columns: 1fr;
-  }
-
-  .landscape-header {
-    display: grid;
-    align-items: start;
-  }
-
-  .landscape-honesty {
-    text-align: left;
-    max-width: none;
   }
 
   .fallout-head {
@@ -2085,11 +2133,6 @@ li {
     grid-template-columns: 1fr;
   }
 
-  .featured-honesty,
-  .landscape-honesty {
-    text-align: left;
-  }
-
   .timeline-beat {
     grid-template-columns: 1fr;
     gap: 4px;
@@ -2184,30 +2227,29 @@ li {
       </div>
     </section>
 
-    <section class="featured-panel" id="featuredPanel" hidden>
-      <div class="featured-header">
-        <div>
-          <p class="eyebrow">Start here</p>
-          <h2>Famous forks</h2>
-        </div>
-        <p class="featured-honesty">
-          One click loads a classic “what if” and runs the timeline.
+    <section class="utility-row scenarios-row">
+      <details class="quiet-details interesting-scenarios" id="interestingScenariosPanel" hidden>
+        <summary>Interesting Scenarios</summary>
+        <p class="hint">
+          Explore famous what-ifs and fascinating Top 3 combinations.
         </p>
-      </div>
-      <div id="featuredRoot" class="featured-grid"></div>
-    </section>
-
-    <section class="landscape-panel" id="landscapePanel" hidden>
-      <div class="landscape-header">
-        <div>
-          <p class="eyebrow">Scenario Landscape</p>
-          <h2>Interesting Top 3 rewrites</h2>
+        <div class="interesting-scenarios-body">
+          <div class="interesting-group" id="featuredGroup" hidden>
+            <p class="interesting-group-label">Famous forks</p>
+            <p class="interesting-group-note">
+              One click loads a classic “what if” and runs the timeline.
+            </p>
+            <div id="featuredRoot" class="featured-grid"></div>
+          </div>
+          <div class="interesting-group" id="landscapeGroup" hidden>
+            <p class="interesting-group-label">Interesting Top 3 rewrites</p>
+            <p class="interesting-group-note">
+              Rankings inside this sandbox timeline model — interesting rewrites, not exact season predictions.
+            </p>
+            <div id="landscapeRoot" class="landscape-grid"></div>
+          </div>
         </div>
-        <p class="landscape-honesty">
-          Rankings inside this sandbox timeline model — interesting rewrites, not exact season predictions.
-        </p>
-      </div>
-      <div id="landscapeRoot" class="landscape-grid"></div>
+      </details>
     </section>
 
     <section class="utility-row">
@@ -2494,19 +2536,30 @@ function featuredForkList() {
   return Array.isArray(forks) ? forks.slice(0, 3) : [];
 }
 
+function syncInterestingScenariosPanel() {
+  const panel = $("interestingScenariosPanel");
+  if (!panel) return;
+  const featuredGroup = $("featuredGroup");
+  const landscapeGroup = $("landscapeGroup");
+  const hasFeatured = featuredGroup && !featuredGroup.hidden;
+  const hasLandscape = landscapeGroup && !landscapeGroup.hidden;
+  panel.hidden = !(hasFeatured || hasLandscape);
+}
+
 function renderFeaturedForks() {
-  const panel = $("featuredPanel");
+  const group = $("featuredGroup");
   const root = $("featuredRoot");
-  if (!panel || !root) return;
+  if (!group || !root) return;
 
   const forks = featuredForkList();
   if (!forks.length) {
-    panel.hidden = true;
+    group.hidden = true;
     root.innerHTML = "";
+    syncInterestingScenariosPanel();
     return;
   }
 
-  panel.hidden = false;
+  group.hidden = false;
   root.innerHTML = forks
     .map((fork) => {
       const picks = (fork.selections || [])
@@ -2533,6 +2586,7 @@ function renderFeaturedForks() {
       if (fork) loadFeaturedFork(fork);
     });
   });
+  syncInterestingScenariosPanel();
 }
 
 async function loadFeaturedFork(fork) {
@@ -2546,19 +2600,20 @@ async function loadFeaturedFork(fork) {
 }
 
 function renderLandscape() {
-  const panel = $("landscapePanel");
+  const group = $("landscapeGroup");
   const root = $("landscapeRoot");
-  if (!panel || !root) return;
+  if (!group || !root) return;
 
   const landscape = bootstrap.scenario_landscape;
   const insights = (landscape && landscape.insights) || [];
   if (!insights.length) {
-    panel.hidden = true;
+    group.hidden = true;
     root.innerHTML = "";
+    syncInterestingScenariosPanel();
     return;
   }
 
-  panel.hidden = false;
+  group.hidden = false;
   root.innerHTML = insights
     .map((insight) => {
       const picks = (insight.picks || [])
@@ -2588,6 +2643,7 @@ function renderLandscape() {
       if (insight) loadLandscapeScenario(insight);
     });
   });
+  syncInterestingScenariosPanel();
 }
 
 async function loadLandscapeScenario(insight) {
@@ -2781,6 +2837,7 @@ function renderReport(report) {
     ${renderRewriteBoard(report)}
     ${renderDossierNav(report)}
     ${renderDossierHeader(report)}
+    ${renderMostFascinatingScenario(report)}
     ${renderFiveYearTimeline(report)}
     ${renderTeamDossiers(report)}
     ${renderWhyItHappened(report)}
@@ -2808,8 +2865,11 @@ function dossierNavItems(report) {
   const items = [
     { id: "dossier-rewrite", label: "Rewrite" },
     { id: "dossier-verdict", label: "Verdict" },
-    { id: "dossier-timeline", label: "Timeline" },
   ];
+  if (mostFascinatingScenario(report)) {
+    items.push({ id: "dossier-fascinating", label: "Fascinating" });
+  }
+  items.push({ id: "dossier-timeline", label: "Timeline" });
   if (hasTeams) items.push({ id: "dossier-teams", label: "Teams" });
   if (hasWhy) items.push({ id: "dossier-why", label: "Why" });
   items.push({ id: "dossier-conference", label: "Board" });
@@ -2866,6 +2926,96 @@ function renderDossierHeader(report) {
       <p class="headline-result">${escapeHtml(lf.result_line || report.summary || "")}</p>
       <p class="headline-sub">${escapeHtml(lf.subhead || "")}</p>
       ${renderTakeStrip(lf)}
+    </section>`;
+}
+
+function scenarioKeyFromSelections(selections) {
+  const byPick = {};
+  for (const sel of selections || []) {
+    byPick[sel.pick_number] = sel.player_id;
+  }
+  if (!byPick[1] || !byPick[2] || !byPick[3]) return "";
+  return `p1=${byPick[1]}|p2=${byPick[2]}|p3=${byPick[3]}`;
+}
+
+function landscapeInsightForReport(report) {
+  const landscape = (bootstrap && bootstrap.scenario_landscape) || {};
+  const insights = landscape.insights || [];
+  if (!insights.length) return null;
+  const key =
+    (typeof report.scenario_id === "string" && report.scenario_id.indexOf("p1=") === 0
+      ? report.scenario_id
+      : "") || scenarioKeyFromSelections(currentSelections());
+  if (!key) return null;
+  return insights.find((row) => row.scenario_key === key) || null;
+}
+
+function mostFascinatingScenario(report) {
+  const lf = report.league_fallout || {};
+  if (lf.result_kind === "baseline") return null;
+
+  const matched = landscapeInsightForReport(report);
+  if (matched) {
+    const metric = matched.metric || {};
+    const metricDisplay = metric.display || metric.value || "";
+    return {
+      kicker: matched.card_title || "Landscape highlight",
+      title: matched.label || "Most fascinating angle",
+      line: metricDisplay ? String(metricDisplay) : "",
+      explanation: matched.summary || matched.metric_explanation || "",
+      note: "This Top 3 is one of the sandbox landscape highlights — ranked inside this model, not a prediction.",
+    };
+  }
+
+  const candidates = [
+    { spot: lf.biggest_winner, label: "Biggest franchise winner", tone: "good" },
+    { spot: lf.biggest_loser, label: "Biggest franchise cost", tone: "bad" },
+    { spot: lf.most_changed_identity, label: "Most changed identity", tone: "flat" },
+  ].filter((row) => row.spot);
+
+  if (!candidates.length) return null;
+
+  candidates.sort((a, b) => {
+    const aPeak = Math.abs(Number(a.spot.peak_win_delta || 0));
+    const bPeak = Math.abs(Number(b.spot.peak_win_delta || 0));
+    if (bPeak !== aPeak) return bPeak - aPeak;
+    const aId = Number(a.spot.identity_shift || 0);
+    const bId = Number(b.spot.identity_shift || 0);
+    return bId - aId;
+  });
+
+  const pick = candidates[0];
+  const spot = pick.spot;
+  const delta = Number(spot.peak_win_delta || 0);
+  const deltaText = `${delta > 0 ? "+" : ""}${delta} W peak`;
+  return {
+    kicker: pick.label,
+    title: spot.short_name || spot.team_name || "Franchise swing",
+    line: `${deltaText}${spot.player_line ? ` · ${spot.player_line}` : ""}`,
+    explanation: spot.why || spot.headline || lf.result_line || "",
+    note: "Featured implication from this Top 3’s fallout estimate — directional, not a prediction.",
+    tone: pick.tone,
+  };
+}
+
+function renderMostFascinatingScenario(report) {
+  const featured = mostFascinatingScenario(report);
+  if (!featured) return "";
+  const tone = featured.tone ? ` ${featured.tone}` : "";
+  return `
+    <section id="dossier-fascinating" class="dossier-section fascinating-scenario dossier-anchor${tone}">
+      <div class="section-head">
+        <p class="hero-kicker">Most Fascinating Scenario</p>
+        <h3>${escapeHtml(featured.title)}</h3>
+        <p class="muted">${escapeHtml(featured.kicker)}</p>
+      </div>
+      ${featured.line ? `<p class="fascinating-line">${escapeHtml(featured.line)}</p>` : ""}
+      ${
+        featured.explanation
+          ? `<p class="fascinating-explanation">${escapeHtml(featured.explanation)}</p>`
+          : ""
+      }
+      <p class="fascinating-note">${escapeHtml(featured.note)}</p>
     </section>`;
 }
 

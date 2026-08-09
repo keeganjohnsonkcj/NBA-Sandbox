@@ -123,30 +123,29 @@ BODY = """
       </div>
     </section>
 
-    <section class="featured-panel" id="featuredPanel" hidden>
-      <div class="featured-header">
-        <div>
-          <p class="eyebrow">Start here</p>
-          <h2>Famous forks</h2>
-        </div>
-        <p class="featured-honesty">
-          One click loads a classic “what if” and runs the timeline.
+    <section class="utility-row scenarios-row">
+      <details class="quiet-details interesting-scenarios" id="interestingScenariosPanel" hidden>
+        <summary>Interesting Scenarios</summary>
+        <p class="hint">
+          Explore famous what-ifs and fascinating Top 3 combinations.
         </p>
-      </div>
-      <div id="featuredRoot" class="featured-grid"></div>
-    </section>
-
-    <section class="landscape-panel" id="landscapePanel" hidden>
-      <div class="landscape-header">
-        <div>
-          <p class="eyebrow">Scenario Landscape</p>
-          <h2>Interesting Top 3 rewrites</h2>
+        <div class="interesting-scenarios-body">
+          <div class="interesting-group" id="featuredGroup" hidden>
+            <p class="interesting-group-label">Famous forks</p>
+            <p class="interesting-group-note">
+              One click loads a classic “what if” and runs the timeline.
+            </p>
+            <div id="featuredRoot" class="featured-grid"></div>
+          </div>
+          <div class="interesting-group" id="landscapeGroup" hidden>
+            <p class="interesting-group-label">Interesting Top 3 rewrites</p>
+            <p class="interesting-group-note">
+              Rankings inside this sandbox timeline model — interesting rewrites, not exact season predictions.
+            </p>
+            <div id="landscapeRoot" class="landscape-grid"></div>
+          </div>
         </div>
-        <p class="landscape-honesty">
-          Rankings inside this sandbox timeline model — interesting rewrites, not exact season predictions.
-        </p>
-      </div>
-      <div id="landscapeRoot" class="landscape-grid"></div>
+      </details>
     </section>
 
     <section class="utility-row">

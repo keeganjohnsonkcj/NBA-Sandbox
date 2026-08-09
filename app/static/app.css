@@ -220,6 +220,10 @@ button:disabled {
   margin-top: 14px;
 }
 
+.utility-row.scenarios-row {
+  grid-template-columns: 1fr;
+}
+
 .quiet-details,
 .system-note {
   padding: 14px 16px;
@@ -232,6 +236,40 @@ button:disabled {
   cursor: pointer;
   color: #dfe6ed;
   font-weight: 750;
+}
+
+.quiet-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  list-style: none;
+}
+
+.quiet-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.quiet-details > summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 1px solid var(--line-strong);
+  color: var(--gold);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+.quiet-details[open] > summary::after {
+  content: "−";
+}
+
+/* Chromium: display:flex on <summary> can leak closed <details> contents. */
+.quiet-details:not([open]) > *:not(summary) {
+  display: none;
 }
 
 .readonly {
@@ -1713,41 +1751,31 @@ li {
   text-transform: uppercase;
 }
 
-/* ------------------------------------------------------- famous forks / featured */
+/* ------------------------------------------------------- interesting scenarios / featured */
 
-.featured-panel {
-  margin: 18px 0 0;
-  padding: 20px 22px;
-  border: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(212, 175, 55, 0.08), rgba(255, 255, 255, 0.015));
-  box-shadow: var(--shadow);
+.interesting-scenarios {
+  width: 100%;
 }
 
-.featured-header,
-.landscape-header {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
+.interesting-scenarios-body {
+  display: grid;
   gap: 18px;
-  margin-bottom: 14px;
+  margin-top: 12px;
 }
 
-.featured-header h2,
-.landscape-header h2 {
-  margin: 0;
-  font-family: var(--display);
-  font-size: clamp(1.4rem, 2.4vw, 2rem);
+.interesting-group-label {
+  margin: 0 0 4px;
+  color: var(--cream);
+  font-size: 0.82rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.featured-honesty,
-.landscape-honesty {
-  max-width: 420px;
-  margin: 0;
+.interesting-group-note {
+  margin: 0 0 10px;
   color: var(--muted);
   font-size: 0.78rem;
-  text-align: right;
   line-height: 1.35;
 }
 
@@ -1857,18 +1885,49 @@ li {
 
 /* ------------------------------------------------------- scenario landscape */
 
-.landscape-panel {
-  margin: 18px 0;
-  padding: 20px 22px;
-  border: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
-  box-shadow: var(--shadow);
-}
-
 .landscape-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 10px;
+}
+
+.fascinating-scenario {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.08), rgba(255, 255, 255, 0.015));
+}
+
+.fascinating-scenario .section-head {
+  margin-bottom: 8px;
+}
+
+.fascinating-scenario .section-head h3 {
+  margin: 4px 0 0;
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+}
+
+.fascinating-line {
+  margin: 0 0 8px;
+  color: var(--gold);
+  font-size: 0.95rem;
+  font-weight: 750;
+}
+
+.fascinating-explanation {
+  margin: 0;
+  max-width: 68ch;
+  color: #d7dde4;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.fascinating-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.35;
 }
 
 .landscape-card {
@@ -1969,19 +2028,8 @@ li {
   .draft-stage,
   .conference-grid,
   .utility-row,
-  .fallout-head,
-  .landscape-header {
+  .fallout-head {
     grid-template-columns: 1fr;
-  }
-
-  .landscape-header {
-    display: grid;
-    align-items: start;
-  }
-
-  .landscape-honesty {
-    text-align: left;
-    max-width: none;
   }
 
   .fallout-head {
@@ -2076,11 +2124,6 @@ li {
   .why-grid,
   .featured-grid {
     grid-template-columns: 1fr;
-  }
-
-  .featured-honesty,
-  .landscape-honesty {
-    text-align: left;
   }
 
   .timeline-beat {

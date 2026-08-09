@@ -88,19 +88,30 @@ function featuredForkList() {
   return Array.isArray(forks) ? forks.slice(0, 3) : [];
 }
 
+function syncInterestingScenariosPanel() {
+  const panel = $("interestingScenariosPanel");
+  if (!panel) return;
+  const featuredGroup = $("featuredGroup");
+  const landscapeGroup = $("landscapeGroup");
+  const hasFeatured = featuredGroup && !featuredGroup.hidden;
+  const hasLandscape = landscapeGroup && !landscapeGroup.hidden;
+  panel.hidden = !(hasFeatured || hasLandscape);
+}
+
 function renderFeaturedForks() {
-  const panel = $("featuredPanel");
+  const group = $("featuredGroup");
   const root = $("featuredRoot");
-  if (!panel || !root) return;
+  if (!group || !root) return;
 
   const forks = featuredForkList();
   if (!forks.length) {
-    panel.hidden = true;
+    group.hidden = true;
     root.innerHTML = "";
+    syncInterestingScenariosPanel();
     return;
   }
 
-  panel.hidden = false;
+  group.hidden = false;
   root.innerHTML = forks
     .map((fork) => {
       const picks = (fork.selections || [])
@@ -127,6 +138,7 @@ function renderFeaturedForks() {
       if (fork) loadFeaturedFork(fork);
     });
   });
+  syncInterestingScenariosPanel();
 }
 
 async function loadFeaturedFork(fork) {
@@ -140,19 +152,20 @@ async function loadFeaturedFork(fork) {
 }
 
 function renderLandscape() {
-  const panel = $("landscapePanel");
+  const group = $("landscapeGroup");
   const root = $("landscapeRoot");
-  if (!panel || !root) return;
+  if (!group || !root) return;
 
   const landscape = bootstrap.scenario_landscape;
   const insights = (landscape && landscape.insights) || [];
   if (!insights.length) {
-    panel.hidden = true;
+    group.hidden = true;
     root.innerHTML = "";
+    syncInterestingScenariosPanel();
     return;
   }
 
-  panel.hidden = false;
+  group.hidden = false;
   root.innerHTML = insights
     .map((insight) => {
       const picks = (insight.picks || [])
@@ -182,6 +195,7 @@ function renderLandscape() {
       if (insight) loadLandscapeScenario(insight);
     });
   });
+  syncInterestingScenariosPanel();
 }
 
 async function loadLandscapeScenario(insight) {
@@ -375,6 +389,7 @@ function renderReport(report) {
     ${renderRewriteBoard(report)}
     ${renderDossierNav(report)}
     ${renderDossierHeader(report)}
+    ${renderMostFascinatingScenario(report)}
     ${renderFiveYearTimeline(report)}
     ${renderTeamDossiers(report)}
     ${renderWhyItHappened(report)}
@@ -402,8 +417,11 @@ function dossierNavItems(report) {
   const items = [
     { id: "dossier-rewrite", label: "Rewrite" },
     { id: "dossier-verdict", label: "Verdict" },
-    { id: "dossier-timeline", label: "Timeline" },
   ];
+  if (mostFascinatingScenario(report)) {
+    items.push({ id: "dossier-fascinating", label: "Fascinating" });
+  }
+  items.push({ id: "dossier-timeline", label: "Timeline" });
   if (hasTeams) items.push({ id: "dossier-teams", label: "Teams" });
   if (hasWhy) items.push({ id: "dossier-why", label: "Why" });
   items.push({ id: "dossier-conference", label: "Board" });
@@ -460,6 +478,96 @@ function renderDossierHeader(report) {
       <p class="headline-result">${escapeHtml(lf.result_line || report.summary || "")}</p>
       <p class="headline-sub">${escapeHtml(lf.subhead || "")}</p>
       ${renderTakeStrip(lf)}
+    </section>`;
+}
+
+function scenarioKeyFromSelections(selections) {
+  const byPick = {};
+  for (const sel of selections || []) {
+    byPick[sel.pick_number] = sel.player_id;
+  }
+  if (!byPick[1] || !byPick[2] || !byPick[3]) return "";
+  return `p1=${byPick[1]}|p2=${byPick[2]}|p3=${byPick[3]}`;
+}
+
+function landscapeInsightForReport(report) {
+  const landscape = (bootstrap && bootstrap.scenario_landscape) || {};
+  const insights = landscape.insights || [];
+  if (!insights.length) return null;
+  const key =
+    (typeof report.scenario_id === "string" && report.scenario_id.indexOf("p1=") === 0
+      ? report.scenario_id
+      : "") || scenarioKeyFromSelections(currentSelections());
+  if (!key) return null;
+  return insights.find((row) => row.scenario_key === key) || null;
+}
+
+function mostFascinatingScenario(report) {
+  const lf = report.league_fallout || {};
+  if (lf.result_kind === "baseline") return null;
+
+  const matched = landscapeInsightForReport(report);
+  if (matched) {
+    const metric = matched.metric || {};
+    const metricDisplay = metric.display || metric.value || "";
+    return {
+      kicker: matched.card_title || "Landscape highlight",
+      title: matched.label || "Most fascinating angle",
+      line: metricDisplay ? String(metricDisplay) : "",
+      explanation: matched.summary || matched.metric_explanation || "",
+      note: "This Top 3 is one of the sandbox landscape highlights — ranked inside this model, not a prediction.",
+    };
+  }
+
+  const candidates = [
+    { spot: lf.biggest_winner, label: "Biggest franchise winner", tone: "good" },
+    { spot: lf.biggest_loser, label: "Biggest franchise cost", tone: "bad" },
+    { spot: lf.most_changed_identity, label: "Most changed identity", tone: "flat" },
+  ].filter((row) => row.spot);
+
+  if (!candidates.length) return null;
+
+  candidates.sort((a, b) => {
+    const aPeak = Math.abs(Number(a.spot.peak_win_delta || 0));
+    const bPeak = Math.abs(Number(b.spot.peak_win_delta || 0));
+    if (bPeak !== aPeak) return bPeak - aPeak;
+    const aId = Number(a.spot.identity_shift || 0);
+    const bId = Number(b.spot.identity_shift || 0);
+    return bId - aId;
+  });
+
+  const pick = candidates[0];
+  const spot = pick.spot;
+  const delta = Number(spot.peak_win_delta || 0);
+  const deltaText = `${delta > 0 ? "+" : ""}${delta} W peak`;
+  return {
+    kicker: pick.label,
+    title: spot.short_name || spot.team_name || "Franchise swing",
+    line: `${deltaText}${spot.player_line ? ` · ${spot.player_line}` : ""}`,
+    explanation: spot.why || spot.headline || lf.result_line || "",
+    note: "Featured implication from this Top 3’s fallout estimate — directional, not a prediction.",
+    tone: pick.tone,
+  };
+}
+
+function renderMostFascinatingScenario(report) {
+  const featured = mostFascinatingScenario(report);
+  if (!featured) return "";
+  const tone = featured.tone ? ` ${featured.tone}` : "";
+  return `
+    <section id="dossier-fascinating" class="dossier-section fascinating-scenario dossier-anchor${tone}">
+      <div class="section-head">
+        <p class="hero-kicker">Most Fascinating Scenario</p>
+        <h3>${escapeHtml(featured.title)}</h3>
+        <p class="muted">${escapeHtml(featured.kicker)}</p>
+      </div>
+      ${featured.line ? `<p class="fascinating-line">${escapeHtml(featured.line)}</p>` : ""}
+      ${
+        featured.explanation
+          ? `<p class="fascinating-explanation">${escapeHtml(featured.explanation)}</p>`
+          : ""
+      }
+      <p class="fascinating-note">${escapeHtml(featured.note)}</p>
     </section>`;
 }
 

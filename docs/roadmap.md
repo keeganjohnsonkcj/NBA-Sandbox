@@ -56,7 +56,8 @@ Locks: `docs/mvp-decisions.md` · Schema: `docs/report-schema.md`
 - [x] **Reality vs Rewrite Board v1** — side-by-side Top 3 comparison with movement cues (no cascade)
 - [x] **Dossier Polish v1** — scan density + trust-copy trim (honesty without echo; no model math)
 - [x] **Simplify Results v1** — main story (rewrite → verdict → 5-year timeline → teams → why) vs deep details (board / ripple / trust); plausible simulated-timeline framing; no model math
-- [x] **Demo Hook Pass v1** — famous forks on landing + year-by-year timeline prose (no model math)
+- [x] **Demo Hook Pass v1** — famous forks + year-by-year timeline prose (no model math)
+- [x] **Interesting Scenarios accordion** — collapsed Famous forks + landscape cards; picks 1–3 stay primary; Most Fascinating Scenario in results (presentation only)
 
 **MVP excludes:** Lottery, other years, **other labs**, **multi-lab platform shell**, accounts, sharing, trades, cap engine, fake-precise full season simulation, multiplayer, live APIs, LLM calls, stay-with-drafter exceptions.
 
