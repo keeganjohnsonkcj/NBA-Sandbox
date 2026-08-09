@@ -15,6 +15,7 @@ from .data_pack import DataPack, load_data_pack
 from .displacement import build_displacement_section
 from .draft_diff import compute_draft_diff
 from .knowledge import knowledge_status
+from .lead_story import build_lead_story
 from .league_fallout import build_league_fallout
 from .pipeline import build_draft_diff_from_scenario
 from .reality_vs_rewrite import BOARD_MODEL as REALITY_VS_REWRITE_MODEL
@@ -56,6 +57,7 @@ __all__ = [
     "build_basketball_brain_section",
     "build_displacement_section",
     "build_draft_diff_from_scenario",
+    "build_lead_story",
     "build_league_fallout",
     "build_reality_vs_rewrite",
     "build_scenario_cache",

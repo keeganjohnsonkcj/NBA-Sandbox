@@ -201,6 +201,15 @@ Explanation layer only — no new win-delta math, no JS inference, no LLM.
 - `path_removed_summary`, `why_it_mattered`, `value_type`, tags, and direct/downstream labels are model judgments
 - No draft re-sim, no invented replacement trades, no series/title claims
 
+### Lead Story Selector v1
+
+`data/players/2020/historical-ripples.json` + `logic/redraft2020/lead_story.py` rank which consequence leads the dossier:
+
+- exact erased transactions / routing can be `certain`
+- franchise-path changes are usually `strong_inference`
+- title / drought / free-agent success claims stay `speculative` and non-lead
+- editorial calibration: `tools/calibrate_lead_story.py` → `data/generated/redraft2020/lead-story-calibration.md`
+
 ### Reality vs Rewrite Board v1
 
 `logic/redraft2020/reality_vs_rewrite.py` builds a compact 3-row Top 3 comparison from the draft diff:
