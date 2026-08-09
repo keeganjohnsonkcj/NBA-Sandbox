@@ -1,0 +1,287 @@
+{
+  "year": 2020,
+  "model_version": "historical_ripples_v1",
+  "description": "Structured historical dependencies used by Lead Story Selector. When a counterfactual prevents a required prior condition, these events generate grounded consequence candidates. Exact transaction identities can be source-backed; value judgments and franchise-path inferences remain internal model assumptions. Does not invent replacement trades or title outcomes.",
+  "language_policy": "Mark certainty explicitly. Say an exact trade or draft-night routing cannot occur when the required player/asset is absent. Prefer strong-inference language for franchise-path changes. Never claim a title, series result, or drought outcome as certain.",
+  "certainty_levels": {
+    "certain": "A named historical event cannot occur in its real form because a required player, asset, or draft-night routing is absent.",
+    "strong_inference": "Material roster construction or franchise direction almost certainly changes, without inventing the replacement path.",
+    "speculative": "Possible later outcomes (titles, drought endings, award tallies) that must not lead the dossier."
+  },
+  "events": [
+    {
+      "event_id": "haliburton-sabonis-trade-2022",
+      "event_type": "downstream_trade",
+      "category": "downstream_trade",
+      "title": "Haliburton-for-Sabonis trade",
+      "season_id": "2021-22",
+      "player_id": "tyrese-haliburton",
+      "related_players": ["domantas-sabonis"],
+      "teams": ["sacramento-kings", "indiana-pacers"],
+      "required_prior": {
+        "player_id": "tyrese-haliburton",
+        "must_be_on_team_id": "sacramento-kings",
+        "condition": "Haliburton must remain a Sacramento asset for the real Haliburton-for-Sabonis swap to exist in its historical form."
+      },
+      "significance": 9,
+      "fan_relevance": 9,
+      "multi_team": true,
+      "franchise_defining": true,
+      "named_event": true,
+      "erasure_certainty": "certain",
+      "headline": "The Haliburton-for-Sabonis trade disappears",
+      "summary": "If Haliburton never reaches Sacramento, the exact trade that sent him to Indiana for Domantas Sabonis cannot occur. Indiana's Haliburton-centered identity and Sacramento's Sabonis-centered construction both lose their historical hinge.",
+      "causal_path": "Counterfactual drafting team selects Haliburton → he never becomes Sacramento's draft asset → the February 2022 Haliburton-for-Sabonis package cannot be assembled → Indiana never receives that creation engine via that trade and Sacramento never receives Sabonis via that return.",
+      "downstream_inferences": [
+        {
+          "claim": "Indiana's Haliburton-centered roster direction changes",
+          "certainty": "strong_inference",
+          "teams": ["indiana-pacers"],
+          "significance": 8
+        },
+        {
+          "claim": "Sacramento's Sabonis-centered construction takes another route",
+          "certainty": "strong_inference",
+          "teams": ["sacramento-kings"],
+          "significance": 7
+        },
+        {
+          "claim": "Sacramento fails to end its playoff drought",
+          "certainty": "speculative",
+          "teams": ["sacramento-kings"],
+          "significance": 6
+        }
+      ],
+      "confidence": "Medium",
+      "verified_path_fact": true,
+      "input_kind": "mixed_fact_and_assumption",
+      "source_notes": "Trade identity is a reviewed historical transaction fact. Franchise-path consequences are strong inferences; drought or title claims stay speculative and must not lead."
+    },
+    {
+      "event_id": "bane-draft-night-routing-2020",
+      "event_type": "draft_night_routing",
+      "category": "traded_pick_cascade",
+      "title": "Bane draft-night routing to Memphis",
+      "season_id": "2020-21",
+      "player_id": "desmond-bane",
+      "related_players": [],
+      "teams": ["boston-celtics", "memphis-grizzlies"],
+      "required_prior": {
+        "player_id": "desmond-bane",
+        "must_be_available_at_original_pick": true,
+        "condition": "Bane must still be available for the real late-first-round selection and Memphis routing."
+      },
+      "significance": 8,
+      "fan_relevance": 7,
+      "multi_team": true,
+      "franchise_defining": true,
+      "named_event": true,
+      "erasure_certainty": "certain",
+      "headline": "Memphis never receives the Bane draft-night path",
+      "summary": "Pulling Bane into the Top 3 erases the late-first-round / draft-night routing that put him next to Memphis's young core. Boston also loses that trade chip from the deal.",
+      "causal_path": "Counterfactual Top 3 consumes Bane → he is unavailable at the real late-first slot → Memphis never receives that movement shooter via the historical draft-night path → Memphis spacing/secondary-creation construction changes.",
+      "downstream_inferences": [
+        {
+          "claim": "Memphis's shooting-and-spacing core is built differently",
+          "certainty": "strong_inference",
+          "teams": ["memphis-grizzlies"],
+          "significance": 8
+        },
+        {
+          "claim": "Boston loses a modest draft-night trade chip",
+          "certainty": "strong_inference",
+          "teams": ["boston-celtics"],
+          "significance": 3
+        }
+      ],
+      "confidence": "Medium",
+      "verified_path_fact": true,
+      "input_kind": "mixed_fact_and_assumption",
+      "source_notes": "Draft-night routing identity is reviewed. How Memphis replaces the shooting remains unmodeled."
+    },
+    {
+      "event_id": "maxey-sixers-homegrown-star",
+      "event_type": "franchise_path",
+      "category": "player_career",
+      "title": "Maxey's Philadelphia star path",
+      "season_id": "2022-23",
+      "player_id": "tyrese-maxey",
+      "related_players": [],
+      "teams": ["philadelphia-76ers"],
+      "required_prior": {
+        "player_id": "tyrese-maxey",
+        "must_be_on_team_id": "philadelphia-76ers",
+        "condition": "Maxey must be drafted by and stay with Philadelphia for the real homegrown star path."
+      },
+      "significance": 8,
+      "fan_relevance": 8,
+      "multi_team": false,
+      "franchise_defining": true,
+      "named_event": true,
+      "erasure_certainty": "certain",
+      "headline": "Philadelphia loses Maxey's homegrown star path",
+      "summary": "If Maxey is consumed by the Top 3 rewrite, Philadelphia never develops the speed-scoring bridge that became a max-level primary option beside its veterans.",
+      "causal_path": "Counterfactual drafting team selects Maxey → he never reaches Philadelphia at pick 21 → the Sixers' real second-side / eventual primary scoring bridge disappears from that franchise's horizon.",
+      "downstream_inferences": [
+        {
+          "claim": "Philadelphia's offense has a softer floor without that homegrown creation",
+          "certainty": "strong_inference",
+          "teams": ["philadelphia-76ers"],
+          "significance": 7
+        }
+      ],
+      "confidence": "Medium",
+      "verified_path_fact": true,
+      "input_kind": "mixed_fact_and_assumption",
+      "source_notes": "Draft destination and later starring role are reviewed path facts. Series or title implications stay out of scope."
+    },
+    {
+      "event_id": "avdija-wizards-to-portland-trade",
+      "event_type": "downstream_trade",
+      "category": "downstream_trade",
+      "title": "Avdija trade pathway to Portland",
+      "season_id": "2023-24",
+      "player_id": "deni-avdija",
+      "related_players": [],
+      "teams": ["washington-wizards", "portland-trail-blazers"],
+      "required_prior": {
+        "player_id": "deni-avdija",
+        "must_be_on_team_id": "washington-wizards",
+        "condition": "Avdija must be a Washington asset for the real trade path to Portland."
+      },
+      "significance": 6,
+      "fan_relevance": 6,
+      "multi_team": true,
+      "franchise_defining": false,
+      "named_event": true,
+      "erasure_certainty": "certain",
+      "headline": "The Avdija trade path to Portland disappears",
+      "summary": "Pulling Avdija into the Top 3 erases Washington's later trade chip and Portland's breakout starting-forward runway via that deal.",
+      "causal_path": "Counterfactual Top 3 consumes Avdija → Washington never holds that asset → the historical Wizards-to-Blazers pathway cannot occur → Portland never receives that breakout connector via that trade.",
+      "downstream_inferences": [
+        {
+          "claim": "Portland's young-core forward construction changes",
+          "certainty": "strong_inference",
+          "teams": ["portland-trail-blazers"],
+          "significance": 6
+        }
+      ],
+      "confidence": "Medium",
+      "verified_path_fact": true,
+      "input_kind": "mixed_fact_and_assumption",
+      "source_notes": "Trade pathway identity is reviewed. Replacement roster construction is unmodeled."
+    },
+    {
+      "event_id": "nesmith-celtics-to-pacers-trade",
+      "event_type": "downstream_trade",
+      "category": "downstream_trade",
+      "title": "Nesmith pathway into Indiana's playoff wing",
+      "season_id": "2022-23",
+      "player_id": "aaron-nesmith",
+      "related_players": [],
+      "teams": ["boston-celtics", "indiana-pacers"],
+      "required_prior": {
+        "player_id": "aaron-nesmith",
+        "must_be_on_team_id": "boston-celtics",
+        "condition": "Nesmith must be a Boston asset for the real trade path that landed him in Indiana."
+      },
+      "significance": 5,
+      "fan_relevance": 5,
+      "multi_team": true,
+      "franchise_defining": false,
+      "named_event": true,
+      "erasure_certainty": "certain",
+      "headline": "Indiana loses Nesmith's traded playoff-wing path",
+      "summary": "If Nesmith is pulled into the Top 3, Boston never holds that trade chip and Indiana never receives the starting two-way wing path that followed.",
+      "causal_path": "Counterfactual Top 3 consumes Nesmith → Boston cannot include him in the later deal → Indiana never receives that playoff-wing contributor via the historical path.",
+      "downstream_inferences": [
+        {
+          "claim": "Indiana's wing rotation is built without that Nesmith path",
+          "certainty": "strong_inference",
+          "teams": ["indiana-pacers"],
+          "significance": 5
+        }
+      ],
+      "confidence": "Low",
+      "verified_path_fact": true,
+      "input_kind": "mixed_fact_and_assumption",
+      "source_notes": "Trade pathway identity is reviewed. He was not Indiana's creation engine, so significance stays below Haliburton-class events."
+    },
+    {
+      "event_id": "williams-bulls-extension-2020s",
+      "event_type": "contract_extension",
+      "category": "avoided_contract",
+      "candidate_class": "bad_draft_or_extension_avoided",
+      "title": "Patrick Williams Chicago extension",
+      "season_id": "2024-25",
+      "player_id": "patrick-williams",
+      "related_players": [],
+      "teams": ["chicago-bulls"],
+      "required_prior": {
+        "player_id": "patrick-williams",
+        "must_be_on_team_id": "chicago-bulls",
+        "condition": "Williams must be a Chicago draft asset for the franchise to give him his historical extension."
+      },
+      "significance": 6,
+      "fan_relevance": 5,
+      "multi_team": false,
+      "franchise_defining": false,
+      "named_event": true,
+      "erasure_certainty": "certain",
+      "headline": "Chicago never gives Patrick Williams his historical extension",
+      "summary": "If Williams is consumed by the Top 3 rewrite, he is never on Chicago, so the exact extension Chicago later gave him cannot occur.",
+      "causal_path": "Counterfactual Top 3 drafts Williams → he never reaches Chicago at pick 4 → Chicago cannot extend the player it never drafted → that exact contract obligation disappears.",
+      "downstream_inferences": [
+        {
+          "claim": "Chicago has more mid-2020s financial flexibility without the Williams extension",
+          "certainty": "strong_inference",
+          "category": "cap_flexibility",
+          "candidate_class": "cap_flexibility_from_avoided_contract",
+          "teams": ["chicago-bulls"],
+          "significance": 5
+        },
+        {
+          "claim": "Chicago uses the freed money to sign free agents and become more competitive",
+          "certainty": "speculative",
+          "category": "roster_construction",
+          "teams": ["chicago-bulls"],
+          "significance": 6
+        }
+      ],
+      "confidence": "Medium",
+      "verified_path_fact": true,
+      "input_kind": "mixed_fact_and_assumption",
+      "source_notes": "Exact extension erasure is certain if Williams is not a Bull. Greater flexibility is a strong inference from the avoided obligation. Successful replacement free-agent spending is speculative and must not lead. Cap dollars are not simulated in the MVP model."
+    },
+    {
+      "event_id": "hayes-pistons-dead-end-avoided",
+      "event_type": "negative_outcome_avoided",
+      "category": "negative_outcome_avoided",
+      "candidate_class": "negative_outcome_avoided",
+      "title": "Detroit avoids the Hayes developmental dead end",
+      "season_id": "2020-21",
+      "player_id": "killian-hayes",
+      "related_players": [],
+      "teams": ["detroit-pistons"],
+      "required_prior": {
+        "player_id": "killian-hayes",
+        "must_be_on_team_id": "detroit-pistons",
+        "condition": "Hayes must be Detroit's pick for the real developmental dead-end path to exist."
+      },
+      "significance": 3,
+      "fan_relevance": 3,
+      "multi_team": false,
+      "franchise_defining": false,
+      "named_event": true,
+      "erasure_certainty": "certain",
+      "headline": "Detroit avoids the Hayes developmental dead end",
+      "summary": "Pulling Hayes into the Top 3 erases Detroit's real developmental runway that produced no lasting value.",
+      "causal_path": "Counterfactual Top 3 consumes Hayes → Detroit never drafts him → the low-value developmental path disappears. This removes almost nothing durable and may help Detroit more than it hurts.",
+      "downstream_inferences": [],
+      "confidence": "Medium",
+      "verified_path_fact": true,
+      "input_kind": "mixed_fact_and_assumption",
+      "source_notes": "Useful as a weak/negative-outcome-avoided competitor; should not overpower stronger franchise-identity stories."
+    }
+  ]
+}

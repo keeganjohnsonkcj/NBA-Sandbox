@@ -27,7 +27,8 @@
     "Knowledge Layer Pass v1 (2026-08-04): clarified fact vs assumption labeling; no model-math changes.",
     "Basketball Brain v1 (2026-08-04): archetypes.json + environments.json feed deterministic fit explanations; no win-delta math changes.",
     "Value Removed v2 (2026-08-04): deepened displacement notes + sharper Ripple Effects copy; no win-delta math changes.",
-    "Stabilization pass (2026-08-09): early standings labeled unverified provisional; path bullets separated from fallout winner/loser judgments."
+    "Stabilization pass (2026-08-09): early standings labeled unverified provisional; path bullets separated from fallout winner/loser judgments.",
+    "Lead Story Selector v1 (2026-08-09): historical-ripples.json feeds deterministic consequence ranking for league_fallout.headline; no LLM; stay-with-drafter preserved."
   ],
   "files": [
     "drafts/2020/picks.json",
@@ -38,6 +39,7 @@
     "players/2020/curated-board.json",
     "players/2020/impact-model.json",
     "players/2020/displacement.json",
+    "players/2020/historical-ripples.json",
     "players/2020/archetypes.json",
     "teams/2020/top3-context.json",
     "teams/2020/fit-tags.json",

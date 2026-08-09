@@ -76,6 +76,29 @@ DisplacementEntry
 Static input: `data/players/2020/displacement.json`.
 Python owns generation (`logic/redraft2020/displacement.py`). JS only renders.
 
+## Lead Story Selector (v1)
+
+`league_fallout.headline` is chosen by deterministic Lead Story Selector, not by max `impact_score`.
+
+```txt
+league_fallout.lead_story
+  model: "lead_story_v1"
+  lead: LeadCandidate
+  candidates: LeadCandidate[]            # inspectable ranking
+  invariant_applied: boolean
+  representation_gaps: {class, status, note}[]
+
+LeadCandidate
+  candidate_id, headline, summary, causal_path
+  category, certainty: certain|strong_inference|speculative
+  scope: drafting_team|league
+  total_score, dimensions{}, bonuses[], penalties[]
+```
+
+Static input: `data/players/2020/historical-ripples.json`.
+Python owns generation (`logic/redraft2020/lead_story.py`). Winner/loser spotlights remain drafting-team fallout.
+Governing question: most important recognizable NBA reality that changes — categories compete; none is automatic.
+
 ## RealityVsRewrite (v1)
 
 ```txt

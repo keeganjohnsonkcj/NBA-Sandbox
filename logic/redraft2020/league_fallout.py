@@ -15,6 +15,7 @@ from typing import Any, Dict, List, Optional
 
 from . import knowledge
 from .data_pack import DataPack
+from .lead_story import build_lead_story, lead_headline_from_story
 from .win_delta import FINAL_HORIZON_SEASON, short_team_name
 
 FALLOUT_MODEL = "league_fallout_v1"
@@ -52,20 +53,33 @@ def build_league_fallout(
     material = bool(sd.get("material_standings_shift")) and bool(cards)
 
     if not material:
-        return _baseline_payload(sd, disp)
+        baseline = _baseline_payload(sd, disp)
+        baseline["lead_story"] = _public_lead_story(
+            build_lead_story(diff, pack, sd, disp)
+        )
+        return baseline
 
     spotlights = _build_spotlights(cards, pack)
     conference = _build_conference_fallout(sd, cards)
     metrics = _build_key_metrics(sd, cards, conference, disp)
-    lead = spotlights["lead"]
+    # Spotlights still expose drafting-team winner/loser/identity. The dossier
+    # headline is chosen separately by Lead Story Selector so competing
+    # consequences can outrank generic local runway copy when warranted.
+    lead_story = build_lead_story(diff, pack, sd, disp)
+    fallback = (
+        spotlights["lead"]["headline"]
+        if spotlights.get("lead")
+        else "The board changes, the standings barely do"
+    )
+    headline = lead_headline_from_story(lead_story, fallback)
 
     return {
         "model": FALLOUT_MODEL,
         "season_id": FINAL_HORIZON_SEASON,
         "result_kind": "material",
-        "headline": lead["headline"] if lead else "The board changes, the standings barely do",
-        "subhead": _subhead(cards, conference, disp),
-        "result_line": _result_line(spotlights, conference),
+        "headline": headline,
+        "subhead": _subhead(cards, conference, disp, lead_story),
+        "result_line": _result_line(spotlights, conference, lead_story),
         "biggest_winner": spotlights["winner"],
         "biggest_loser": spotlights["loser"],
         "most_changed_identity": spotlights["identity"],
@@ -82,6 +96,7 @@ def build_league_fallout(
             or "Value pulled from reality inside a directional heuristic overlay.",
             "scope_note": disp.get("scope_note") or "",
         },
+        "lead_story": _public_lead_story(lead_story),
         "language_note": LANGUAGE_NOTE,
         "confidence": sd.get("confidence") or "Low",
     }
@@ -123,8 +138,66 @@ def _baseline_payload(sd: Dict[str, Any], disp: Dict[str, Any]) -> Dict[str, Any
             ),
             "scope_note": disp.get("scope_note") or "",
         },
+        "lead_story": None,
         "language_note": LANGUAGE_NOTE,
         "confidence": sd.get("confidence") or "Medium",
+    }
+
+
+def _public_lead_story(lead_story: Dict[str, Any]) -> Dict[str, Any]:
+    """Trim candidate payloads for the report while keeping ranking inspectable."""
+    lead = dict((lead_story or {}).get("lead") or {})
+    candidates = []
+    for raw in (lead_story or {}).get("candidates") or []:
+        candidates.append(
+            {
+                "candidate_id": raw.get("candidate_id"),
+                "headline": raw.get("headline"),
+                "summary": raw.get("summary"),
+                "category": raw.get("category"),
+                "scope": raw.get("scope"),
+                "certainty": raw.get("certainty"),
+                "total_score": raw.get("total_score"),
+                "lead_eligible": raw.get("lead_eligible", True),
+                "causal_path": raw.get("causal_path"),
+                "dimensions": raw.get("dimensions") or {},
+                "bonuses": raw.get("bonuses") or [],
+                "penalties": raw.get("penalties") or [],
+                "cluster_key": raw.get("cluster_key"),
+                "multi_team": bool(raw.get("multi_team")),
+                "franchise_defining": bool(raw.get("franchise_defining")),
+                "named_event": bool(raw.get("named_event")),
+                "source": raw.get("source"),
+                "significance": raw.get("significance"),
+            }
+        )
+    return {
+        "model": (lead_story or {}).get("model"),
+        "lead": {
+            "candidate_id": lead.get("candidate_id"),
+            "headline": lead.get("headline"),
+            "summary": lead.get("summary"),
+            "causal_path": lead.get("causal_path"),
+            "category": lead.get("category"),
+            "scope": lead.get("scope"),
+            "certainty": lead.get("certainty"),
+            "total_score": lead.get("total_score"),
+            "dimensions": lead.get("dimensions") or {},
+            "bonuses": lead.get("bonuses") or [],
+            "penalties": lead.get("penalties") or [],
+            "selection_notes": lead.get("selection_notes") or [],
+            "why_selected": lead.get("why_selected"),
+            "invariant_applied": bool(lead.get("invariant_applied")),
+            "multi_team": bool(lead.get("multi_team")),
+            "franchise_defining": bool(lead.get("franchise_defining")),
+            "named_event": bool(lead.get("named_event")),
+            "teams": list(lead.get("teams") or []),
+            "players": list(lead.get("players") or []),
+        },
+        "candidates": candidates,
+        "selection_notes": list((lead_story or {}).get("selection_notes") or []),
+        "invariant_applied": bool((lead_story or {}).get("invariant_applied")),
+        "representation_gaps": list((lead_story or {}).get("representation_gaps") or []),
     }
 
 
@@ -434,6 +507,7 @@ def _subhead(
     cards: List[Dict[str, Any]],
     conference: Dict[str, Any],
     disp: Dict[str, Any],
+    lead_story: Optional[Dict[str, Any]] = None,
 ) -> str:
     movers = conference["east"]["mover_count"] + conference["west"]["mover_count"]
     bands = len(conference["east"]["band_changes"]) + len(
@@ -450,6 +524,12 @@ def _subhead(
         bits.append(f"{bands} real line{'s' if bands != 1 else ''} crossed")
     if disp.get("conference_landscape_changes"):
         bits.append("value removed from a real-world destination")
+    lead = (lead_story or {}).get("lead") or {}
+    if lead.get("named_event") and lead.get("certainty") in {
+        "certain",
+        "strong_inference",
+    }:
+        bits.append("lead story tracks a grounded historical consequence")
     bits.append(LANGUAGE_NOTE.lower())
     return " · ".join(bits)
 
@@ -457,11 +537,22 @@ def _subhead(
 def _result_line(
     spotlights: Dict[str, Optional[Dict[str, Any]]],
     conference: Dict[str, Any],
+    lead_story: Optional[Dict[str, Any]] = None,
 ) -> str:
     winner = spotlights.get("winner")
     loser = spotlights.get("loser")
     identity = spotlights.get("identity")
     parts: List[str] = []
+
+    lead = (lead_story or {}).get("lead") or {}
+    if lead.get("summary") or lead.get("headline"):
+        summary = (lead.get("summary") or "").strip()
+        if summary:
+            first = summary.split(". ")[0].rstrip(".") + "."
+            parts.append(first)
+        certainty = lead.get("certainty")
+        if certainty in {"certain", "strong_inference"}:
+            parts.append(f"Certainty: {certainty.replace('_', ' ')}.")
 
     if winner:
         seed_bit = (

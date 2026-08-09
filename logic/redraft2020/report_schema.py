@@ -412,6 +412,50 @@ def _validate_league_fallout(
         if spotlight.get("confidence") not in CONFIDENCE_BANDS:
             errors.append(f"league_fallout.{key}.confidence must be Medium|Low")
 
+    _validate_lead_story(value.get("lead_story"), kind, errors)
+
+
+def _validate_lead_story(value: Any, result_kind: Any, errors: List[str]) -> None:
+    """Lead Story Selector payload — optional on older fixtures, required on new reports."""
+    if value is None:
+        # Older cached fixtures may omit it until rebuild; live generator always sets it.
+        return
+    if not isinstance(value, dict):
+        errors.append("league_fallout.lead_story must be an object or null")
+        return
+    if value.get("model") not in {None, "lead_story_v1"}:
+        errors.append("league_fallout.lead_story.model must be lead_story_v1")
+    lead = value.get("lead")
+    if not isinstance(lead, dict):
+        errors.append("league_fallout.lead_story.lead must be an object")
+        return
+    for field in ("candidate_id", "headline", "causal_path", "category", "certainty"):
+        if not str(lead.get(field) or "").strip():
+            errors.append(f"league_fallout.lead_story.lead missing {field}")
+    if lead.get("certainty") not in {"certain", "strong_inference", "speculative"}:
+        errors.append(
+            "league_fallout.lead_story.lead.certainty must be "
+            "certain|strong_inference|speculative"
+        )
+    candidates = value.get("candidates")
+    if not isinstance(candidates, list):
+        errors.append("league_fallout.lead_story.candidates must be a list")
+        return
+    if result_kind == "material" and not candidates:
+        errors.append("material fallout lead_story must include candidates")
+    for i, cand in enumerate(candidates):
+        if not isinstance(cand, dict):
+            errors.append(f"league_fallout.lead_story.candidates[{i}] must be an object")
+            continue
+        if not cand.get("candidate_id") or not cand.get("headline"):
+            errors.append(
+                f"league_fallout.lead_story.candidates[{i}] needs candidate_id and headline"
+            )
+        if cand.get("causal_path") is None:
+            errors.append(
+                f"league_fallout.lead_story.candidates[{i}] missing causal_path"
+            )
+
 
 def _validate_displacement(value: Any, errors: List[str]) -> None:
     if not isinstance(value, dict):

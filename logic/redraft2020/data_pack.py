@@ -35,6 +35,11 @@ class DataPack:
     # Basketball Brain v1 — archetypes + team environments (explanation only).
     player_archetypes: Dict[str, Dict[str, Any]] = field(default_factory=dict)
     team_environments: Dict[str, Dict[str, Any]] = field(default_factory=dict)
+    # Historical dependency graph for Lead Story Selector (erased-event candidates).
+    historical_ripples: List[Dict[str, Any]] = field(default_factory=list)
+    historical_ripples_by_player: Dict[str, List[Dict[str, Any]]] = field(
+        default_factory=dict
+    )
 
     @property
     def curated_player_ids(self) -> set:
@@ -126,6 +131,15 @@ def load_data_pack(data_root: Optional[Path] = None) -> DataPack:
     consensus_doc = _read_optional(root / "drafts" / "2020" / "consensus.json") or {}
     archetypes_doc = _read_optional(root / "players" / "2020" / "archetypes.json") or {}
     environments_doc = _read_optional(root / "teams" / "2020" / "environments.json") or {}
+    ripples_doc = _read_optional(root / "players" / "2020" / "historical-ripples.json") or {}
+    historical_ripples = [
+        row
+        for row in (ripples_doc.get("events") or [])
+        if isinstance(row, dict) and row.get("event_id") and row.get("player_id")
+    ]
+    historical_ripples_by_player: Dict[str, List[Dict[str, Any]]] = {}
+    for row in historical_ripples:
+        historical_ripples_by_player.setdefault(str(row["player_id"]), []).append(row)
 
     thresholds_doc = _read_optional(root / "standings" / "thresholds.json") or {}
     if thresholds_doc:
@@ -155,4 +169,6 @@ def load_data_pack(data_root: Optional[Path] = None) -> DataPack:
         draft_consensus=consensus_doc,
         player_archetypes=_index_by(archetypes_doc.get("players"), "player_id"),
         team_environments=_index_by(environments_doc.get("teams"), "team_id"),
+        historical_ripples=historical_ripples,
+        historical_ripples_by_player=historical_ripples_by_player,
     )

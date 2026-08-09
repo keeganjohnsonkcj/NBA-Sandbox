@@ -61,8 +61,11 @@ User Top 3 rewrite (curated board)
   → Deterministic draft diff (code)
   → Attach static facts + locked assumptions + knowledge layer
   → Deterministic mock report + win-delta fallout
+  → Lead Story Selector ranks grounded consequences for the dossier headline
   → Validate TimelineReport schema → render 2025 League Fallout Dashboard
 ```
+
+Lead Story Selector (`lead_story_v1`) compares drafting-team impact cards, displacement paths, and authored historical ripples. It does not call an LLM, does not invent replacement trades, and must not systematically favor trades, multi-team reach, or local runway copy. Speculative title/drought claims cannot lead.
 
 ## Explicit non-goals (analysis)
 
