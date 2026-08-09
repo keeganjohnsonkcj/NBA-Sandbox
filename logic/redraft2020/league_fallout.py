@@ -40,6 +40,21 @@ WINDOW_PHRASE = {
 }
 
 
+def _win_noun(n: int) -> str:
+    """Singular win for ±1; wins otherwise."""
+    return "win" if abs(int(n)) == 1 else "wins"
+
+
+def _signed_wins(n: int) -> str:
+    value = int(n)
+    return f"{value:+d} {_win_noun(value)}"
+
+
+def _count_wins(n: int) -> str:
+    value = abs(int(n))
+    return f"{value} {_win_noun(value)}"
+
+
 def build_league_fallout(
     diff: Dict[str, Any],
     pack: DataPack,
@@ -303,16 +318,19 @@ def _why_line(card: Dict[str, Any], kind: str) -> str:
         )
     if kind == "loser":
         return (
-            f"Trading {real} for {alt} costs {abs(peak)} wins at peak and {axis} drops "
+            f"Trading {real} for {alt} costs {_count_wins(peak)} at peak and {axis} drops "
             f"{swing:+d}. The playoff path gets harder.{band_bit}"
         )
     if kind == "winner":
         return (
-            f"{alt} instead of {real} is worth {peak:+d} wins at peak and {swing:+d} in "
+            f"{alt} instead of {real} is worth {_signed_wins(peak)} at peak and {swing:+d} in "
             f"{axis}. The title window gets cleaner, which is not the same as a title."
             f"{band_bit}"
         )
-    return f"{alt} instead of {real}: {peak:+d} wins at peak, {axis} {swing:+d}.{band_bit}"
+    return (
+        f"{alt} instead of {real}: {_signed_wins(peak)} at peak, "
+        f"{axis} {swing:+d}.{band_bit}"
+    )
 
 
 def _build_conference_fallout(
@@ -561,11 +579,12 @@ def _result_line(
             else ""
         )
         parts.append(
-            f"{winner['short_name']} gain {winner['peak_win_delta']:+d} wins at peak{seed_bit}."
+            f"{winner['short_name']} gain {_signed_wins(winner['peak_win_delta'])} "
+            f"at peak{seed_bit}."
         )
     if loser:
         parts.append(
-            f"{loser['short_name']} pay {abs(loser['peak_win_delta'])} wins for it."
+            f"{loser['short_name']} pay {_count_wins(loser['peak_win_delta'])} for it."
         )
     if identity and identity.get("peak_win_delta") == 0:
         parts.append(

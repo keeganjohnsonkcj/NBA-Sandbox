@@ -592,6 +592,16 @@ def _lead_team_label(team_name: str) -> str:
     return name or short_team_name(name)
 
 
+def _clause_from_headline(headline: str, fallback: str = "a historical path") -> str:
+    """Normalize a ripple headline for mid-sentence use (no trailing period; demote The)."""
+    clause = (headline or "").strip().rstrip(".")
+    if not clause:
+        clause = fallback
+    if clause.startswith("The "):
+        clause = "the " + clause[4:]
+    return clause
+
+
 def _changed_picks(diff: Dict[str, Any]) -> List[Dict[str, Any]]:
     return [
         row
@@ -1147,6 +1157,9 @@ def _candidates_cross_franchise_synthesis(
         team_id = loss.get("drafting_team_id")
         team_label = _lead_team_label(pack.team_name_for(team_id or ""))
         ripple_headline = (ripple.get("headline") or "").strip().rstrip(".")
+        ripple_clause = _clause_from_headline(
+            ripple_headline, fallback="a historical path"
+        )
         # Lead with whichever half is more fan-relevant; keep both stakes explicit.
         if int(ripple.get("fan_relevance_rating") or 0) >= int(
             loss.get("fan_relevance_rating") or 0
@@ -1182,7 +1195,7 @@ def _candidates_cross_franchise_synthesis(
                 "headline": headline,
                 "summary": (
                     f"{team_label} loses {lost_name} while pulling {rep_name} into the "
-                    f"Top 3 erases {ripple.get('headline') or 'a historical path'}."
+                    f"Top 3, which also means {ripple_clause}."
                 ),
                 "causal_path": (
                     f"{loss.get('causal_path') or ''} Simultaneously: "
@@ -1267,9 +1280,7 @@ def _candidates_gain_plus_ripple_synthesis(
         alt_name = row.get("alt_player_name") or pack.player_name(alt_id)
         real_name = row.get("real_player_name") or pack.player_name(real_id or "")
         ripple_headline = (ripple.get("headline") or "").strip().rstrip(".")
-        ripple_clause = ripple_headline
-        if ripple_clause.startswith("The "):
-            ripple_clause = "the " + ripple_clause[4:]
+        ripple_clause = _clause_from_headline(ripple_headline)
         headline = f"{team_label} drafts {alt_name}; {ripple_clause}"
         # Avoid awkward duplication when the ripple already names the drafting team.
         if team_label.lower() in ripple_headline.lower():
@@ -1293,7 +1304,7 @@ def _candidates_gain_plus_ripple_synthesis(
                 "headline": headline,
                 "summary": (
                     f"{team_label} explicitly drafts {alt_name} instead of {real_name}, "
-                    f"which also erases: {ripple_headline}."
+                    f"which also means {ripple_clause}."
                 ),
                 "causal_path": (
                     f"Pick {row.get('pick_number')}: {team_label} takes {alt_name}. "

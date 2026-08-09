@@ -45,6 +45,12 @@ def _lc_first(text: str) -> str:
     return text[0].lower() + text[1:]
 
 
+def _sentence_fragment(text: str) -> str:
+    """Lowercase the first character and strip trailing sentence punctuation."""
+    fragment = _lc_first((text or "").strip())
+    return fragment.rstrip(".!?")
+
+
 def _player(pack: DataPack, player_id: str) -> Dict[str, Any]:
     return pack.curated_players.get(player_id) or {
         "player_id": player_id,
@@ -268,7 +274,9 @@ def _build_summary(
         alt = _player(pack, row["alt_player_id"])
         real = _player(pack, row["real_player_id"])
         team = _team(pack, row["team_id"])
-        need = _lc_first(team.get("team_need_at_draft") or "roster balance")
+        need = _sentence_fragment(
+            team.get("team_need_at_draft") or "roster balance"
+        )
         parts.append(
             f"Pick {row['pick_number']} {rich['team_name']}: "
             f"{alt.get('name')} ({alt.get('position')}; {_tags(alt)}) instead of "
