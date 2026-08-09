@@ -1,0 +1,12 @@
+---
+description: NBA project charter — execution boundaries and data principles
+alwaysApply: true
+---
+
+# NBA project execution rule
+
+Always read `NBA_PROJECT_CHARTER.md` before project work. Implement only approved, bounded decisions; do not silently make basketball, taxonomy, source-policy, schema, or UX decisions. Preserve provenance, time scope, and the separation of raw, canonical, and editorial data. Prefer small tested vertical slices. Report changes, checks, assumptions, deviations, and open questions after every task.
+
+Treat the repository as two layers: Redraft Lab: 2020 is a protected working MVP whose locked docs remain authoritative unless explicitly reopened; the broader NBA knowledge system is still in discovery and must not inherit schema, taxonomy, source policy, database, or architecture from Redraft Lab. Do not retrofit, migrate, rename, or generalize Redraft Lab for the broader system.
+
+Locked Redraft Lab documentation counts as approval for in-scope Redraft Lab maintenance, tests, correctness fixes, cache/export rebuilds, and explicitly approved Redraft expansion. This rule prevents silent product, taxonomy, source-policy, schema, or UX decisions; it does not block ordinary Redraft Lab maintenance.
