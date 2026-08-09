@@ -1,0 +1,338 @@
+{
+  "status": "provisional_editorial_first_pass",
+  "reviewed_on": "2026-08-09",
+  "reviewer": "Codex editorial pass; awaiting user gut-check on close calls",
+  "source_report": "data/generated/redraft2020/lead-story-calibration.json",
+  "review_principle": "Choose the most consequential, specific, defensible, recognizable, and sendable change. Category and certainty inform the choice but do not determine it.",
+  "summary": {
+    "scenario_count": 31,
+    "gold": 5,
+    "good": 11,
+    "correct_but_boring": 2,
+    "wrong_lead": 13,
+    "unsupported": 0,
+    "average_send_to_a_friend_score": 2.84
+  },
+  "system_findings": [
+    "The selector now finds real erased-history stories, but the named-certain +8 bonus frequently double-counts confidence and over-promotes low-significance hinges.",
+    "Actual Top 3 stars who move within the user-specified alternate Top 3 are underrepresented. Their explicit destinations are known and can be synthesized without reopening picks 4-14 or violating stay-with-drafter.",
+    "The system needs a candidate that combines both sides of an explicit Top 3 rewrite, such as Golden State getting Anthony Edwards while Minnesota takes James Wiseman.",
+    "The generic Warriors penalties suppress several legitimately major Warriors acquisitions. Penalize stock framing and repeated copy, not the franchise or the underlying consequence.",
+    "Low-impact named events sometimes beat the loss of Anthony Edwards or LaMelo Ball. Historical significance and fan relevance must dominate mere named-event status.",
+    "The headline layer has new stock phrases: franchise identity engine, identity tax in the win column, and draft-night path. Correct concepts still need direct, fan-facing language.",
+    "The system should be allowed to say that a rewrite produces little meaningful change rather than inflating a minor erased path into a major lead.",
+    "Speculative-result suppression is working and should be preserved. Cap-flexibility claims are correctly staying below certain franchise-changing consequences in most cases."
+  ],
+  "labels": [
+    {
+      "id": "C01",
+      "verdict": "Gold",
+      "send_to_a_friend_score": 5,
+      "most_important_actual_consequence": "The exact Haliburton-for-Sabonis trade disappears, removing the hinge that built the recognizable Indiana and Sacramento cores.",
+      "better_lead_angle": "The trade that created modern Indiana and Sacramento disappears",
+      "missing_historical_fact_or_dependency": null,
+      "certainty_correction": "Keep the exact trade erasure certain; keep the resulting franchise directions at strong inference.",
+      "notes": "This is the model case: specific, multi-franchise, recognizable, causal, and surprising. The current headline is correct but the reader-facing version can carry more meaning."
+    },
+    {
+      "id": "C02",
+      "verdict": "Wrong lead",
+      "send_to_a_friend_score": 2,
+      "most_important_actual_consequence": "Charlotte never drafts LaMelo Ball and loses the franchise centerpiece of its real 2020-25 identity.",
+      "better_lead_angle": "Charlotte never becomes LaMelo's team",
+      "missing_historical_fact_or_dependency": "A stronger significance treatment for losing a real Top 3 franchise star; no invented post-Top-3 destination is needed to represent the loss.",
+      "certainty_correction": "Charlotte not drafting LaMelo is certain; the franchise-identity consequence is strong inference. Chicago avoiding the exact Williams extension remains certain but secondary.",
+      "notes": "The named-certain bonus lets a smaller contract consequence beat the larger basketball reality. Chicago's flexibility is a strong supporting result; successful free-agent conversion remains speculative."
+    },
+    {
+      "id": "C03",
+      "verdict": "Wrong lead",
+      "send_to_a_friend_score": 2,
+      "most_important_actual_consequence": "Minnesota chooses LaMelo while Anthony Edwards explicitly becomes Charlotte's No. 3 pick, rewriting both franchise-star identities.",
+      "better_lead_angle": "Anthony Edwards becomes Charlotte's franchise star while Minnesota becomes LaMelo's team",
+      "missing_historical_fact_or_dependency": "A combined explicit-Top-3 assignment candidate. Both players have specified alternate destinations, so this is not blocked by stay-with-drafter.",
+      "certainty_correction": "The draft destinations are certain within the rewrite; their identity and performance consequences are strong inference.",
+      "notes": "Identity tax in the win column is vague model language. The representation gap is also misleading here because Edwards and LaMelo both remain inside the explicit alternate Top 3."
+    },
+    {
+      "id": "C04",
+      "verdict": "Correct but boring",
+      "send_to_a_friend_score": 2,
+      "most_important_actual_consequence": "Minnesota takes James Wiseman first and erases its Anthony Edwards era.",
+      "better_lead_angle": "Minnesota erases the Anthony Edwards era by taking James Wiseman No. 1",
+      "missing_historical_fact_or_dependency": "Direct franchise-star displacement language plus optional synthesis of the explicit LaMelo-to-Golden-State and Edwards-to-Charlotte assignments.",
+      "certainty_correction": "Minnesota not drafting Edwards is certain; the lost franchise era is strong inference.",
+      "notes": "The causal focus is defensible, but identity tax in the win column hides an enormous and immediately understandable consequence."
+    },
+    {
+      "id": "C05",
+      "verdict": "Good",
+      "send_to_a_friend_score": 4,
+      "most_important_actual_consequence": "Philadelphia never develops Tyrese Maxey into its homegrown star and offensive bridge.",
+      "better_lead_angle": "Philadelphia never develops Tyrese Maxey",
+      "missing_historical_fact_or_dependency": null,
+      "certainty_correction": "Keep Maxey's absence from Philadelphia certain and the softer offensive future at strong inference.",
+      "notes": "The selected story is right. The headline can be shorter and more direct."
+    },
+    {
+      "id": "C06",
+      "verdict": "Wrong lead",
+      "send_to_a_friend_score": 3,
+      "most_important_actual_consequence": "Charlotte replaces LaMelo with Desmond Bane while Memphis loses the ideal shooting wing from its young core.",
+      "better_lead_angle": "Charlotte replaces LaMelo with Bane - and Memphis loses the shooter beside Ja",
+      "missing_historical_fact_or_dependency": "Cross-franchise synthesis joining the drafting team's lost real star with the displaced destination's lost core player.",
+      "certainty_correction": "The draft removals are certain; franchise identity and core-construction effects are strong inference.",
+      "notes": "Memphis losing Bane matters, but draft-night path is procedural language and only tells half the story. Charlotte losing LaMelo must compete at full significance."
+    },
+    {
+      "id": "C07",
+      "verdict": "Good",
+      "send_to_a_friend_score": 3,
+      "most_important_actual_consequence": "Golden State gets Desmond Bane while Memphis loses the shooting wing that fit beside Ja Morant.",
+      "better_lead_angle": "Golden State drafts Desmond Bane; Memphis loses the shooter beside Ja",
+      "missing_historical_fact_or_dependency": "A two-sided acquisition-and-loss candidate combining the explicit drafting-team gain with the erased Memphis path.",
+      "certainty_correction": "The team assignments are certain; changes to each contender's construction are strong inference.",
+      "notes": "The right historical area wins, but draft-night routing is less compelling than directly naming what each team gains or loses."
+    },
+    {
+      "id": "C08",
+      "verdict": "Wrong lead",
+      "send_to_a_friend_score": 1,
+      "most_important_actual_consequence": "Golden State replaces one disappointing No. 2 outcome with another, producing little meaningful upside while Detroit avoids Hayes.",
+      "better_lead_angle": "Golden State swaps one No. 2 dead end for another",
+      "missing_historical_fact_or_dependency": "A no-meaningful-upgrade or counterfactual-equivalence candidate that can beat an inflated minor named event.",
+      "certainty_correction": "Detroit not drafting Hayes is certain; calling the alternate outcome materially valuable should remain weak or strong inference at most.",
+      "notes": "Avoiding Hayes is true but not a major NBA-history lead. The named-certain bonus and surprise score inflate a low-fan-relevance outcome."
+    },
+    {
+      "id": "C09",
+      "verdict": "Wrong lead",
+      "send_to_a_friend_score": 2,
+      "most_important_actual_consequence": "Golden State drafts Anthony Edwards instead of James Wiseman, while Charlotte falls from LaMelo to Wiseman.",
+      "better_lead_angle": "Anthony Edwards lands beside Steph instead of James Wiseman",
+      "missing_historical_fact_or_dependency": "A high-significance explicit Top 3 acquisition candidate for real stars moved within the Top 3.",
+      "certainty_correction": "Edwards to Golden State is certain within the chosen board; dynasty or title effects remain strong inference or speculative.",
+      "notes": "This is the clearest anti-overcorrection case. The system should penalize generic Warriors runway copy, not suppress the genuinely enormous fact that Golden State gets Edwards."
+    },
+    {
+      "id": "C10",
+      "verdict": "Wrong lead",
+      "send_to_a_friend_score": 1,
+      "most_important_actual_consequence": "Minnesota passes on Anthony Edwards for Aaron Nesmith and erases the franchise era built around Edwards.",
+      "better_lead_angle": "Minnesota takes Aaron Nesmith instead of Anthony Edwards",
+      "missing_historical_fact_or_dependency": "High-significance real Top 3 star-loss weighting that can outrank an obscure later rotation-player trade path.",
+      "certainty_correction": "The selection change is certain; the lost Edwards-era identity is strong inference.",
+      "notes": "Indiana losing Nesmith is real but nowhere near the most important or sendable consequence. This is strong evidence against the flat named-certain +8 bonus."
+    },
+    {
+      "id": "C11",
+      "verdict": "Good",
+      "send_to_a_friend_score": 3,
+      "most_important_actual_consequence": "Portland never receives Avdija while Golden State gets the two-way forward instead of Wiseman.",
+      "better_lead_angle": "Golden State gets Avdija; Portland's breakout wing never arrives",
+      "missing_historical_fact_or_dependency": "Optional two-sided synthesis of the drafting-team acquisition and erased Portland path.",
+      "certainty_correction": "The exact historical Portland path disappearing is certain; breakout and roster-construction implications are strong inference.",
+      "notes": "The selected consequence is defensible. The headline should emphasize the recognizable player/team shift rather than the abstract trade path."
+    },
+    {
+      "id": "C12",
+      "verdict": "Wrong lead",
+      "send_to_a_friend_score": 2,
+      "most_important_actual_consequence": "Charlotte passes on LaMelo for Devin Vassell and loses its real franchise centerpiece.",
+      "better_lead_angle": "Charlotte never becomes LaMelo's team",
+      "missing_historical_fact_or_dependency": "Stronger significance for a drafting team losing its real franchise star; the current scores are nearly tied but favor the smaller Spurs effect.",
+      "certainty_correction": "Charlotte not drafting LaMelo is certain; the identity consequence is strong inference. San Antonio losing Vassell is certain but secondary in significance.",
+      "notes": "The 0.54-point gap exposes a calibration problem: a valuable wing path narrowly beats the loss of a franchise centerpiece."
+    },
+    {
+      "id": "C13",
+      "verdict": "Good",
+      "send_to_a_friend_score": 4,
+      "most_important_actual_consequence": "Philadelphia never develops Maxey, while Golden State gets the guard who became a max-level creator.",
+      "better_lead_angle": "Philadelphia never develops Tyrese Maxey",
+      "missing_historical_fact_or_dependency": "Optional two-sided synthesis with Maxey's explicit Golden State destination.",
+      "certainty_correction": "Philadelphia losing the Maxey path is certain; Golden State's late-dynasty results remain inference.",
+      "notes": "The correct story wins. Preserve the anti-generic-Warriors penalty, but the supporting result should name Maxey rather than use stock runway language."
+    },
+    {
+      "id": "C14",
+      "verdict": "Gold",
+      "send_to_a_friend_score": 5,
+      "most_important_actual_consequence": "The Haliburton-for-Sabonis trade disappears and both Indiana's and Sacramento's recognizable constructions lose their hinge.",
+      "better_lead_angle": "The trade that created modern Indiana and Sacramento disappears",
+      "missing_historical_fact_or_dependency": "Charlotte losing LaMelo should still appear as a serious secondary candidate.",
+      "certainty_correction": "Keep the exact trade erasure certain and subsequent franchise directions at strong inference.",
+      "notes": "The lead is right despite several important competing consequences."
+    },
+    {
+      "id": "C15",
+      "verdict": "Gold",
+      "send_to_a_friend_score": 5,
+      "most_important_actual_consequence": "The Haliburton-for-Sabonis hinge disappears in a board that also removes Maxey from Philadelphia and Bane from Memphis.",
+      "better_lead_angle": "The Haliburton-Sabonis deal disappears - the biggest rupture in a star-packed rewrite",
+      "missing_historical_fact_or_dependency": null,
+      "certainty_correction": "Keep exact path erasures certain and downstream competitive effects inferential.",
+      "notes": "This is a useful stress test: several excellent candidates compete and the most consequential multi-franchise hinge wins."
+    },
+    {
+      "id": "C16",
+      "verdict": "Wrong lead",
+      "send_to_a_friend_score": 1,
+      "most_important_actual_consequence": "Minnesota takes Killian Hayes instead of Anthony Edwards and erases the entire Edwards era.",
+      "better_lead_angle": "Minnesota takes Killian Hayes over Anthony Edwards",
+      "missing_historical_fact_or_dependency": "Real Top 3 star-loss significance must overwhelm a small avoided negative outcome elsewhere.",
+      "certainty_correction": "Minnesota not drafting Edwards is certain; the lost franchise era is strong inference. Detroit avoiding Hayes is certain but low significance.",
+      "notes": "This is the clearest wrong lead in the set. Detroit avoiding a failed development path cannot outrank Minnesota replacing Edwards with Hayes."
+    },
+    {
+      "id": "C17",
+      "verdict": "Correct but boring",
+      "send_to_a_friend_score": 2,
+      "most_important_actual_consequence": "Cleveland loses a useful defender, but the rewrite produces no major historical rupture.",
+      "better_lead_angle": "Golden State replaces Wiseman with Okoro - and barely changes its ceiling",
+      "missing_historical_fact_or_dependency": "A modest-ripple or no-major-historical-change candidate that can frame low-impact scenarios honestly.",
+      "certainty_correction": "Keep roster-role effects at strong inference; do not inflate them into a franchise-defining claim.",
+      "notes": "Not every scenario has a holy-shit ripple. The product should be confidently honest when the consequences are modest."
+    },
+    {
+      "id": "C18",
+      "verdict": "Good",
+      "send_to_a_friend_score": 4,
+      "most_important_actual_consequence": "Charlotte passes on LaMelo for Okongwu and loses the player who defined its real offensive identity.",
+      "better_lead_angle": "Charlotte passes on LaMelo for Onyeka Okongwu",
+      "missing_historical_fact_or_dependency": null,
+      "certainty_correction": "The draft choice is certain; the franchise-identity consequence is strong inference.",
+      "notes": "The right result wins. Replace the repeated identity engine template with the specific player decision."
+    },
+    {
+      "id": "C19",
+      "verdict": "Gold",
+      "send_to_a_friend_score": 1,
+      "most_important_actual_consequence": "Nothing changes because the board matches reality.",
+      "better_lead_angle": "Reality holds",
+      "missing_historical_fact_or_dependency": null,
+      "certainty_correction": "Certain.",
+      "notes": "Functionally perfect baseline behavior. The low send score reflects the absence of a counterfactual, not a product failure."
+    },
+    {
+      "id": "C20",
+      "verdict": "Gold",
+      "send_to_a_friend_score": 5,
+      "most_important_actual_consequence": "The Haliburton-for-Sabonis trade cannot occur, changing Indiana and Sacramento even as Charlotte gets Haliburton.",
+      "better_lead_angle": "The trade that created modern Indiana and Sacramento disappears",
+      "missing_historical_fact_or_dependency": null,
+      "certainty_correction": "Keep the exact trade erasure certain and the replacement franchise paths inferential.",
+      "notes": "The historical hinge correctly outranks Charlotte's local upgrade."
+    },
+    {
+      "id": "C21",
+      "verdict": "Good",
+      "send_to_a_friend_score": 4,
+      "most_important_actual_consequence": "The Haliburton-for-Sabonis trade disappears, though Minnesota also replaces the Anthony Edwards era with Haliburton.",
+      "better_lead_angle": "The Haliburton-Sabonis trade disappears - and Minnesota never becomes Ant's team",
+      "missing_historical_fact_or_dependency": "A serious secondary candidate for losing the explicit Anthony Edwards franchise path, not merely a style-more-than-wins card.",
+      "certainty_correction": "The trade erasure and Minnesota not drafting Edwards are certain; identity consequences are strong inference.",
+      "notes": "The lead is defensible, but the current candidate set severely understates the magnitude of losing Minnesota's Edwards era."
+    },
+    {
+      "id": "C22",
+      "verdict": "Wrong lead",
+      "send_to_a_friend_score": 3,
+      "most_important_actual_consequence": "Golden State explicitly drafts LaMelo instead of Wiseman, while Charlotte is left with Wiseman.",
+      "better_lead_angle": "LaMelo becomes Golden State's succession bet; Charlotte is left with Wiseman",
+      "missing_historical_fact_or_dependency": "A combined explicit Top 3 swap candidate joining LaMelo's Golden State destination with Charlotte's loss.",
+      "certainty_correction": "The assignments are certain within the rewrite; succession and performance consequences remain strong inference.",
+      "notes": "The current Hornets result is meaningful but one-sided. This is another case where penalizing generic Warriors copy must not suppress a legitimately fascinating Warriors acquisition."
+    },
+    {
+      "id": "C23",
+      "verdict": "Good",
+      "send_to_a_friend_score": 3,
+      "most_important_actual_consequence": "Chicago never gives Patrick Williams his historical extension and retains more mid-2020s flexibility.",
+      "better_lead_angle": "Chicago escapes the Patrick Williams extension",
+      "missing_historical_fact_or_dependency": null,
+      "certainty_correction": "The exact extension erasure is certain; future flexibility is strong inference; successful free-agent conversion remains speculative.",
+      "notes": "Here the avoided extension can correctly lead because no franchise star is displaced from Charlotte or Minnesota. The result should stay concrete and avoid promising a competitive revival."
+    },
+    {
+      "id": "C24",
+      "verdict": "Good",
+      "send_to_a_friend_score": 3,
+      "most_important_actual_consequence": "Charlotte takes Cole Anthony instead of LaMelo and loses its real franchise centerpiece.",
+      "better_lead_angle": "Charlotte passes on LaMelo for Cole Anthony",
+      "missing_historical_fact_or_dependency": null,
+      "certainty_correction": "The selection is certain; the lost identity is strong inference.",
+      "notes": "The right story wins, but identity engine is repetitive and less compelling than naming the actual decision."
+    },
+    {
+      "id": "C25",
+      "verdict": "Wrong lead",
+      "send_to_a_friend_score": 1,
+      "most_important_actual_consequence": "Minnesota takes Obi Toppin instead of Anthony Edwards and erases its franchise-defining star path.",
+      "better_lead_angle": "Minnesota takes Obi Toppin over Anthony Edwards",
+      "missing_historical_fact_or_dependency": "High-significance real Top 3 star-loss weighting that dominates a later bench-player trade path.",
+      "certainty_correction": "The selection change is certain; the franchise-era consequence is strong inference. Indiana's bench path erasure is certain but minor.",
+      "notes": "A modest Indiana rotation consequence should never outrank Minnesota losing Edwards. This is another flat named-event-bonus failure."
+    },
+    {
+      "id": "C26",
+      "verdict": "Wrong lead",
+      "send_to_a_friend_score": 2,
+      "most_important_actual_consequence": "Anthony Edwards lands with Golden State while Minnesota takes James Wiseman first.",
+      "better_lead_angle": "Anthony Edwards lands with Golden State; Minnesota builds around Wiseman",
+      "missing_historical_fact_or_dependency": "A combined explicit Top 3 assignment story that names both the superstar acquisition and franchise-star loss.",
+      "certainty_correction": "The draft assignments are certain; dynasty, title, and long-term performance consequences remain inferential or speculative.",
+      "notes": "Minnesota's loss is correctly noticed, but identity tax copy is lifeless and the system entirely misses the most shareable half: Edwards joining Golden State."
+    },
+    {
+      "id": "C27",
+      "verdict": "Wrong lead",
+      "send_to_a_friend_score": 3,
+      "most_important_actual_consequence": "Philadelphia never develops Maxey while Minnesota chooses him instead of Anthony Edwards; Memphis also loses Bane.",
+      "better_lead_angle": "Philadelphia never develops Maxey - and Minnesota chooses him over Ant",
+      "missing_historical_fact_or_dependency": "Cross-franchise synthesis combining a pulled-in star's new explicit Top 3 team, his erased real destination, and the actual Top 3 star displaced there.",
+      "certainty_correction": "The draft/path removals are certain; performance and identity consequences are strong inference.",
+      "notes": "Bane's Memphis path matters, but Maxey's star path plus Minnesota's Edwards displacement is more consequential. Extra entity reach from Boston's modest trade chip should not decide this."
+    },
+    {
+      "id": "C28",
+      "verdict": "Wrong lead",
+      "send_to_a_friend_score": 1,
+      "most_important_actual_consequence": "The rewritten Top 3 wipes out both Minnesota's Anthony Edwards era and Charlotte's LaMelo era in favor of lower-ceiling players.",
+      "better_lead_angle": "The new Top 3 erases both the Anthony Edwards and LaMelo eras",
+      "missing_historical_fact_or_dependency": "A multi-pick synthesis candidate plus proper significance for multiple real Top 3 franchise stars displaced by the explicit board.",
+      "certainty_correction": "The draft removals are certain; the erased franchise-era framing is strong inference.",
+      "notes": "Portland losing Avdija is interesting but cannot outrank a board that removes both Ant and LaMelo from their real franchises. This exposes named-event and multi-team reach inflation."
+    },
+    {
+      "id": "C29",
+      "verdict": "Good",
+      "send_to_a_friend_score": 3,
+      "most_important_actual_consequence": "San Antonio never gets Devin Vassell as the young wing paired with Victor Wembanyama, while Golden State gets Vassell instead of Wiseman.",
+      "better_lead_angle": "San Antonio never pairs Devin Vassell with Victor Wembanyama",
+      "missing_historical_fact_or_dependency": "Optional two-sided synthesis with Vassell's explicit Golden State destination.",
+      "certainty_correction": "The missing San Antonio pairing is certain under stay-with-drafter; its competitive effect is strong inference.",
+      "notes": "The selected consequence is defensible. Naming Wembanyama makes the significance immediately legible."
+    },
+    {
+      "id": "C30",
+      "verdict": "Good",
+      "send_to_a_friend_score": 4,
+      "most_important_actual_consequence": "The Haliburton-for-Sabonis trade disappears in a board that also removes Edwards from Minnesota and LaMelo from Charlotte.",
+      "better_lead_angle": "The Haliburton-Sabonis trade disappears - but this board also erases the Ant and LaMelo eras",
+      "missing_historical_fact_or_dependency": "Serious secondary candidates for the explicit Edwards and LaMelo franchise displacements.",
+      "certainty_correction": "Exact draft and trade-path removals are certain; franchise-era consequences are strong inference.",
+      "notes": "The lead is defensible, but the ranking understates two other enormous consequences and therefore looks more Haliburton-dominant than the basketball reality."
+    },
+    {
+      "id": "C31",
+      "verdict": "Good",
+      "send_to_a_friend_score": 4,
+      "most_important_actual_consequence": "Charlotte takes Isaac Okoro instead of LaMelo and loses its real offensive centerpiece.",
+      "better_lead_angle": "Charlotte passes on LaMelo for Isaac Okoro",
+      "missing_historical_fact_or_dependency": null,
+      "certainty_correction": "The selection is certain; the franchise-identity consequence is strong inference.",
+      "notes": "The lead is correct. The scenario is not no meaningful ripple because losing LaMelo is itself meaningful; replace the repeated identity engine wording."
+    }
+  ]
+}

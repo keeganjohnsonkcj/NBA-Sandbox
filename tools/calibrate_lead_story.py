@@ -368,6 +368,13 @@ def _adj_line(items: Sequence[Dict[str, Any]], kind: str) -> str:
     return "; ".join(f"{i.get('code')} ({i.get('amount')})" for i in items)
 
 
+def _score(val: Any) -> str:
+    try:
+        return f"{float(val):.2f}"
+    except (TypeError, ValueError):
+        return str(val)
+
+
 def evaluate_case(case: Dict[str, Any]) -> Dict[str, Any]:
     pack = load_data_pack()
     scenario = case["scenario"]
@@ -649,10 +656,11 @@ def ranking_audit(rows: Sequence[Dict[str, Any]]) -> List[str]:
             "Patrick Williams case (C02) lead: "
             f"“{williams.get('headline')}” "
             f"(category={williams.get('category')}, certainty={williams.get('certainty')}, "
-            f"score={williams.get('total_score')}, invariant={williams.get('invariant_applied')})."
+            f"score={_score(williams.get('total_score'))}, "
+            f"invariant={williams.get('invariant_applied')})."
         )
         tops = ", ".join(
-            f"{c.get('total_score')}:{c.get('headline')}"
+            f"{_score(c.get('total_score'))}:{c.get('headline')}"
             for c in (williams.get("all_candidates") or [])[:5]
         )
         notes.append(f"C02 top candidates: {tops}")
@@ -739,7 +747,7 @@ def render_markdown(rows: List[Dict[str, Any]]) -> str:
         lines.append(f"- **Scope:** `{row.get('scope')}`")
         lines.append(f"- **Full causal path:** {row.get('causal_path') or '—'}")
         lines.append(
-            f"- **Lead score:** {row.get('total_score')} "
+            f"- **Lead score:** {_score(row.get('total_score'))} "
             f"(components: {_dims_line(row.get('dimensions') or {})})"
         )
         lines.append(f"- **Bonuses:** {_adj_line(row.get('bonuses') or [], 'bonus')}")
@@ -754,7 +762,7 @@ def render_markdown(rows: List[Dict[str, Any]]) -> str:
         if row.get("next_four"):
             for i, c in enumerate(row["next_four"], 1):
                 lines.append(
-                    f"  {i}. **{c.get('total_score')}** — {c.get('headline')} "
+                    f"  {i}. **{_score(c.get('total_score'))}** — {c.get('headline')} "
                     f"(`{c.get('category')}` / `{c.get('certainty')}` / "
                     f"`{c.get('scope')}`)"
                 )
@@ -831,7 +839,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         / "redraft2020"
         / "lead-story-calibration.md",
     )
-    parser.add_argument("--json-out", type=Path, default=None)
+    parser.add_argument(
+        "--json-out",
+        type=Path,
+        default=REPO_ROOT
+        / "data"
+        / "generated"
+        / "redraft2020"
+        / "lead-story-calibration.json",
+    )
     args = parser.parse_args(list(argv) if argv is not None else None)
 
     rows = [evaluate_case(case) for case in CALIBRATION_SET]

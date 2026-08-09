@@ -65,7 +65,7 @@ User Top 3 rewrite (curated board)
   → Validate TimelineReport schema → render 2025 League Fallout Dashboard
 ```
 
-Lead Story Selector (`lead_story_v1`) compares drafting-team impact cards, displacement paths, and authored historical ripples. It does not call an LLM, does not invent replacement trades, and must not systematically favor trades, multi-team reach, or local runway copy. Speculative title/drought claims cannot lead.
+Lead Story Selector (`lead_story_v1`) compares drafting-team impact cards, displacement paths, authored historical ripples, and **explicit Top 3 board-assignment** consequences (including two-sided reassignment synthesis when both destinations are inside the user-specified Top 3). It does not call an LLM, does not invent picks 4–14 destinations or replacement trades, and must not systematically favor trades, multi-team reach, or local runway copy. Speculative title/drought claims cannot lead. Categories compete; multi-team reach is a scoring signal, not an automatic winner.
 
 ## Explicit non-goals (analysis)
 

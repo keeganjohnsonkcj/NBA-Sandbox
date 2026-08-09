@@ -81,6 +81,16 @@ WILLIAMS_TO_CHA = {
     ],
 }
 
+# Favorable-contract value is not an avoided-contract story.
+AVDIJA_TO_GSW = {
+    "scenario_id": "lead-avdija-gsw",
+    "selections": [
+        {"pick_number": 1, "player_id": "anthony-edwards"},
+        {"pick_number": 2, "player_id": "deni-avdija"},
+        {"pick_number": 3, "player_id": "lamelo-ball"},
+    ],
+}
+
 REALITY = {
     "scenario_id": "lead-baseline",
     "selections": [
@@ -150,6 +160,18 @@ class CandidateGenerationTest(unittest.TestCase):
         for c in speculative:
             self.assertFalse(c.get("lead_eligible", True))
 
+    def test_favorable_contract_path_is_not_avoided_contract(self) -> None:
+        _, _, _, _, story, _ = _sections(AVDIJA_TO_GSW)
+        displacement = next(
+            c
+            for c in story["candidates"]
+            if c.get("candidate_id") == "displacement:deni-avdija"
+        )
+        self.assertEqual(displacement.get("category"), "downstream_trade")
+        self.assertEqual(
+            displacement.get("candidate_class"), "downstream_trade_erased"
+        )
+
 
 class RankingInvariantTest(unittest.TestCase):
     def test_haliburton_lead_is_erased_trade_not_warriors_runway(self) -> None:
@@ -170,9 +192,7 @@ class RankingInvariantTest(unittest.TestCase):
             or lead.get("named_event")
             or lead.get("franchise_defining")
         )
-        self.assertTrue(story.get("invariant_applied") or lead.get("invariant_applied"))
-
-        # Local Warriors runway remains as a supporting candidate, not the lead.
+        # Local Warriors copy remains supporting — never the lead over the trade.
         local = [
             c
             for c in story["candidates"]
@@ -181,6 +201,7 @@ class RankingInvariantTest(unittest.TestCase):
         ]
         self.assertTrue(local)
         self.assertLess(local[0]["total_score"], lead["total_score"])
+        self.assertFalse(_local_runway_phrases(lead["headline"]))
 
     def test_strong_multi_team_ripple_outranks_generic_local(self) -> None:
         _, _, _, _, story, _ = _sections(HALIBURTON_DOWNSTREAM_OVER_LOCAL)
@@ -213,26 +234,40 @@ class RankingInvariantTest(unittest.TestCase):
         self.assertEqual(lead.get("scope"), "league")
         self.assertFalse(_local_runway_phrases(fallout["headline"]))
 
-    def test_local_shuffle_may_lead_without_outside_ripples(self) -> None:
+    def test_local_shuffle_surfaces_explicit_top3_star_move(self) -> None:
         _, _, _, disp, story, fallout = _sections(LOCAL_PROPER_LEAD)
         self.assertEqual(disp["entries"], [])
         lead = story["lead"]
-        self.assertEqual(lead.get("scope"), "drafting_team")
-        self.assertTrue(fallout["headline"])
-        notes = " ".join(lead.get("selection_notes") or [])
+        blob = f"{lead['headline']} {fallout['headline']}".lower()
+        # Explicit Top 3 reassignment: Edwards to Golden State must be representable
+        # and is the major lead concept (not stock runway copy).
+        self.assertIn("edwards", blob)
+        self.assertTrue("golden state" in blob or "warriors" in blob)
+        self.assertFalse(_local_runway_phrases(lead["headline"]))
         self.assertTrue(
-            "drafting-team" in notes.lower() or lead.get("scope") == "drafting_team"
+            any(
+                c.get("candidate_class") == "explicit_top3_reassignment"
+                or c.get("candidate_class") == "franchise_gains_different_star"
+                for c in story["candidates"]
+            )
         )
+        gap_note = " ".join(
+            g.get("note") or "" for g in story.get("representation_gaps") or []
+        )
+        self.assertNotIn("anthony-edwards", gap_note)
 
     def test_limited_downstream_history_still_produces_lead(self) -> None:
         _, _, _, _, story, fallout = _sections(HAYES_LIMITED)
         self.assertTrue(story["lead"]["headline"])
         self.assertTrue(fallout["headline"])
         lead = story["lead"]
-        # Low-tier Hayes displacement must not trigger the league-wide invariant
-        # over a grounded local drafting-team consequence.
+        # Low-tier Hayes path must not outrank an honest low-impact framing.
         self.assertFalse(lead.get("invariant_applied"))
         self.assertNotIn("sabonis", (lead.get("headline") or "").lower())
+        self.assertNotRegex(
+            (lead.get("headline") or "").lower(),
+            r"detroit avoids the hayes",
+        )
         self.assertLessEqual(int(lead.get("significance") or 0), 5)
 
 
@@ -242,16 +277,21 @@ class PatrickWilliamsCalibrationTest(unittest.TestCase):
         cands = story["candidates"]
         self.assertGreaterEqual(len(cands), 3)
         headlines = " ".join((c.get("headline") or "") for c in cands).lower()
-        # Charlotte loses its real centerpiece (impact card).
+        # Charlotte loses its real centerpiece (board assignment / impact card).
         self.assertTrue(
             any(
-                "franchise identity" in (c.get("headline") or "").lower()
+                "lamelo" in (c.get("headline") or "").lower()
+                or c.get("candidate_class") == "franchise_loses_drafted_star"
                 or c.get("category") == "franchise_turning_point"
                 for c in cands
                 if c.get("scope") == "drafting_team"
+                or c.get("source") == "board_assignment"
             ),
-            msg="expected a Charlotte franchise-identity candidate",
+            msg="expected a Charlotte franchise-star-loss candidate",
         )
+        lead = story["lead"]
+        self.assertIn("lamelo", (lead.get("headline") or "").lower())
+        self.assertNotIn("extension", (lead.get("headline") or "").lower())
         # Chicago / Williams extension + flexibility competitors.
         self.assertTrue(
             "extension" in headlines or any(
@@ -265,33 +305,80 @@ class PatrickWilliamsCalibrationTest(unittest.TestCase):
             msg="expected Chicago cap-flexibility inference candidate",
         )
         # Speculative free-agent success must not lead.
-        lead = story["lead"]
         self.assertNotEqual(lead.get("certainty"), "speculative")
         self.assertNotIn("free agent", (lead.get("headline") or "").lower())
         self.assertTrue(fallout["headline"])
-        # Stay-with-drafter gap: no invented LaMelo destination.
+        # Stay-with-drafter gap: LaMelo is absent from the alternate Top 3.
         gap_classes = {g.get("class") for g in story.get("representation_gaps") or []}
         self.assertIn("displaced_player_lands_elsewhere", gap_classes)
+        gap_note = " ".join(
+            g.get("note") or "" for g in story.get("representation_gaps") or []
+        )
+        self.assertIn("lamelo-ball", gap_note)
 
 
 class NoveltyAndSupportTest(unittest.TestCase):
-    def test_dynasty_window_language_receives_novelty_penalty(self) -> None:
-        _, _, _, _, story, _ = _sections(HALIBURTON_TO_GSW)
-        warriors = next(
-            c
-            for c in story["candidates"]
-            if c.get("scope") == "drafting_team"
-            and "golden-state" in (c.get("candidate_id") or "")
-        )
-        codes = {p["code"] for p in warriors.get("penalties") or []}
+    def test_stock_runway_language_is_penalized_but_specific_acquisitions_are_not(
+        self,
+    ) -> None:
+        from logic.redraft2020.lead_story import score_candidate
+
+        stock = {
+            "candidate_id": "synthetic-runway",
+            "headline": "Warriors gain the cleanest late-Steph runway",
+            "summary": "extended contention window",
+            "causal_path": "Generic late-window framing.",
+            "category": "contender_window",
+            "scope": "drafting_team",
+            "certainty": "strong_inference",
+            "confidence": "Low",
+            "significance": 4,
+            "fan_relevance_rating": 5,
+            "teams": ["golden-state-warriors"],
+            "players": ["anthony-edwards"],
+            "multi_team": False,
+            "franchise_defining": False,
+            "named_event": False,
+            "named_entities": ["Warriors", "Anthony Edwards"],
+            "source": "impact_card",
+        }
+        specific = {
+            "candidate_id": "synthetic-edwards-gsw",
+            "headline": "Anthony Edwards lands with Golden State",
+            "summary": "Explicit Top 3 assignment sends Edwards to Golden State.",
+            "causal_path": "Pick 2: Golden State drafts Anthony Edwards instead of James Wiseman.",
+            "category": "franchise_turning_point",
+            "candidate_class": "franchise_gains_different_star",
+            "scope": "drafting_team",
+            "certainty": "certain",
+            "confidence": "Medium",
+            "significance": 10,
+            "fan_relevance_rating": 10,
+            "teams": ["golden-state-warriors"],
+            "players": ["anthony-edwards", "james-wiseman"],
+            "multi_team": False,
+            "franchise_defining": True,
+            "named_event": False,
+            "named_entities": ["Anthony Edwards", "Golden State Warriors"],
+            "source": "board_assignment",
+            "primary_star_significance": 10,
+        }
+        drafting = {"golden-state-warriors"}
+        scored_stock = score_candidate(stock, drafting, [stock, specific])
+        scored_specific = score_candidate(specific, drafting, [stock, specific])
+        stock_codes = {p["code"] for p in scored_stock.get("penalties") or []}
+        specific_codes = {p["code"] for p in scored_specific.get("penalties") or []}
         self.assertTrue(
             {
                 "generic_local_window",
                 "repeated_dynasty_window_framing",
-            } & codes,
-            msg=f"expected novelty/local penalties, got {codes}",
+            }
+            & stock_codes,
+            msg=f"expected stock runway penalties, got {stock_codes}",
         )
-        self.assertNotIn("local_when_leaguewide_exists", codes)
+        self.assertNotIn("repeated_dynasty_window_framing", specific_codes)
+        self.assertNotIn("generic_local_window", specific_codes)
+        self.assertGreater(scored_specific["total_score"], scored_stock["total_score"])
 
     def test_duplicate_cluster_rewrites_are_penalized(self) -> None:
         _, _, _, _, story, _ = _sections(HALIBURTON_TO_GSW)
@@ -350,6 +437,88 @@ class InterfaceRegressionTest(unittest.TestCase):
         categories = {c["category"] for c in cands}
         self.assertIn("downstream_trade", categories)
         self.assertTrue(categories & {"contender_window", "immediate_fit", "franchise_turning_point"})
+
+
+class BoardAssignmentRegressionTest(unittest.TestCase):
+    """Label-driven regressions for explicit Top 3 synthesis and ranking."""
+
+    EDWARDS_TO_GSW = {
+        "scenario_id": "lead-edwards-gsw",
+        "selections": [
+            {"pick_number": 1, "player_id": "james-wiseman"},
+            {"pick_number": 2, "player_id": "anthony-edwards"},
+            {"pick_number": 3, "player_id": "lamelo-ball"},
+        ],
+    }
+
+    MULTI_ERA_BOARD = {
+        "scenario_id": "lead-multi-era",
+        "selections": [
+            {"pick_number": 1, "player_id": "deni-avdija"},
+            {"pick_number": 2, "player_id": "aaron-nesmith"},
+            {"pick_number": 3, "player_id": "isaac-okoro"},
+        ],
+    }
+
+    TOPPIN_OVER_EDWARDS = {
+        "scenario_id": "lead-toppin-min",
+        "selections": [
+            {"pick_number": 1, "player_id": "obi-toppin"},
+            {"pick_number": 2, "player_id": "james-wiseman"},
+            {"pick_number": 3, "player_id": "lamelo-ball"},
+        ],
+    }
+
+    def test_explicit_top3_star_move_generates_gain_and_swap(self) -> None:
+        _, _, _, _, story, _ = _sections(self.EDWARDS_TO_GSW)
+        classes = {c.get("candidate_class") for c in story["candidates"]}
+        self.assertIn("franchise_gains_different_star", classes)
+        self.assertIn("explicit_top3_reassignment", classes)
+        self.assertIn("franchise_loses_drafted_star", classes)
+        lead = story["lead"]
+        blob = (lead.get("headline") or "").lower()
+        self.assertIn("edwards", blob)
+        self.assertTrue("golden state" in blob or "warriors" in blob)
+        self.assertIn("wiseman", blob)
+
+    def test_gaps_exclude_players_still_in_alternate_top3(self) -> None:
+        _, _, _, _, story, _ = _sections(self.EDWARDS_TO_GSW)
+        gap_note = " ".join(
+            g.get("note") or "" for g in story.get("representation_gaps") or []
+        )
+        self.assertNotIn("anthony-edwards", gap_note)
+        self.assertNotIn("james-wiseman", gap_note)
+
+    def test_minor_named_event_loses_to_franchise_star_displacement(self) -> None:
+        _, _, _, _, story, _ = _sections(self.TOPPIN_OVER_EDWARDS)
+        lead = story["lead"]
+        blob = (lead.get("headline") or "").lower()
+        self.assertIn("edwards", blob)
+        self.assertIn("toppin", blob)
+        self.assertNotIn("bench", blob)
+
+    def test_significant_named_hinge_still_wins(self) -> None:
+        _, _, _, _, story, _ = _sections(HALIBURTON_TO_GSW)
+        lead = story["lead"]
+        blob = (lead.get("headline") or "").lower()
+        self.assertTrue("sabonis" in blob or "haliburton" in blob and "trade" in blob)
+
+    def test_multi_era_board_outranks_medium_downstream_hinge(self) -> None:
+        _, _, _, _, story, _ = _sections(self.MULTI_ERA_BOARD)
+        lead = story["lead"]
+        blob = (lead.get("headline") or "").lower()
+        self.assertIn("edwards", blob)
+        self.assertIn("lamelo", blob)
+        self.assertNotIn("avdija", blob)
+
+    def test_stock_headline_language_avoided_on_leads(self) -> None:
+        for scenario in (LOCAL_PROPER_LEAD, self.EDWARDS_TO_GSW, WILLIAMS_TO_CHA):
+            _, _, _, _, story, _ = _sections(scenario)
+            headline = (story["lead"].get("headline") or "").lower()
+            self.assertNotRegex(headline, r"franchise identity engine")
+            self.assertNotRegex(headline, r"identity tax")
+            self.assertNotRegex(headline, r"draft-night path")
+            self.assertNotRegex(headline, r"cleanest.*runway")
 
 
 if __name__ == "__main__":
