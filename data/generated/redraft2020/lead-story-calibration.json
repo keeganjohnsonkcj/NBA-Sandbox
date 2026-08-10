@@ -918,7 +918,7 @@
       "#3 lamelo-ball"
     ],
     "headline": "Minnesota replaces Anthony Edwards with Tyrese Maxey \u2014 Philadelphia never develops Tyrese Maxey",
-    "summary": "Minnesota loses Anthony Edwards while pulling Tyrese Maxey into the Top 3 erases Philadelphia never develops Tyrese Maxey.",
+    "summary": "Minnesota loses Anthony Edwards while pulling Tyrese Maxey into the Top 3, which also means Philadelphia never develops Tyrese Maxey.",
     "category": "multi_team_ripple",
     "candidate_class": "explicit_top3_reassignment",
     "certainty": "certain",
@@ -1155,7 +1155,7 @@
       "#3 desmond-bane"
     ],
     "headline": "Charlotte replaces LaMelo Ball with Desmond Bane \u2014 Memphis never gets Desmond Bane beside its young core",
-    "summary": "Charlotte loses LaMelo Ball while pulling Desmond Bane into the Top 3 erases Memphis never gets Desmond Bane beside its young core.",
+    "summary": "Charlotte loses LaMelo Ball while pulling Desmond Bane into the Top 3, which also means Memphis never gets Desmond Bane beside its young core.",
     "category": "multi_team_ripple",
     "candidate_class": "explicit_top3_reassignment",
     "certainty": "certain",
@@ -1404,7 +1404,7 @@
       "#3 lamelo-ball"
     ],
     "headline": "Golden State drafts Desmond Bane; Memphis never gets Desmond Bane beside its young core",
-    "summary": "Golden State explicitly drafts Desmond Bane instead of James Wiseman, which also erases: Memphis never gets Desmond Bane beside its young core.",
+    "summary": "Golden State explicitly drafts Desmond Bane instead of James Wiseman, which also means Memphis never gets Desmond Bane beside its young core.",
     "category": "traded_pick_cascade",
     "candidate_class": "explicit_top3_reassignment",
     "certainty": "certain",
@@ -2545,7 +2545,7 @@
       "#3 lamelo-ball"
     ],
     "headline": "Golden State drafts Tyrese Maxey; Philadelphia never develops Tyrese Maxey",
-    "summary": "Golden State explicitly drafts Tyrese Maxey instead of James Wiseman, which also erases: Philadelphia never develops Tyrese Maxey.",
+    "summary": "Golden State explicitly drafts Tyrese Maxey instead of James Wiseman, which also means Philadelphia never develops Tyrese Maxey.",
     "category": "player_career",
     "candidate_class": "explicit_top3_reassignment",
     "certainty": "certain",
@@ -3061,35 +3061,60 @@
       "#2 tyrese-haliburton",
       "#3 desmond-bane"
     ],
-    "headline": "The Haliburton-for-Sabonis trade disappears",
-    "summary": "If Haliburton never reaches Sacramento, the exact trade that sent him to Indiana for Domantas Sabonis cannot occur. Indiana's Haliburton-centered identity and Sacramento's Sabonis-centered construction both lose their historical hinge.",
-    "category": "downstream_trade",
-    "candidate_class": "downstream_trade_erased",
+    "headline": "Three picks erase Edwards in Minnesota, the Haliburton-for-Sabonis trade, and Maxey in Philadelphia",
+    "summary": "Maxey goes first, Haliburton second, and Bane third\u2014removing franchise paths Sacramento, Indiana, Memphis, Philadelphia, Minnesota, and Charlotte actually built.",
+    "category": "multi_team_ripple",
+    "candidate_class": "whole_board_cascade",
     "certainty": "certain",
     "scope": "league",
-    "causal_path": "Golden State Warriors draft Tyrese Haliburton at pick 2. Counterfactual drafting team selects Haliburton \u2192 he never becomes Sacramento's draft asset \u2192 the February 2022 Haliburton-for-Sabonis package cannot be assembled \u2192 Indiana never receives that creation engine via that trade and Sacramento never receives Sabonis via that return.",
-    "total_score": 83.84,
+    "causal_path": "Golden State Warriors draft Tyrese Haliburton at pick 2. Counterfactual drafting team selects Haliburton \u2192 he never becomes Sacramento's draft asset \u2192 the February 2022 Haliburton-for-Sabonis package cannot be assembled \u2192 Indiana never receives that creation engine via that trade and Sacramento never receives Sabonis via that return. Minnesota Timberwolves draft Tyrese Maxey at pick 1. Counterfactual drafting team selects Maxey \u2192 he never reaches Philadelphia at pick 21 \u2192 the Sixers' real second-side / eventual primary scoring bridge disappears from that franchise's horizon. Charlotte Hornets draft Desmond Bane at pick 3. Counterfactual Top 3 consumes Bane \u2192 he is unavailable at the real late-first slot \u2192 Memphis never receives that movement shooter via the historical draft-night path \u2192 Memphis spacing/secondary-creation construction changes. Pick 1: Minnesota selects Tyrese Maxey instead of Anthony Edwards. Anthony Edwards never becomes that franchise's drafted centerpiece in this rewrite (explicit Top 3 assignment). Pick 3: Charlotte selects Desmond Bane instead of LaMelo Ball. LaMelo Ball never becomes that franchise's drafted centerpiece in this rewrite (explicit Top 3 assignment).",
+    "total_score": 86.95,
     "dimensions": {
       "historical_divergence": 10.0,
-      "causal_reach": 8.600000000000001,
+      "causal_reach": 10.0,
       "fan_relevance": 10.0,
       "specificity": 9.0,
-      "surprise": 9.0,
+      "surprise": 7.5,
       "franchise_identity": 8.5,
       "confidence": 10.0,
       "novelty": 9.0
     },
     "bonuses": [
       {
-        "code": "named_certain_historical_event",
-        "amount": 5.0
+        "code": "whole_board_cascade",
+        "amount": 8.0
       }
     ],
     "penalties": [],
     "invariant_applied": false,
     "selection_notes": [],
-    "why_selected": "category=downstream_trade; certainty=certain; score=83.84; divergence=10.0; reach=8.600000000000001; fan=10.0",
+    "why_selected": "category=multi_team_ripple; certainty=certain; score=86.95; divergence=10.0; reach=10.0; fan=10.0",
     "next_four": [
+      {
+        "candidate_id": "ripple:haliburton-sabonis-trade-2022",
+        "headline": "The Haliburton-for-Sabonis trade disappears",
+        "category": "downstream_trade",
+        "certainty": "certain",
+        "scope": "league",
+        "total_score": 83.84,
+        "dimensions": {
+          "historical_divergence": 10.0,
+          "causal_reach": 8.600000000000001,
+          "fan_relevance": 10.0,
+          "specificity": 9.0,
+          "surprise": 9.0,
+          "franchise_identity": 8.5,
+          "confidence": 10.0,
+          "novelty": 9.0
+        },
+        "bonuses": [
+          {
+            "code": "named_certain_historical_event",
+            "amount": 5.0
+          }
+        ],
+        "penalties": []
+      },
       {
         "candidate_id": "board-ripple:charlotte-hornets:desmond-bane",
         "headline": "Charlotte replaces LaMelo Ball with Desmond Bane \u2014 Memphis never gets Desmond Bane beside its young core",
@@ -3164,34 +3189,21 @@
           }
         ],
         "penalties": []
-      },
-      {
-        "candidate_id": "board-gain-ripple:charlotte-hornets:desmond-bane",
-        "headline": "Charlotte drafts Desmond Bane; Memphis never gets Desmond Bane beside its young core",
-        "category": "traded_pick_cascade",
-        "certainty": "certain",
-        "scope": "league",
-        "total_score": 79.3,
-        "dimensions": {
-          "historical_divergence": 10.0,
-          "causal_reach": 10.0,
-          "fan_relevance": 9.0,
-          "specificity": 8.0,
-          "surprise": 8.5,
-          "franchise_identity": 8.5,
-          "confidence": 10.0,
-          "novelty": 9.0
-        },
-        "bonuses": [
-          {
-            "code": "cross_franchise_synthesis",
-            "amount": 1.5
-          }
-        ],
-        "penalties": []
       }
     ],
     "all_candidates": [
+      {
+        "candidate_id": "board-cascade:anthony-edwards-desmond-bane-lamelo-ball-tyrese-haliburton-tyrese-maxey",
+        "headline": "Three picks erase Edwards in Minnesota, the Haliburton-for-Sabonis trade, and Maxey in Philadelphia",
+        "category": "multi_team_ripple",
+        "candidate_class": "whole_board_cascade",
+        "certainty": "certain",
+        "scope": "league",
+        "total_score": 86.95,
+        "multi_team": true,
+        "source": "board_assignment",
+        "significance": 10
+      },
       {
         "candidate_id": "ripple:haliburton-sabonis-trade-2022",
         "headline": "The Haliburton-for-Sabonis trade disappears",
@@ -4263,8 +4275,8 @@
       "#2 james-wiseman",
       "#3 lamelo-ball"
     ],
-    "headline": "Minnesota replaces Anthony Edwards with Tyrese Haliburton \u2014 The Haliburton-for-Sabonis trade disappears",
-    "summary": "Minnesota loses Anthony Edwards while pulling Tyrese Haliburton into the Top 3 erases The Haliburton-for-Sabonis trade disappears.",
+    "headline": "Minnesota replaces Anthony Edwards with Tyrese Haliburton \u2014 the Haliburton-for-Sabonis trade disappears",
+    "summary": "Minnesota loses Anthony Edwards while pulling Tyrese Haliburton into the Top 3, which also means the Haliburton-for-Sabonis trade disappears.",
     "category": "multi_team_ripple",
     "candidate_class": "explicit_top3_reassignment",
     "certainty": "certain",
@@ -4386,7 +4398,7 @@
     "all_candidates": [
       {
         "candidate_id": "board-ripple:minnesota-timberwolves:tyrese-haliburton",
-        "headline": "Minnesota replaces Anthony Edwards with Tyrese Haliburton \u2014 The Haliburton-for-Sabonis trade disappears",
+        "headline": "Minnesota replaces Anthony Edwards with Tyrese Haliburton \u2014 the Haliburton-for-Sabonis trade disappears",
         "category": "multi_team_ripple",
         "candidate_class": "explicit_top3_reassignment",
         "certainty": "certain",
@@ -5383,35 +5395,60 @@
       "#2 desmond-bane",
       "#3 patrick-williams"
     ],
-    "headline": "Minnesota replaces Anthony Edwards with Tyrese Maxey \u2014 Philadelphia never develops Tyrese Maxey",
-    "summary": "Minnesota loses Anthony Edwards while pulling Tyrese Maxey into the Top 3 erases Philadelphia never develops Tyrese Maxey.",
+    "headline": "Three picks erase Edwards in Minnesota, Maxey in Philadelphia, and Bane in Memphis",
+    "summary": "Maxey goes first, Bane second, and Williams third\u2014removing franchise paths Memphis, Philadelphia, Minnesota, and Charlotte actually built.",
     "category": "multi_team_ripple",
-    "candidate_class": "explicit_top3_reassignment",
+    "candidate_class": "whole_board_cascade",
     "certainty": "certain",
     "scope": "league",
-    "causal_path": "Pick 1: Minnesota selects Tyrese Maxey instead of Anthony Edwards. Anthony Edwards never becomes that franchise's drafted centerpiece in this rewrite (explicit Top 3 assignment). Simultaneously: Minnesota Timberwolves draft Tyrese Maxey at pick 1. Counterfactual drafting team selects Maxey \u2192 he never reaches Philadelphia at pick 21 \u2192 the Sixers' real second-side / eventual primary scoring bridge disappears from that franchise's horizon.",
-    "total_score": 81.24,
+    "causal_path": "Minnesota Timberwolves draft Tyrese Maxey at pick 1. Counterfactual drafting team selects Maxey \u2192 he never reaches Philadelphia at pick 21 \u2192 the Sixers' real second-side / eventual primary scoring bridge disappears from that franchise's horizon. Golden State Warriors draft Desmond Bane at pick 2. Counterfactual Top 3 consumes Bane \u2192 he is unavailable at the real late-first slot \u2192 Memphis never receives that movement shooter via the historical draft-night path \u2192 Memphis spacing/secondary-creation construction changes. Pick 1: Minnesota selects Tyrese Maxey instead of Anthony Edwards. Anthony Edwards never becomes that franchise's drafted centerpiece in this rewrite (explicit Top 3 assignment). Pick 3: Charlotte selects Patrick Williams instead of LaMelo Ball. LaMelo Ball never becomes that franchise's drafted centerpiece in this rewrite (explicit Top 3 assignment).",
+    "total_score": 85.4,
     "dimensions": {
       "historical_divergence": 10.0,
-      "causal_reach": 8.600000000000001,
+      "causal_reach": 10.0,
       "fan_relevance": 10.0,
-      "specificity": 7.0,
-      "surprise": 8.5,
+      "specificity": 8.0,
+      "surprise": 7.5,
       "franchise_identity": 8.5,
       "confidence": 10.0,
       "novelty": 9.0
     },
     "bonuses": [
       {
-        "code": "cross_franchise_synthesis",
-        "amount": 5.0
+        "code": "whole_board_cascade",
+        "amount": 7.5
       }
     ],
     "penalties": [],
     "invariant_applied": false,
     "selection_notes": [],
-    "why_selected": "category=multi_team_ripple; certainty=certain; score=81.24; divergence=10.0; reach=8.600000000000001; fan=10.0",
+    "why_selected": "category=multi_team_ripple; certainty=certain; score=85.4; divergence=10.0; reach=10.0; fan=10.0",
     "next_four": [
+      {
+        "candidate_id": "board-ripple:minnesota-timberwolves:tyrese-maxey",
+        "headline": "Minnesota replaces Anthony Edwards with Tyrese Maxey \u2014 Philadelphia never develops Tyrese Maxey",
+        "category": "multi_team_ripple",
+        "certainty": "certain",
+        "scope": "league",
+        "total_score": 81.24,
+        "dimensions": {
+          "historical_divergence": 10.0,
+          "causal_reach": 8.600000000000001,
+          "fan_relevance": 10.0,
+          "specificity": 7.0,
+          "surprise": 8.5,
+          "franchise_identity": 8.5,
+          "confidence": 10.0,
+          "novelty": 9.0
+        },
+        "bonuses": [
+          {
+            "code": "cross_franchise_synthesis",
+            "amount": 5.0
+          }
+        ],
+        "penalties": []
+      },
       {
         "candidate_id": "board-gain-ripple:golden-state-warriors:desmond-bane",
         "headline": "Golden State drafts Desmond Bane; Memphis never gets Desmond Bane beside its young core",
@@ -5486,29 +5523,21 @@
           }
         ],
         "penalties": []
-      },
-      {
-        "candidate_id": "displacement:desmond-bane",
-        "headline": "Memphis loses Bane's low-maintenance shooting and playoff-fit wing value.",
-        "category": "downstream_trade",
-        "certainty": "certain",
-        "scope": "league",
-        "total_score": 77.555,
-        "dimensions": {
-          "historical_divergence": 10.0,
-          "causal_reach": 9.700000000000001,
-          "fan_relevance": 10.0,
-          "specificity": 8.0,
-          "surprise": 7.5,
-          "franchise_identity": 8.5,
-          "confidence": 10.0,
-          "novelty": 9.0
-        },
-        "bonuses": [],
-        "penalties": []
       }
     ],
     "all_candidates": [
+      {
+        "candidate_id": "board-cascade:anthony-edwards-desmond-bane-lamelo-ball-tyrese-maxey",
+        "headline": "Three picks erase Edwards in Minnesota, Maxey in Philadelphia, and Bane in Memphis",
+        "category": "multi_team_ripple",
+        "candidate_class": "whole_board_cascade",
+        "certainty": "certain",
+        "scope": "league",
+        "total_score": 85.4,
+        "multi_team": true,
+        "source": "board_assignment",
+        "significance": 10
+      },
       {
         "candidate_id": "board-ripple:minnesota-timberwolves:tyrese-maxey",
         "headline": "Minnesota replaces Anthony Edwards with Tyrese Maxey \u2014 Philadelphia never develops Tyrese Maxey",
@@ -6651,6 +6680,481 @@
         "class": "displaced_player_lands_elsewhere",
         "status": "cannot_represent",
         "note": "Stay-with-drafter does not invent destinations outside picks 1\u20133 for real Top 3 players absent from the alternate Top 3 (lamelo-ball). Moves that remain inside the explicit Top 3 are represented as board-assignment candidates."
+      }
+    ],
+    "result_kind": "material"
+  },
+  {
+    "id": "C32",
+    "bucket": "whole_board_cascade",
+    "label": "Bane #1, Haliburton #2, Maxey #3",
+    "why_included": "Human-reviewed whole-board cascade case \u2014 connected surface impact beats any single consequence; do not solve via the Bane/Haliburton 0.06 gap",
+    "selections": [
+      "#1 desmond-bane",
+      "#2 tyrese-haliburton",
+      "#3 tyrese-maxey"
+    ],
+    "headline": "Three picks erase Edwards in Minnesota, the Haliburton-for-Sabonis trade, and Maxey in Philadelphia",
+    "summary": "Bane goes first, Haliburton second, and Maxey third\u2014removing franchise paths Sacramento, Indiana, Memphis, Philadelphia, Minnesota, and Charlotte actually built.",
+    "category": "multi_team_ripple",
+    "candidate_class": "whole_board_cascade",
+    "certainty": "certain",
+    "scope": "league",
+    "causal_path": "Golden State Warriors draft Tyrese Haliburton at pick 2. Counterfactual drafting team selects Haliburton \u2192 he never becomes Sacramento's draft asset \u2192 the February 2022 Haliburton-for-Sabonis package cannot be assembled \u2192 Indiana never receives that creation engine via that trade and Sacramento never receives Sabonis via that return. Charlotte Hornets draft Tyrese Maxey at pick 3. Counterfactual drafting team selects Maxey \u2192 he never reaches Philadelphia at pick 21 \u2192 the Sixers' real second-side / eventual primary scoring bridge disappears from that franchise's horizon. Minnesota Timberwolves draft Desmond Bane at pick 1. Counterfactual Top 3 consumes Bane \u2192 he is unavailable at the real late-first slot \u2192 Memphis never receives that movement shooter via the historical draft-night path \u2192 Memphis spacing/secondary-creation construction changes. Pick 1: Minnesota selects Desmond Bane instead of Anthony Edwards. Anthony Edwards never becomes that franchise's drafted centerpiece in this rewrite (explicit Top 3 assignment). Pick 3: Charlotte selects Tyrese Maxey instead of LaMelo Ball. LaMelo Ball never becomes that franchise's drafted centerpiece in this rewrite (explicit Top 3 assignment).",
+    "total_score": 86.95,
+    "dimensions": {
+      "historical_divergence": 10.0,
+      "causal_reach": 10.0,
+      "fan_relevance": 10.0,
+      "specificity": 9.0,
+      "surprise": 7.5,
+      "franchise_identity": 8.5,
+      "confidence": 10.0,
+      "novelty": 9.0
+    },
+    "bonuses": [
+      {
+        "code": "whole_board_cascade",
+        "amount": 8.0
+      }
+    ],
+    "penalties": [],
+    "invariant_applied": false,
+    "selection_notes": [],
+    "why_selected": "category=multi_team_ripple; certainty=certain; score=86.95; divergence=10.0; reach=10.0; fan=10.0",
+    "next_four": [
+      {
+        "candidate_id": "board-ripple:minnesota-timberwolves:desmond-bane",
+        "headline": "Minnesota replaces Anthony Edwards with Desmond Bane \u2014 Memphis never gets Desmond Bane beside its young core",
+        "category": "multi_team_ripple",
+        "certainty": "certain",
+        "scope": "league",
+        "total_score": 83.9,
+        "dimensions": {
+          "historical_divergence": 10.0,
+          "causal_reach": 10.0,
+          "fan_relevance": 10.0,
+          "specificity": 8.0,
+          "surprise": 8.5,
+          "franchise_identity": 8.5,
+          "confidence": 10.0,
+          "novelty": 9.0
+        },
+        "bonuses": [
+          {
+            "code": "cross_franchise_synthesis",
+            "amount": 5.0
+          }
+        ],
+        "penalties": []
+      },
+      {
+        "candidate_id": "ripple:haliburton-sabonis-trade-2022",
+        "headline": "The Haliburton-for-Sabonis trade disappears",
+        "category": "downstream_trade",
+        "certainty": "certain",
+        "scope": "league",
+        "total_score": 83.84,
+        "dimensions": {
+          "historical_divergence": 10.0,
+          "causal_reach": 8.600000000000001,
+          "fan_relevance": 10.0,
+          "specificity": 9.0,
+          "surprise": 9.0,
+          "franchise_identity": 8.5,
+          "confidence": 10.0,
+          "novelty": 9.0
+        },
+        "bonuses": [
+          {
+            "code": "named_certain_historical_event",
+            "amount": 5.0
+          }
+        ],
+        "penalties": []
+      },
+      {
+        "candidate_id": "board-gain-ripple:golden-state-warriors:tyrese-haliburton",
+        "headline": "Golden State drafts Tyrese Haliburton; the Haliburton-for-Sabonis trade disappears",
+        "category": "downstream_trade",
+        "certainty": "certain",
+        "scope": "league",
+        "total_score": 81.45,
+        "dimensions": {
+          "historical_divergence": 10.0,
+          "causal_reach": 10.0,
+          "fan_relevance": 10.0,
+          "specificity": 9.0,
+          "surprise": 8.5,
+          "franchise_identity": 8.5,
+          "confidence": 10.0,
+          "novelty": 9.0
+        },
+        "bonuses": [
+          {
+            "code": "cross_franchise_synthesis",
+            "amount": 1.5
+          }
+        ],
+        "penalties": []
+      },
+      {
+        "candidate_id": "board-gain-ripple:minnesota-timberwolves:desmond-bane",
+        "headline": "Minnesota drafts Desmond Bane; Memphis never gets Desmond Bane beside its young core",
+        "category": "traded_pick_cascade",
+        "certainty": "certain",
+        "scope": "league",
+        "total_score": 79.3,
+        "dimensions": {
+          "historical_divergence": 10.0,
+          "causal_reach": 10.0,
+          "fan_relevance": 9.0,
+          "specificity": 8.0,
+          "surprise": 8.5,
+          "franchise_identity": 8.5,
+          "confidence": 10.0,
+          "novelty": 9.0
+        },
+        "bonuses": [
+          {
+            "code": "cross_franchise_synthesis",
+            "amount": 1.5
+          }
+        ],
+        "penalties": []
+      }
+    ],
+    "all_candidates": [
+      {
+        "candidate_id": "board-cascade:anthony-edwards-desmond-bane-lamelo-ball-tyrese-haliburton-tyrese-maxey",
+        "headline": "Three picks erase Edwards in Minnesota, the Haliburton-for-Sabonis trade, and Maxey in Philadelphia",
+        "category": "multi_team_ripple",
+        "candidate_class": "whole_board_cascade",
+        "certainty": "certain",
+        "scope": "league",
+        "total_score": 86.95,
+        "multi_team": true,
+        "source": "board_assignment",
+        "significance": 10
+      },
+      {
+        "candidate_id": "board-ripple:minnesota-timberwolves:desmond-bane",
+        "headline": "Minnesota replaces Anthony Edwards with Desmond Bane \u2014 Memphis never gets Desmond Bane beside its young core",
+        "category": "multi_team_ripple",
+        "candidate_class": "explicit_top3_reassignment",
+        "certainty": "certain",
+        "scope": "league",
+        "total_score": 83.9,
+        "multi_team": true,
+        "source": "board_assignment",
+        "significance": 10
+      },
+      {
+        "candidate_id": "ripple:haliburton-sabonis-trade-2022",
+        "headline": "The Haliburton-for-Sabonis trade disappears",
+        "category": "downstream_trade",
+        "candidate_class": "downstream_trade_erased",
+        "certainty": "certain",
+        "scope": "league",
+        "total_score": 83.84,
+        "multi_team": true,
+        "source": "historical_ripple",
+        "significance": 9
+      },
+      {
+        "candidate_id": "board-gain-ripple:golden-state-warriors:tyrese-haliburton",
+        "headline": "Golden State drafts Tyrese Haliburton; the Haliburton-for-Sabonis trade disappears",
+        "category": "downstream_trade",
+        "candidate_class": "explicit_top3_reassignment",
+        "certainty": "certain",
+        "scope": "league",
+        "total_score": 81.45,
+        "multi_team": true,
+        "source": "board_assignment",
+        "significance": 10
+      },
+      {
+        "candidate_id": "board-gain-ripple:minnesota-timberwolves:desmond-bane",
+        "headline": "Minnesota drafts Desmond Bane; Memphis never gets Desmond Bane beside its young core",
+        "category": "traded_pick_cascade",
+        "candidate_class": "explicit_top3_reassignment",
+        "certainty": "certain",
+        "scope": "league",
+        "total_score": 79.3,
+        "multi_team": true,
+        "source": "board_assignment",
+        "significance": 9
+      },
+      {
+        "candidate_id": "board-ripple:charlotte-hornets:tyrese-maxey",
+        "headline": "Charlotte replaces LaMelo Ball with Tyrese Maxey \u2014 Philadelphia never develops Tyrese Maxey",
+        "category": "multi_team_ripple",
+        "candidate_class": "explicit_top3_reassignment",
+        "certainty": "certain",
+        "scope": "league",
+        "total_score": 79.24,
+        "multi_team": true,
+        "source": "board_assignment",
+        "significance": 10
+      },
+      {
+        "candidate_id": "ripple:bane-draft-night-routing-2020",
+        "headline": "Memphis never gets Desmond Bane beside its young core",
+        "category": "traded_pick_cascade",
+        "candidate_class": "draft_night_routing_changes",
+        "certainty": "certain",
+        "scope": "league",
+        "total_score": 77.925,
+        "multi_team": true,
+        "source": "historical_ripple",
+        "significance": 8
+      },
+      {
+        "candidate_id": "board-gain-ripple:charlotte-hornets:tyrese-maxey",
+        "headline": "Charlotte drafts Tyrese Maxey; Philadelphia never develops Tyrese Maxey",
+        "category": "player_career",
+        "candidate_class": "explicit_top3_reassignment",
+        "certainty": "certain",
+        "scope": "league",
+        "total_score": 77.74,
+        "multi_team": true,
+        "source": "board_assignment",
+        "significance": 9
+      },
+      {
+        "candidate_id": "displacement:tyrese-haliburton",
+        "headline": "Indiana no longer gets Haliburton as its franchise creation engine; Sacramento loses the asset that returned an All-Star big.",
+        "category": "downstream_trade",
+        "candidate_class": "downstream_trade_erased",
+        "certainty": "certain",
+        "scope": "league",
+        "total_score": 77.555,
+        "multi_team": true,
+        "source": "displacement",
+        "significance": 9
+      },
+      {
+        "candidate_id": "displacement:desmond-bane",
+        "headline": "Memphis loses Bane's low-maintenance shooting and playoff-fit wing value.",
+        "category": "downstream_trade",
+        "candidate_class": "downstream_trade_erased",
+        "certainty": "certain",
+        "scope": "league",
+        "total_score": 77.555,
+        "multi_team": true,
+        "source": "displacement",
+        "significance": 9
+      },
+      {
+        "candidate_id": "ripple:maxey-sixers-homegrown-star",
+        "headline": "Philadelphia never develops Tyrese Maxey",
+        "category": "player_career",
+        "candidate_class": "franchise_era_or_identity_disappears",
+        "certainty": "certain",
+        "scope": "league",
+        "total_score": 71.545,
+        "multi_team": false,
+        "source": "historical_ripple",
+        "significance": 8
+      },
+      {
+        "candidate_id": "board-multi-era:anthony-edwards-lamelo-ball",
+        "headline": "The new Top 3 erases both the Anthony Edwards and LaMelo Ball eras",
+        "category": "franchise_turning_point",
+        "candidate_class": "franchise_era_or_identity_disappears",
+        "certainty": "certain",
+        "scope": "league",
+        "total_score": 71.39,
+        "multi_team": true,
+        "source": "board_assignment",
+        "significance": 10
+      },
+      {
+        "candidate_id": "displacement:tyrese-maxey",
+        "headline": "Philadelphia loses Maxey's speed pressure and second-side scoring bridge.",
+        "category": "franchise_turning_point",
+        "candidate_class": "franchise_era_or_identity_disappears",
+        "certainty": "strong_inference",
+        "scope": "league",
+        "total_score": 69.775,
+        "multi_team": false,
+        "source": "displacement",
+        "significance": 9
+      },
+      {
+        "candidate_id": "board-loss:minnesota-timberwolves:anthony-edwards",
+        "headline": "Minnesota takes Desmond Bane over Anthony Edwards",
+        "category": "franchise_turning_point",
+        "candidate_class": "franchise_loses_drafted_star",
+        "certainty": "certain",
+        "scope": "drafting_team",
+        "total_score": 65.05,
+        "multi_team": false,
+        "source": "board_assignment",
+        "significance": 10
+      },
+      {
+        "candidate_id": "board-loss:charlotte-hornets:lamelo-ball",
+        "headline": "Charlotte takes Tyrese Maxey over LaMelo Ball",
+        "category": "franchise_turning_point",
+        "candidate_class": "franchise_loses_drafted_star",
+        "certainty": "certain",
+        "scope": "drafting_team",
+        "total_score": 65.05,
+        "multi_team": false,
+        "source": "board_assignment",
+        "significance": 9
+      },
+      {
+        "candidate_id": "board-gain:golden-state-warriors:tyrese-haliburton",
+        "headline": "Golden State drafts Tyrese Haliburton instead of James Wiseman",
+        "category": "franchise_turning_point",
+        "candidate_class": "franchise_gains_different_star",
+        "certainty": "certain",
+        "scope": "drafting_team",
+        "total_score": 64.0,
+        "multi_team": false,
+        "source": "board_assignment",
+        "significance": 10
+      },
+      {
+        "candidate_id": "inference:haliburton-sabonis-trade-2022:indiana-s-haliburton-centered-roster-direction-c",
+        "headline": "Indiana's Haliburton-centered roster direction changes",
+        "category": "franchise_turning_point",
+        "candidate_class": "franchise_era_or_identity_disappears",
+        "certainty": "strong_inference",
+        "scope": "league",
+        "total_score": 63.345,
+        "multi_team": false,
+        "source": "historical_ripple_inference",
+        "significance": 8
+      },
+      {
+        "candidate_id": "inference:maxey-sixers-homegrown-star:philadelphia-s-offense-has-a-softer-floor-withou",
+        "headline": "Philadelphia's offense has a softer floor without that homegrown creation",
+        "category": "franchise_turning_point",
+        "candidate_class": "franchise_era_or_identity_disappears",
+        "certainty": "strong_inference",
+        "scope": "league",
+        "total_score": 61.62,
+        "multi_team": false,
+        "source": "historical_ripple_inference",
+        "significance": 7
+      },
+      {
+        "candidate_id": "inference:bane-draft-night-routing-2020:memphis-s-shooting-and-spacing-core-is-built-dif",
+        "headline": "Memphis's shooting-and-spacing core is built differently",
+        "category": "franchise_turning_point",
+        "candidate_class": "franchise_era_or_identity_disappears",
+        "certainty": "strong_inference",
+        "scope": "league",
+        "total_score": 61.195,
+        "multi_team": false,
+        "source": "historical_ripple_inference",
+        "significance": 8
+      },
+      {
+        "candidate_id": "inference:haliburton-sabonis-trade-2022:sacramento-s-sabonis-centered-construction-takes",
+        "headline": "Sacramento's Sabonis-centered construction takes another route",
+        "category": "franchise_turning_point",
+        "candidate_class": "franchise_era_or_identity_disappears",
+        "certainty": "strong_inference",
+        "scope": "league",
+        "total_score": 59.67,
+        "multi_team": false,
+        "source": "historical_ripple_inference",
+        "significance": 7
+      },
+      {
+        "candidate_id": "board-gain:charlotte-hornets:tyrese-maxey",
+        "headline": "Charlotte drafts Tyrese Maxey instead of LaMelo Ball",
+        "category": "franchise_turning_point",
+        "candidate_class": "franchise_gains_different_star",
+        "certainty": "certain",
+        "scope": "drafting_team",
+        "total_score": 56.9,
+        "multi_team": false,
+        "source": "board_assignment",
+        "significance": 9
+      },
+      {
+        "candidate_id": "board-gain:minnesota-timberwolves:desmond-bane",
+        "headline": "Minnesota drafts Desmond Bane instead of Anthony Edwards",
+        "category": "franchise_turning_point",
+        "candidate_class": "franchise_gains_different_star",
+        "certainty": "certain",
+        "scope": "drafting_team",
+        "total_score": 54.45,
+        "multi_team": false,
+        "source": "board_assignment",
+        "significance": 7
+      },
+      {
+        "candidate_id": "local:minnesota-timberwolves:desmond-bane",
+        "headline": "Minnesota takes Desmond Bane over Anthony Edwards",
+        "category": "franchise_turning_point",
+        "candidate_class": "franchise_loses_drafted_star",
+        "certainty": "strong_inference",
+        "scope": "drafting_team",
+        "total_score": 51.76,
+        "multi_team": false,
+        "source": "impact_card",
+        "significance": 10
+      },
+      {
+        "candidate_id": "local:charlotte-hornets:tyrese-maxey",
+        "headline": "Charlotte takes Tyrese Maxey over LaMelo Ball",
+        "category": "franchise_turning_point",
+        "candidate_class": "franchise_loses_drafted_star",
+        "certainty": "strong_inference",
+        "scope": "drafting_team",
+        "total_score": 50.41,
+        "multi_team": false,
+        "source": "impact_card",
+        "significance": 9
+      },
+      {
+        "candidate_id": "inference:bane-draft-night-routing-2020:boston-loses-a-modest-draft-night-trade-chip",
+        "headline": "Boston loses a modest draft-night trade chip",
+        "category": "franchise_turning_point",
+        "candidate_class": "franchise_era_or_identity_disappears",
+        "certainty": "strong_inference",
+        "scope": "league",
+        "total_score": 44.833,
+        "multi_team": false,
+        "source": "historical_ripple_inference",
+        "significance": 3
+      },
+      {
+        "candidate_id": "local:golden-state-warriors:tyrese-haliburton",
+        "headline": "Tyrese Haliburton lands with Golden State",
+        "category": "franchise_turning_point",
+        "candidate_class": "franchise_gains_different_star",
+        "certainty": "strong_inference",
+        "scope": "drafting_team",
+        "total_score": 43.36,
+        "multi_team": false,
+        "source": "impact_card",
+        "significance": 10
+      },
+      {
+        "candidate_id": "inference:haliburton-sabonis-trade-2022:sacramento-fails-to-end-its-playoff-drought",
+        "headline": "Sacramento fails to end its playoff drought",
+        "category": "franchise_turning_point",
+        "candidate_class": "franchise_era_or_identity_disappears",
+        "certainty": "speculative",
+        "scope": "league",
+        "total_score": 10.333,
+        "multi_team": false,
+        "source": "historical_ripple_inference",
+        "significance": 6
+      }
+    ],
+    "representation_gaps": [
+      {
+        "class": "displaced_player_lands_elsewhere",
+        "status": "cannot_represent",
+        "note": "Stay-with-drafter does not invent destinations outside picks 1\u20133 for real Top 3 players absent from the alternate Top 3 (anthony-edwards, james-wiseman, lamelo-ball). Moves that remain inside the explicit Top 3 are represented as board-assignment candidates."
       }
     ],
     "result_kind": "material"

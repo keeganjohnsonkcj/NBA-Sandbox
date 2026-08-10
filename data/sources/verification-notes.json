@@ -390,6 +390,38 @@
       ],
       "note": "Mixed row (Value Removed v2). Path/destination identities are source-backed. Role, value type, tier, path-removed prose, and why-it-mattered judgments are internal model assumptions — keep verified=false."
     },
+    "data/players/2020/historical-ripples.json": {
+      "input_kind": "mixed_fact_and_assumption",
+      "verified": false,
+      "verified_fields": [
+        "event_id",
+        "event_type",
+        "season_id",
+        "player_id",
+        "related_players",
+        "teams",
+        "required_prior"
+      ],
+      "model_fields": [
+        "significance",
+        "fan_relevance",
+        "multi_team",
+        "franchise_defining",
+        "named_event",
+        "erasure_certainty",
+        "headline",
+        "summary",
+        "causal_path",
+        "downstream_inferences"
+      ],
+      "source_ids": [
+        "nba-com-coverage",
+        "yahoo-sports-coverage",
+        "the-ringer-retrospectives",
+        "basketball-reference-2020-draft"
+      ],
+      "note": "Lead-driving historical dependencies. Exact trade/path identities can be source-backed; significance, certainty framing, and franchise-path inferences are internal model assumptions. Powers definitive leads when a required prior disappears."
+    },
     "data/teams/2020/top3-context.json": {
       "input_kind": "internal_model_assumption",
       "verified": false,

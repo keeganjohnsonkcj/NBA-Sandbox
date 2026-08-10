@@ -37,8 +37,11 @@ const BAND_LABELS = {
 
 let bootstrap = null;
 let activeReport = null;
+let activeReportSelections = null;
+let reportStale = false;
 let falloutSeason = DEFAULT_SEASON;
 let expandedConferences = false;
+let reportRequestSeq = 0;
 
 const $ = (id) => document.getElementById(id);
 
@@ -76,11 +79,10 @@ async function init() {
   renderFeaturedForks();
   renderLandscape();
 
-  $("resetBtn").addEventListener("click", () => {
-    renderEditor(true);
-    clearReport();
-  });
+  $("resetBtn").addEventListener("click", onReset);
   $("generateBtn").addEventListener("click", onGenerate);
+  const editPicksBtn = $("editPicksBtn");
+  if (editPicksBtn) editPicksBtn.addEventListener("click", onEditPicks);
 }
 
 function featuredForkList() {
@@ -184,7 +186,7 @@ function renderLandscape() {
           <p class="landscape-metric">${escapeHtml(String(metricDisplay))}</p>
           <ul class="landscape-picks">${picks}</ul>
           <p class="landscape-summary">${escapeHtml(insight.summary || "")}</p>
-          <p class="landscape-action">Load this Top 3</p>
+          <p class="landscape-action">Run this Top 3</p>
         </button>`;
     })
     .join("");
@@ -240,8 +242,62 @@ function renderEditor(resetToReality = true) {
     select.value = selected;
     select.addEventListener("change", () => {
       $("editorError").hidden = true;
+      syncReportStaleState();
     });
   }
+}
+
+function selectionsEqual(a, b) {
+  if (!a || !b || a.length !== b.length) return false;
+  const byPick = Object.fromEntries(b.map((row) => [row.pick_number, row.player_id]));
+  return a.every((row) => byPick[row.pick_number] === row.player_id);
+}
+
+function setPickControlsEnabled(enabled) {
+  if (!bootstrap) return;
+  for (const pick of bootstrap.editable_picks || []) {
+    const el = $(`pick-${pick.pick_number}`);
+    if (el) el.disabled = !enabled;
+  }
+}
+
+function toggleClass(el, name, on) {
+  if (!el) return;
+  if (el.classList && typeof el.classList.toggle === "function") {
+    el.classList.toggle(name, Boolean(on));
+    return;
+  }
+  const parts = String(el.className || "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .filter((c) => c !== name);
+  if (on) parts.push(name);
+  el.className = parts.join(" ");
+}
+
+function syncReportStaleState() {
+  // Banner/dim track whether the editor still matches the submitted report picks.
+  const panel = $("reportPanel");
+  const banner = $("staleReportBanner");
+  if (!activeReport || !activeReportSelections) {
+    reportStale = false;
+    toggleClass(panel, "is-stale", false);
+    if (banner) banner.hidden = true;
+    return;
+  }
+  const stale = !selectionsEqual(activeReportSelections, currentSelections());
+  reportStale = stale;
+  toggleClass(panel, "is-stale", stale);
+  if (banner) banner.hidden = !stale;
+}
+
+function onEditPicks() {
+  const stage = document.querySelector(".draft-stage");
+  if (stage && typeof stage.scrollIntoView === "function") {
+    stage.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  const first = $("pick-1");
+  if (first && typeof first.focus === "function") first.focus();
 }
 
 function renderReadonly() {
@@ -280,31 +336,60 @@ async function onGenerate() {
   const selections = currentSelections();
   const dup = clientDuplicateCheck(selections);
   if (dup) {
+    // Invalid editor state must not keep describing an older valid dossier.
+    clearReport();
     $("editorError").hidden = false;
     $("editorError").textContent = dup;
     return;
   }
 
+  const requestId = ++reportRequestSeq;
+  const requestSelections = selections.map((row) => ({ ...row }));
+  // Drop any prior dossier before this request owns the current picks.
+  // Prevents Reset/Run from leaving an old alternate timeline on screen
+  // while a new request is in flight — or after it fails.
+  clearReport();
   $("generateBtn").disabled = true;
+  const resetBtn = $("resetBtn");
+  if (resetBtn) resetBtn.disabled = true;
+  setPickControlsEnabled(false);
   try {
-    const envelope = await adapter.requestReport(selections);
+    const envelope = await adapter.requestReport(requestSelections);
+    // Ignore stale / mismatched responses when Reset / Run / presets overlap.
+    if (requestId !== reportRequestSeq) return;
+    if (!selectionsEqual(requestSelections, currentSelections())) return;
     renderWarnings(envelope.validation && envelope.validation.warnings);
     if (!envelope.ok) {
       const errs =
         (envelope.validation && envelope.validation.errors) ||
         envelope.errors || ["Report generation failed"];
+      // Prior dossier was already cleared at request start; do not clearReport()
+      // here or current-envelope validation warnings would be wiped.
       $("editorError").hidden = false;
       $("editorError").textContent = errs.join(" ");
-      $("reportPanel").hidden = true;
       return;
     }
-    renderReport(envelope.report);
+    renderReport(envelope.report, requestSelections);
   } catch (err) {
+    if (requestId !== reportRequestSeq) return;
+    clearReport();
     $("editorError").hidden = false;
     $("editorError").textContent = err.message || String(err);
   } finally {
-    $("generateBtn").disabled = false;
+    if (requestId === reportRequestSeq) {
+      $("generateBtn").disabled = false;
+      if (resetBtn) resetBtn.disabled = false;
+      setPickControlsEnabled(true);
+    }
   }
+}
+
+async function onReset() {
+  // Same canonical path as famous forks: restore baseline picks, then generate.
+  // onGenerate clears any prior report before the new request starts.
+  renderEditor(true);
+  $("editorError").hidden = true;
+  await onGenerate();
 }
 
 function renderWarnings(warnings) {
@@ -321,19 +406,25 @@ function renderWarnings(warnings) {
 
 function clearReport() {
   $("reportPanel").hidden = true;
+  toggleClass($("reportPanel"), "is-stale", false);
   $("reportRoot").innerHTML = "";
   $("warningsPanel").hidden = true;
+  $("warningsList").innerHTML = "";
   $("noChangeCallout").hidden = true;
+  const banner = $("staleReportBanner");
+  if (banner) banner.hidden = true;
   activeReport = null;
+  activeReportSelections = null;
+  reportStale = false;
 }
 
 /* ---------------------------------------------------------------- dashboard
-   Simplify Results v1 — main story vs deep details:
-   Your Rewrite → Quick Verdict → 5-Year Timeline → Team Fallout →
+   Simplify Results v2 — answer first, then evidence:
+   Quick Verdict → Your Rewrite → 5-Year Timeline → Team Fallout →
    Why It Happened → Conference board / Ripple (detail) → Trust
 
-   Mobile Dossier Scan Pass v1 — sticky jump nav + section anchors.
-   Dossier Polish v1 honesty labels retained; trust echo cut from the main story.
+   Most Fascinating only when a genuine landscape insight exists.
+   Mobile Dossier Scan Pass — sticky jump nav + section anchors.
    Hierarchy and model ownership stay unchanged (Python owns math).
 */
 
@@ -365,12 +456,19 @@ const AXIS_BASKETBALL = {
   identity: "timeline fit",
 };
 
-function renderReport(report) {
+function renderReport(report, boundSelections) {
   activeReport = report;
+  activeReportSelections = (boundSelections || currentSelections()).map((row) => ({
+    ...row,
+  }));
+  reportStale = false;
   falloutSeason = DEFAULT_SEASON;
   expandedConferences = false;
 
   $("reportPanel").hidden = false;
+  toggleClass($("reportPanel"), "is-stale", false);
+  const banner = $("staleReportBanner");
+  if (banner) banner.hidden = true;
   const badge = $("materialBadge");
   const callout = $("noChangeCallout");
   if (report.material_change) {
@@ -385,11 +483,12 @@ function renderReport(report) {
       "Top 3 matches real life. This is the baseline board — no alternate timeline to score.";
   }
 
+  // Verdict first — rewrite cards are evidence, not the answer.
   $("reportRoot").innerHTML = `
-    ${renderRewriteBoard(report)}
     ${renderDossierNav(report)}
     ${renderDossierHeader(report)}
     ${renderMostFascinatingScenario(report)}
+    ${renderRewriteBoard(report)}
     ${renderFiveYearTimeline(report)}
     ${renderTeamDossiers(report)}
     ${renderWhyItHappened(report)}
@@ -414,13 +513,11 @@ function dossierNavItems(report) {
     (((report.basketball_brain || {}).explanations) || []).length > 0 ||
     ((report.what_changed && report.what_changed.changes) || []).length > 0;
 
-  const items = [
-    { id: "dossier-rewrite", label: "Rewrite" },
-    { id: "dossier-verdict", label: "Verdict" },
-  ];
+  const items = [{ id: "dossier-verdict", label: "Verdict" }];
   if (mostFascinatingScenario(report)) {
     items.push({ id: "dossier-fascinating", label: "Fascinating" });
   }
+  items.push({ id: "dossier-rewrite", label: "Rewrite" });
   items.push({ id: "dossier-timeline", label: "Timeline" });
   if (hasTeams) items.push({ id: "dossier-teams", label: "Teams" });
   if (hasWhy) items.push({ id: "dossier-why", label: "Why" });
@@ -467,16 +564,38 @@ function bindDossierNav() {
 function renderDossierHeader(report) {
   const lf = report.league_fallout || {};
   const kind = lf.result_kind === "baseline" ? "flat" : "live";
-  const confidence = report.confidence || lf.confidence || "Medium";
+  const lead = ((lf.lead_story || {}).lead) || {};
+  const hist = lead.certainty;
+  const falloutConf = lf.confidence || "Low";
+  const chips = [];
+  if (hist && ["certain", "strong_inference"].includes(String(hist))) {
+    chips.push(
+      `<span class="trust-pill hist">${escapeHtml(
+        `Historical dependency: ${String(hist).replace(/_/g, " ")}`
+      )}</span>`
+    );
+  }
+  if (lf.result_kind !== "baseline") {
+    chips.push(
+      `<span class="trust-pill fallout">${escapeHtml(
+        `Modeled fallout: ${falloutConf}`
+      )}</span>`
+    );
+  } else {
+    chips.push(
+      `<span class="trust-pill">${escapeHtml(
+        `${report.confidence || "Medium"} report`
+      )}</span>`
+    );
+  }
   return `
     <section id="dossier-verdict" class="fallout-headline dossier-header dossier-anchor ${kind}">
       <div class="dossier-header-top">
         <p class="hero-kicker">Quick verdict</p>
-        <span class="trust-pill">${escapeHtml(confidence)} confidence</span>
+        <div class="trust-pill-row">${chips.join("")}</div>
       </div>
       <h3>${escapeHtml(lf.headline || "No timeline shift to report")}</h3>
       <p class="headline-result">${escapeHtml(lf.result_line || report.summary || "")}</p>
-      <p class="headline-sub">${escapeHtml(lf.subhead || "")}</p>
       ${renderTakeStrip(lf)}
     </section>`;
 }
@@ -494,10 +613,11 @@ function landscapeInsightForReport(report) {
   const landscape = (bootstrap && bootstrap.scenario_landscape) || {};
   const insights = landscape.insights || [];
   if (!insights.length) return null;
+  // Bind to the report's scenario only — never the live editor (stale-mix risk).
   const key =
-    (typeof report.scenario_id === "string" && report.scenario_id.indexOf("p1=") === 0
+    typeof report.scenario_id === "string" && report.scenario_id.indexOf("p1=") === 0
       ? report.scenario_id
-      : "") || scenarioKeyFromSelections(currentSelections());
+      : scenarioKeyFromSelections(activeReportSelections || []);
   if (!key) return null;
   return insights.find((row) => row.scenario_key === key) || null;
 }
@@ -506,47 +626,18 @@ function mostFascinatingScenario(report) {
   const lf = report.league_fallout || {};
   if (lf.result_kind === "baseline") return null;
 
+  // Suppress the redundant winner/loser fallback — take-strip already covers that.
   const matched = landscapeInsightForReport(report);
-  if (matched) {
-    const metric = matched.metric || {};
-    const metricDisplay = metric.display || metric.value || "";
-    return {
-      kicker: matched.card_title || "Landscape highlight",
-      title: matched.label || "Most fascinating angle",
-      line: metricDisplay ? String(metricDisplay) : "",
-      explanation: matched.summary || matched.metric_explanation || "",
-      note: "This Top 3 is one of the sandbox landscape highlights — ranked inside this model, not a prediction.",
-    };
-  }
+  if (!matched) return null;
 
-  const candidates = [
-    { spot: lf.biggest_winner, label: "Biggest franchise winner", tone: "good" },
-    { spot: lf.biggest_loser, label: "Biggest franchise cost", tone: "bad" },
-    { spot: lf.most_changed_identity, label: "Most changed identity", tone: "flat" },
-  ].filter((row) => row.spot);
-
-  if (!candidates.length) return null;
-
-  candidates.sort((a, b) => {
-    const aPeak = Math.abs(Number(a.spot.peak_win_delta || 0));
-    const bPeak = Math.abs(Number(b.spot.peak_win_delta || 0));
-    if (bPeak !== aPeak) return bPeak - aPeak;
-    const aId = Number(a.spot.identity_shift || 0);
-    const bId = Number(b.spot.identity_shift || 0);
-    return bId - aId;
-  });
-
-  const pick = candidates[0];
-  const spot = pick.spot;
-  const delta = Number(spot.peak_win_delta || 0);
-  const deltaText = `${delta > 0 ? "+" : ""}${delta} W peak`;
+  const metric = matched.metric || {};
+  const metricDisplay = metric.display || metric.value || "";
   return {
-    kicker: pick.label,
-    title: spot.short_name || spot.team_name || "Franchise swing",
-    line: `${deltaText}${spot.player_line ? ` · ${spot.player_line}` : ""}`,
-    explanation: spot.why || spot.headline || lf.result_line || "",
-    note: "Featured implication from this Top 3’s fallout estimate — directional, not a prediction.",
-    tone: pick.tone,
+    kicker: matched.card_title || "Landscape highlight",
+    title: matched.label || "Most fascinating angle",
+    line: metricDisplay ? String(metricDisplay) : "",
+    explanation: matched.summary || matched.metric_explanation || "",
+    note: "Landscape highlight for this Top 3 — ranked inside this model, not a prediction.",
   };
 }
 
@@ -655,9 +746,6 @@ function renderRewriteBoard(report) {
       const realCue = row.real_player_cue
         ? `<span class="compare-cue real-cue">${escapeHtml(row.real_player_cue)}</span>`
         : "";
-      const ripple = row.ripple_cue
-        ? `<p class="compare-ripple"><a href="#dossier-ripple">${escapeHtml(row.ripple_cue)}</a></p>`
-        : "";
       const archetypeBit =
         changed && brain.alt_archetype_label
           ? `<p class="rewrite-archetype">${escapeHtml(brain.real_archetype_label || "real profile")} → ${escapeHtml(brain.alt_archetype_label)}</p>`
@@ -681,20 +769,18 @@ function renderRewriteBoard(report) {
               <span class="compare-cue ${cueClass}">${escapeHtml(row.movement_cue || "")}</span>
             </div>
           </div>
-          ${archetypeBit}
-          ${ripple}
+          ${changed ? archetypeBit : ""}
         </article>`;
     })
     .join("");
   return `
-    <section id="dossier-rewrite" class="dossier-section rewrite-board compare-board dossier-anchor">
-      <div class="section-head">
+    <section id="dossier-rewrite" class="dossier-section rewrite-board compare-board dossier-anchor compact-rewrite">
+      <div class="section-head compact">
         <p class="hero-kicker">Your Rewrite</p>
-        <h3>Picks 1–3</h3>
-        <p class="muted">Reality vs Rewrite. ${escapeHtml(board.summary || "Fixed 2020 draft order. Only picks 1–3 can move.")}</p>
+        <h3>Picks 1–3 · Reality vs Rewrite</h3>
       </div>
       <div class="rewrite-grid compare-grid">${cards}</div>
-      <p class="trust-cue compare-context">${escapeHtml(board.context_note || "Picks 4–14 remain real-history context; this MVP does not cascade the rest of the draft.")}</p>
+      <p class="trust-cue compare-context">Picks 4–14 stay real-history context; this MVP does not cascade the rest of the draft.</p>
     </section>`;
 }
 
@@ -887,11 +973,9 @@ function renderFiveYearTimeline(report) {
   const sd = report.standings_delta || {};
   return `
     <section id="dossier-timeline" class="dossier-section timeline-arc dossier-anchor">
-      <div class="section-head">
+      <div class="section-head compact">
         <p class="hero-kicker">5-year timeline</p>
         <h3>2020–21 → 2024–25</h3>
-        <p class="muted">Plausible simulated timeline from existing win-delta paths — not game-by-game seasons.</p>
-        <p class="muted tiny">2020–21…2023–24 rest on unverified provisional baselines; only 2024–25 is a source-backed historical table.</p>
       </div>
       <p class="timeline-arc-summary">${escapeHtml(arc)}</p>
       <ol class="timeline-beats">
@@ -955,12 +1039,14 @@ function renderWhyItHappened(report) {
 
   return `
     <section id="dossier-why" class="dossier-section why-section dossier-anchor">
-      <div class="section-head">
-        <p class="hero-kicker">Why it happened</p>
-        <h3>Fit, archetype, runway</h3>
-        <p class="muted">Basketball reasons behind the rewrite — environment, development runway, translation risk.</p>
-      </div>
-      <div class="why-grid">${body}</div>
+      <details class="dossier-fold">
+        <summary>
+          <span class="hero-kicker">Why it happened</span>
+          <strong>Fit, archetype, runway</strong>
+          <span class="fold-hint">Optional depth</span>
+        </summary>
+        <div class="why-grid">${body}</div>
+      </details>
     </section>`;
 }
 
@@ -1449,10 +1535,9 @@ function renderTeamDossiers(report) {
 
   return `
     <section id="dossier-teams" class="dossier-section dossier-anchor">
-      <div class="section-head">
+      <div class="section-head compact">
         <p class="hero-kicker">Team fallout</p>
         <h3>Most affected franchises</h3>
-        <p class="muted">Short briefs for the Top 3 rewrite teams. Deeper fit notes are in Why.</p>
       </div>
       <div class="dossier-grid">${body}</div>
     </section>`;
@@ -1497,12 +1582,10 @@ function renderTrustAndDetail(report) {
         <span class="source-pill assumption">Fallout estimate</span>
       </div>
       <p class="trust-cue">
-        Confidence: <strong>${escapeHtml(report.confidence || "Medium")}</strong>
-        · Directional heuristic overlay with static standings adjustment.
-        ${(report.confidence_rationale || []).slice(0, 2).map((x) => escapeHtml(x)).join(" ")}
-        This is a plausible simulated timeline, not a game-by-game season engine.
-        Pick/team identities are source-backed facts; fit scores, win deltas, and displacement
-        judgments are internal model assumptions inside a fallout estimate within this model.
+        Report confidence: <strong>${escapeHtml(report.confidence || "Medium")}</strong>
+        · Modeled fallout confidence is separate from historical-dependency strength above.
+        Directional heuristic overlay on the Top 3 drafting teams — a plausible simulated timeline, not a full-league simulator.
+        Pick/team identities are source-backed facts; fit scores, win deltas, and displacement judgments are internal model assumptions inside a fallout estimate within this model.
       </p>
       <div class="report-disclosure">
         <details>

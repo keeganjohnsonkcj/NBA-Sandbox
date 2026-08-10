@@ -336,6 +336,21 @@ CALIBRATION_SET: List[Dict[str, Any]] = [
             "anthony-edwards", "james-wiseman", "isaac-okoro", "cal-okoro-cha"
         ),
     },
+    {
+        "id": "C32",
+        "bucket": "whole_board_cascade",
+        "label": "Bane #1, Haliburton #2, Maxey #3",
+        "why_included": (
+            "Human-reviewed whole-board cascade case — connected surface impact "
+            "beats any single consequence; do not solve via the Bane/Haliburton 0.06 gap"
+        ),
+        "scenario": _sel(
+            "desmond-bane",
+            "tyrese-haliburton",
+            "tyrese-maxey",
+            "cal-bane-hali-maxey",
+        ),
+    },
 ]
 
 

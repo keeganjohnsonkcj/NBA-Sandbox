@@ -103,6 +103,8 @@ class ExportBuildTest(unittest.TestCase):
             "reportPanel",
             "reportRoot",
             "materialBadge",
+            "editPicksBtn",
+            "staleReportBanner",
             "noChangeCallout",
             "warningsPanel",
             "assumptionsPanel",
@@ -113,6 +115,9 @@ class ExportBuildTest(unittest.TestCase):
             "landscapeRoot",
         ):
             self.assertIn(f'id="{element_id}"', self.html, element_id)
+        self.assertIn('class="report-header-actions"', self.html)
+        self.assertIn('class="ghost-btn"', self.html)
+        self.assertIn("Picks changed — this report no longer matches the editor.", self.html)
 
 
 class EmbeddedCacheTest(unittest.TestCase):
@@ -338,7 +343,7 @@ class ExportRuntimeParityTest(unittest.TestCase):
 
 
 class ResultsPageFormatTest(unittest.TestCase):
-    """Simplify Results v1 — main story vs deep details in the shared renderer."""
+    """Simplify Results v2 — verdict first, then evidence in the shared renderer."""
 
     @classmethod
     def setUpClass(cls) -> None:
@@ -370,10 +375,10 @@ class ResultsPageFormatTest(unittest.TestCase):
 
     def test_dossier_order_is_story_then_detail(self) -> None:
         order = [
-            "renderRewriteBoard(report)",
             "renderDossierNav(report)",
             "renderDossierHeader(report)",
             "renderMostFascinatingScenario(report)",
+            "renderRewriteBoard(report)",
             "renderFiveYearTimeline(report)",
             "renderTeamDossiers(report)",
             "renderWhyItHappened(report)",
@@ -382,8 +387,8 @@ class ResultsPageFormatTest(unittest.TestCase):
             "renderTrustAndDetail(report)",
         ]
         # Positions inside renderReport's template, not function definitions.
-        report_fn = self.app_js.index("function renderReport(report)")
-        report_body = self.app_js[report_fn : report_fn + 1400]
+        report_fn = self.app_js.index("function renderReport(report")
+        report_body = self.app_js[report_fn : report_fn + 1600]
         positions = [report_body.index(marker) for marker in order]
         self.assertEqual(positions, sorted(positions))
 
@@ -399,8 +404,8 @@ class ResultsPageFormatTest(unittest.TestCase):
             'id="dossier-trust"',
         ):
             self.assertIn(anchor, self.app_js, anchor)
-        self.assertIn("Mobile Dossier Scan Pass v1", self.app_js)
-        self.assertIn("Simplify Results v1", self.app_js)
+        self.assertIn("Mobile Dossier Scan Pass", self.app_js)
+        self.assertIn("Simplify Results v2", self.app_js)
         self.assertIn(".dossier-nav", self.app_css)
         self.assertIn(".timeline-beats", self.app_css)
         self.assertIn(".why-grid", self.app_css)
@@ -426,6 +431,8 @@ class ResultsPageFormatTest(unittest.TestCase):
             "Your Timeline",
             "Real 2020 Board",
             "does not cascade the rest of the draft",
+            "Historical dependency:",
+            "Modeled fallout:",
         ):
             self.assertIn(phrase, text, phrase)
         for banned in (
@@ -446,11 +453,11 @@ class ResultsPageFormatTest(unittest.TestCase):
             self.assertNotIn(banned, lowered, banned)
 
     def test_simplify_results_keeps_honesty_without_echo(self) -> None:
-        """Simplify Results v1: story first; full honesty in Trust; no verdict chip strip."""
-        self.assertIn("Simplify Results v1", self.app_js)
+        """Simplify Results v2: verdict first; split trust signals; no verdict chip strip."""
+        self.assertIn("Simplify Results v2", self.app_js)
         self.assertIn("function trustChip", self.app_js)
         self.assertIn("function cardCaveat", self.app_js)
-        self.assertIn("Confidence:", self.app_js)
+        self.assertIn("Report confidence:", self.app_js)
         self.assertIn("Directional heuristic overlay", self.app_js)
         self.assertNotIn("verdict-trust", self.app_js)
         self.assertIn(".brain-head", self.app_css)
@@ -486,7 +493,7 @@ class ResultsPageFormatTest(unittest.TestCase):
         self.assertIn("function renderFiveYearTimeline", self.html)
         self.assertIn("function renderWhyItHappened", self.html)
         self.assertIn("function renderRippleEffects", self.html)
-        self.assertIn("Load this Top 3", self.html)
+        self.assertIn("Run this Top 3", self.html)
         self.assertIn("Load &amp; run timeline", self.html)
         self.assertIn('id="dossier-verdict"', self.html)
         self.assertIn('id="dossier-fascinating"', self.html)
