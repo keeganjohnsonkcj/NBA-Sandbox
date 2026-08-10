@@ -188,10 +188,11 @@ class CascadeGoldAndContrastTest(unittest.TestCase):
         )
         self.assertFalse(headline.startswith("Three picks erase"))
         summary = cascades[0].get("summary") or ""
-        self.assertTrue(
-            summary.startswith("The rewritten Top 3"),
-            msg=summary,
-        )
+        # Partial boards name movers + pick slots from the draft diff.
+        self.assertIn("Bane at No. 2", summary)
+        self.assertIn("Maxey at No. 3", summary)
+        self.assertIn("land in the Top 3", summary)
+        self.assertNotIn("The rewritten Top 3 lands together", summary)
 
     def test_bane_path_anchor_uses_memphis_not_boston(self) -> None:
         from logic.redraft2020.lead_story import (

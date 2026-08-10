@@ -785,7 +785,7 @@ n = 32 scenarios. Human-review columns are blank for labeling.
 - **Bucket:** star_into_top3
 - **Why included:** Star into #1; Edwards path vs Haliburton trade hinge
 - **Counterfactual selection:** #1 tyrese-haliburton, #2 james-wiseman, #3 lamelo-ball
-- **Selected lead headline:** Minnesota replaces Anthony Edwards with Tyrese Haliburton — The Haliburton-for-Sabonis trade disappears
+- **Selected lead headline:** Minnesota replaces Anthony Edwards with Tyrese Haliburton — the Haliburton-for-Sabonis trade disappears
 - **Reader-facing explanation:** Minnesota loses Anthony Edwards while pulling Tyrese Haliburton into the Top 3, which also means the Haliburton-for-Sabonis trade disappears.
 - **Consequence category:** `multi_team_ripple`
 - **Candidate class:** `explicit_top3_reassignment`
