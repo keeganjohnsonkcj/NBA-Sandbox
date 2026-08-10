@@ -22,21 +22,22 @@ Invariant meaning used here: *a generic local improvement cannot beat a clearly 
 | `franchise_era_or_identity_disappears` | represented | C01, C02, C03, C04, C05, C06 | — |
 | `contender_window_changes` | represented | C08, C11, C29 | — |
 | `displaced_player_lands_elsewhere` | cannot_represent | — | Blocked by stay-with-drafter; do not invent alternate destinations. |
-| `draft_night_routing_changes` | represented | C06, C07, C15, C27 | — |
+| `draft_night_routing_changes` | represented | C06, C07, C15, C27, C32 | — |
 | `local_roster_fit_is_biggest_story` | represented | C17, C19, C21, C23, C28 | — |
 | `negative_outcome_avoided` | represented | C08, C16 | — |
 | `no_meaningful_downstream_ripple` | represented | C08, C10, C12, C16, C17, C18 | — |
 | `explicit_top3_reassignment` | represented | C01, C03, C04, C05, C06, C07 | — |
+| `whole_board_cascade` | represented | C15, C27, C32 | — |
 
 ## Ranking audit (pre-label)
 
-- Lead category mix among 30 material scenarios: franchise_turning_point=9, multi_team_ripple=9, downstream_trade=6, roster_construction=3, traded_pick_cascade=1, player_career=1, avoided_contract=1
-- Lead scope mix: league=20, drafting_team=10
-- Multi-team candidates won the lead in 18/30 material scenarios (60%).
-- Named historical-ripple events won in 6/30 (20%).
-- Leads carrying the +8 `named_certain_historical_event` bonus: 5/30.
-- Drafting-team leads: 10/30; of those, franchise-identity locals: 8.
-- Invariant applied in 1/30 material scenarios.
+- Lead category mix among 31 material scenarios: multi_team_ripple=11, franchise_turning_point=9, downstream_trade=5, roster_construction=3, traded_pick_cascade=1, player_career=1, avoided_contract=1
+- Lead scope mix: league=21, drafting_team=10
+- Multi-team candidates won the lead in 19/31 material scenarios (61%).
+- Named historical-ripple events won in 5/31 (16%).
+- Leads carrying the +8 `named_certain_historical_event` bonus: 4/31.
+- Drafting-team leads: 10/31; of those, franchise-identity locals: 8.
+- Invariant applied in 1/31 material scenarios.
 - Scenarios with a speculative candidate in the top 3 by score: 0.
 - AUDIT FLAG: Multi-team results win frequently. Check whether `causal_reach` (team-count and multi_team bump) is doing too much work versus fan relevance / franchise identity.
 - Cap-flexibility candidates did not win any lead in this set (good if they remain supporting/strong_inference only).
@@ -47,7 +48,7 @@ Invariant meaning used here: *a generic local improvement cannot beat a clearly 
 
 ## Scenario dossier
 
-n = 31 scenarios. Human-review columns are blank for labeling.
+n = 32 scenarios. Human-review columns are blank for labeling.
 
 ### C01 — GSW drafts Haliburton #2 (Edwards/LaMelo hold)
 
@@ -205,7 +206,7 @@ n = 31 scenarios. Human-review columns are blank for labeling.
 - **Why included:** Contender-adjacent star path removed from Philadelphia
 - **Counterfactual selection:** #1 tyrese-maxey, #2 james-wiseman, #3 lamelo-ball
 - **Selected lead headline:** Minnesota replaces Anthony Edwards with Tyrese Maxey — Philadelphia never develops Tyrese Maxey
-- **Reader-facing explanation:** Minnesota loses Anthony Edwards while pulling Tyrese Maxey into the Top 3 erases Philadelphia never develops Tyrese Maxey.
+- **Reader-facing explanation:** Minnesota loses Anthony Edwards while pulling Tyrese Maxey into the Top 3, which also means Philadelphia never develops Tyrese Maxey.
 - **Consequence category:** `multi_team_ripple`
 - **Candidate class:** `explicit_top3_reassignment`
 - **Certainty:** `certain`
@@ -243,7 +244,7 @@ n = 31 scenarios. Human-review columns are blank for labeling.
 - **Why included:** Draft-night routing chain (Memphis)
 - **Counterfactual selection:** #1 anthony-edwards, #2 james-wiseman, #3 desmond-bane
 - **Selected lead headline:** Charlotte replaces LaMelo Ball with Desmond Bane — Memphis never gets Desmond Bane beside its young core
-- **Reader-facing explanation:** Charlotte loses LaMelo Ball while pulling Desmond Bane into the Top 3 erases Memphis never gets Desmond Bane beside its young core.
+- **Reader-facing explanation:** Charlotte loses LaMelo Ball while pulling Desmond Bane into the Top 3, which also means Memphis never gets Desmond Bane beside its young core.
 - **Consequence category:** `multi_team_ripple`
 - **Candidate class:** `explicit_top3_reassignment`
 - **Certainty:** `certain`
@@ -281,7 +282,7 @@ n = 31 scenarios. Human-review columns are blank for labeling.
 - **Why included:** Famous effect vs dynasty-window framing competition
 - **Counterfactual selection:** #1 anthony-edwards, #2 desmond-bane, #3 lamelo-ball
 - **Selected lead headline:** Golden State drafts Desmond Bane; Memphis never gets Desmond Bane beside its young core
-- **Reader-facing explanation:** Golden State explicitly drafts Desmond Bane instead of James Wiseman, which also erases: Memphis never gets Desmond Bane beside its young core.
+- **Reader-facing explanation:** Golden State explicitly drafts Desmond Bane instead of James Wiseman, which also means Memphis never gets Desmond Bane beside its young core.
 - **Consequence category:** `traded_pick_cascade`
 - **Candidate class:** `explicit_top3_reassignment`
 - **Certainty:** `certain`
@@ -500,7 +501,7 @@ n = 31 scenarios. Human-review columns are blank for labeling.
 - **Why included:** Dynasty/window framing vs Sixers star-path erasure
 - **Counterfactual selection:** #1 anthony-edwards, #2 tyrese-maxey, #3 lamelo-ball
 - **Selected lead headline:** Golden State drafts Tyrese Maxey; Philadelphia never develops Tyrese Maxey
-- **Reader-facing explanation:** Golden State explicitly drafts Tyrese Maxey instead of James Wiseman, which also erases: Philadelphia never develops Tyrese Maxey.
+- **Reader-facing explanation:** Golden State explicitly drafts Tyrese Maxey instead of James Wiseman, which also means Philadelphia never develops Tyrese Maxey.
 - **Consequence category:** `player_career`
 - **Candidate class:** `explicit_top3_reassignment`
 - **Certainty:** `certain`
@@ -575,26 +576,26 @@ n = 31 scenarios. Human-review columns are blank for labeling.
 - **Bucket:** multiple_competitive
 - **Why included:** Three strong outside ripples compete
 - **Counterfactual selection:** #1 tyrese-maxey, #2 tyrese-haliburton, #3 desmond-bane
-- **Selected lead headline:** The Haliburton-for-Sabonis trade disappears
-- **Reader-facing explanation:** If Haliburton never reaches Sacramento, the exact trade that sent him to Indiana for Domantas Sabonis cannot occur.
-- **Consequence category:** `downstream_trade`
-- **Candidate class:** `downstream_trade_erased`
+- **Selected lead headline:** Three picks erase Edwards in Minnesota, the Haliburton-for-Sabonis trade, and Maxey in Philadelphia
+- **Reader-facing explanation:** Maxey goes first, Haliburton second, and Bane third—removing franchise paths Sacramento, Indiana, Memphis, Philadelphia, Minnesota, and Charlotte actually built.
+- **Consequence category:** `multi_team_ripple`
+- **Candidate class:** `whole_board_cascade`
 - **Certainty:** `certain`
 - **Scope:** `league`
-- **Full causal path:** Golden State Warriors draft Tyrese Haliburton at pick 2. Counterfactual drafting team selects Haliburton → he never becomes Sacramento's draft asset → the February 2022 Haliburton-for-Sabonis package cannot be assembled → Indiana never receives that creation engine via that trade and Sacramento never receives Sabonis via that return.
-- **Lead score:** 83.84 (components: historical_divergence=10.00, causal_reach=8.60, fan_relevance=10.00, specificity=9.00, surprise=9.00, franchise_identity=8.50, confidence=10.00, novelty=9.00)
-- **Bonuses:** named_certain_historical_event (5.0)
+- **Full causal path:** Golden State Warriors draft Tyrese Haliburton at pick 2. Counterfactual drafting team selects Haliburton → he never becomes Sacramento's draft asset → the February 2022 Haliburton-for-Sabonis package cannot be assembled → Indiana never receives that creation engine via that trade and Sacramento never receives Sabonis via that return. Minnesota Timberwolves draft Tyrese Maxey at pick 1. Counterfactual drafting team selects Maxey → he never reaches Philadelphia at pick 21 → the Sixers' real second-side / eventual primary scoring bridge disappears from that franchise's horizon. Charlotte Hornets draft Desmond Bane at pick 3. Counterfactual Top 3 consumes Bane → he is unavailable at the real late-first slot → Memphis never receives that movement shooter via the historical draft-night path → Memphis spacing/secondary-creation construction changes. Pick 1: Minnesota selects Tyrese Maxey instead of Anthony Edwards. Anthony Edwards never becomes that franchise's drafted centerpiece in this rewrite (explicit Top 3 assignment). Pick 3: Charlotte selects Desmond Bane instead of LaMelo Ball. LaMelo Ball never becomes that franchise's drafted centerpiece in this rewrite (explicit Top 3 assignment).
+- **Lead score:** 86.95 (components: historical_divergence=10.00, causal_reach=10.00, fan_relevance=10.00, specificity=9.00, surprise=7.50, franchise_identity=8.50, confidence=10.00, novelty=9.00)
+- **Bonuses:** whole_board_cascade (8.0)
 - **Penalties:** None (penalty)
 - **Ranking invariant affected result:** no
 - **Next four candidate stories:**
-  1. **81.90** — Charlotte replaces LaMelo Ball with Desmond Bane — Memphis never gets Desmond Bane beside its young core (`multi_team_ripple` / `certain` / `league`)
+  1. **83.84** — The Haliburton-for-Sabonis trade disappears (`downstream_trade` / `certain` / `league`)
+     components: historical_divergence=10.00, causal_reach=8.60, fan_relevance=10.00, specificity=9.00, surprise=9.00, franchise_identity=8.50, confidence=10.00, novelty=9.00; bonuses: named_certain_historical_event (5.0); penalties: None (penalty)
+  2. **81.90** — Charlotte replaces LaMelo Ball with Desmond Bane — Memphis never gets Desmond Bane beside its young core (`multi_team_ripple` / `certain` / `league`)
      components: historical_divergence=10.00, causal_reach=10.00, fan_relevance=10.00, specificity=8.00, surprise=8.50, franchise_identity=8.50, confidence=10.00, novelty=9.00; bonuses: cross_franchise_synthesis (3.0); penalties: None (penalty)
-  2. **81.45** — Golden State drafts Tyrese Haliburton; the Haliburton-for-Sabonis trade disappears (`downstream_trade` / `certain` / `league`)
+  3. **81.45** — Golden State drafts Tyrese Haliburton; the Haliburton-for-Sabonis trade disappears (`downstream_trade` / `certain` / `league`)
      components: historical_divergence=10.00, causal_reach=10.00, fan_relevance=10.00, specificity=9.00, surprise=8.50, franchise_identity=8.50, confidence=10.00, novelty=9.00; bonuses: cross_franchise_synthesis (1.5); penalties: None (penalty)
-  3. **81.24** — Minnesota replaces Anthony Edwards with Tyrese Maxey — Philadelphia never develops Tyrese Maxey (`multi_team_ripple` / `certain` / `league`)
+  4. **81.24** — Minnesota replaces Anthony Edwards with Tyrese Maxey — Philadelphia never develops Tyrese Maxey (`multi_team_ripple` / `certain` / `league`)
      components: historical_divergence=10.00, causal_reach=8.60, fan_relevance=10.00, specificity=7.00, surprise=8.50, franchise_identity=8.50, confidence=10.00, novelty=9.00; bonuses: cross_franchise_synthesis (5.0); penalties: None (penalty)
-  4. **79.30** — Charlotte drafts Desmond Bane; Memphis never gets Desmond Bane beside its young core (`traded_pick_cascade` / `certain` / `league`)
-     components: historical_divergence=10.00, causal_reach=10.00, fan_relevance=9.00, specificity=8.00, surprise=8.50, franchise_identity=8.50, confidence=10.00, novelty=9.00; bonuses: cross_franchise_synthesis (1.5); penalties: None (penalty)
 - **Stories current data could not represent:**
   - `displaced_player_lands_elsewhere` (cannot_represent): Stay-with-drafter does not invent destinations outside picks 1–3 for real Top 3 players absent from the alternate Top 3 (anthony-edwards, james-wiseman, lamelo-ball). Moves that remain inside the explicit Top 3 are represented as board-assignment candidates.
 
@@ -785,7 +786,7 @@ n = 31 scenarios. Human-review columns are blank for labeling.
 - **Why included:** Star into #1; Edwards path vs Haliburton trade hinge
 - **Counterfactual selection:** #1 tyrese-haliburton, #2 james-wiseman, #3 lamelo-ball
 - **Selected lead headline:** Minnesota replaces Anthony Edwards with Tyrese Haliburton — The Haliburton-for-Sabonis trade disappears
-- **Reader-facing explanation:** Minnesota loses Anthony Edwards while pulling Tyrese Haliburton into the Top 3 erases The Haliburton-for-Sabonis trade disappears.
+- **Reader-facing explanation:** Minnesota loses Anthony Edwards while pulling Tyrese Haliburton into the Top 3, which also means the Haliburton-for-Sabonis trade disappears.
 - **Consequence category:** `multi_team_ripple`
 - **Candidate class:** `explicit_top3_reassignment`
 - **Certainty:** `certain`
@@ -1002,26 +1003,26 @@ n = 31 scenarios. Human-review columns are blank for labeling.
 - **Bucket:** multiple_competitive
 - **Why included:** Homegrown star + routing + extension/cap compete
 - **Counterfactual selection:** #1 tyrese-maxey, #2 desmond-bane, #3 patrick-williams
-- **Selected lead headline:** Minnesota replaces Anthony Edwards with Tyrese Maxey — Philadelphia never develops Tyrese Maxey
-- **Reader-facing explanation:** Minnesota loses Anthony Edwards while pulling Tyrese Maxey into the Top 3 erases Philadelphia never develops Tyrese Maxey.
+- **Selected lead headline:** Three picks erase Edwards in Minnesota, Maxey in Philadelphia, and Bane in Memphis
+- **Reader-facing explanation:** Maxey goes first, Bane second, and Williams third—removing franchise paths Memphis, Philadelphia, Minnesota, and Charlotte actually built.
 - **Consequence category:** `multi_team_ripple`
-- **Candidate class:** `explicit_top3_reassignment`
+- **Candidate class:** `whole_board_cascade`
 - **Certainty:** `certain`
 - **Scope:** `league`
-- **Full causal path:** Pick 1: Minnesota selects Tyrese Maxey instead of Anthony Edwards. Anthony Edwards never becomes that franchise's drafted centerpiece in this rewrite (explicit Top 3 assignment). Simultaneously: Minnesota Timberwolves draft Tyrese Maxey at pick 1. Counterfactual drafting team selects Maxey → he never reaches Philadelphia at pick 21 → the Sixers' real second-side / eventual primary scoring bridge disappears from that franchise's horizon.
-- **Lead score:** 81.24 (components: historical_divergence=10.00, causal_reach=8.60, fan_relevance=10.00, specificity=7.00, surprise=8.50, franchise_identity=8.50, confidence=10.00, novelty=9.00)
-- **Bonuses:** cross_franchise_synthesis (5.0)
+- **Full causal path:** Minnesota Timberwolves draft Tyrese Maxey at pick 1. Counterfactual drafting team selects Maxey → he never reaches Philadelphia at pick 21 → the Sixers' real second-side / eventual primary scoring bridge disappears from that franchise's horizon. Golden State Warriors draft Desmond Bane at pick 2. Counterfactual Top 3 consumes Bane → he is unavailable at the real late-first slot → Memphis never receives that movement shooter via the historical draft-night path → Memphis spacing/secondary-creation construction changes. Pick 1: Minnesota selects Tyrese Maxey instead of Anthony Edwards. Anthony Edwards never becomes that franchise's drafted centerpiece in this rewrite (explicit Top 3 assignment). Pick 3: Charlotte selects Patrick Williams instead of LaMelo Ball. LaMelo Ball never becomes that franchise's drafted centerpiece in this rewrite (explicit Top 3 assignment).
+- **Lead score:** 85.40 (components: historical_divergence=10.00, causal_reach=10.00, fan_relevance=10.00, specificity=8.00, surprise=7.50, franchise_identity=8.50, confidence=10.00, novelty=9.00)
+- **Bonuses:** whole_board_cascade (7.5)
 - **Penalties:** None (penalty)
 - **Ranking invariant affected result:** no
 - **Next four candidate stories:**
-  1. **80.40** — Golden State drafts Desmond Bane; Memphis never gets Desmond Bane beside its young core (`traded_pick_cascade` / `certain` / `league`)
+  1. **81.24** — Minnesota replaces Anthony Edwards with Tyrese Maxey — Philadelphia never develops Tyrese Maxey (`multi_team_ripple` / `certain` / `league`)
+     components: historical_divergence=10.00, causal_reach=8.60, fan_relevance=10.00, specificity=7.00, surprise=8.50, franchise_identity=8.50, confidence=10.00, novelty=9.00; bonuses: cross_franchise_synthesis (5.0); penalties: None (penalty)
+  2. **80.40** — Golden State drafts Desmond Bane; Memphis never gets Desmond Bane beside its young core (`traded_pick_cascade` / `certain` / `league`)
      components: historical_divergence=10.00, causal_reach=10.00, fan_relevance=10.00, specificity=8.00, surprise=8.50, franchise_identity=8.50, confidence=10.00, novelty=9.00; bonuses: cross_franchise_synthesis (1.5); penalties: None (penalty)
-  2. **77.92** — Memphis never gets Desmond Bane beside its young core (`traded_pick_cascade` / `certain` / `league`)
+  3. **77.92** — Memphis never gets Desmond Bane beside its young core (`traded_pick_cascade` / `certain` / `league`)
      components: historical_divergence=10.00, causal_reach=7.50, fan_relevance=9.00, specificity=8.00, surprise=9.00, franchise_identity=8.50, confidence=10.00, novelty=9.00; bonuses: named_certain_historical_event (2.5); penalties: None (penalty)
-  3. **77.74** — Minnesota drafts Tyrese Maxey; Philadelphia never develops Tyrese Maxey (`player_career` / `certain` / `league`)
+  4. **77.74** — Minnesota drafts Tyrese Maxey; Philadelphia never develops Tyrese Maxey (`player_career` / `certain` / `league`)
      components: historical_divergence=10.00, causal_reach=8.60, fan_relevance=10.00, specificity=7.00, surprise=8.50, franchise_identity=8.50, confidence=10.00, novelty=9.00; bonuses: cross_franchise_synthesis (1.5); penalties: None (penalty)
-  4. **77.56** — Memphis loses Bane's low-maintenance shooting and playoff-fit wing value. (`downstream_trade` / `certain` / `league`)
-     components: historical_divergence=10.00, causal_reach=9.70, fan_relevance=10.00, specificity=8.00, surprise=7.50, franchise_identity=8.50, confidence=10.00, novelty=9.00; bonuses: None (bonus); penalties: None (penalty)
 - **Stories current data could not represent:**
   - `displaced_player_lands_elsewhere` (cannot_represent): Stay-with-drafter does not invent destinations outside picks 1–3 for real Top 3 players absent from the alternate Top 3 (anthony-edwards, james-wiseman, lamelo-ball). Moves that remain inside the explicit Top 3 are represented as board-assignment candidates.
 
@@ -1166,6 +1167,44 @@ n = 31 scenarios. Human-review columns are blank for labeling.
      components: historical_divergence=2.25, causal_reach=5.50, fan_relevance=2.00, specificity=8.00, surprise=4.50, franchise_identity=2.50, confidence=6.40, novelty=9.00; bonuses: None (bonus); penalties: None (penalty)
 - **Stories current data could not represent:**
   - `displaced_player_lands_elsewhere` (cannot_represent): Stay-with-drafter does not invent destinations outside picks 1–3 for real Top 3 players absent from the alternate Top 3 (lamelo-ball). Moves that remain inside the explicit Top 3 are represented as board-assignment candidates.
+
+**Human review**
+
+| Verdict (Gold / Good / Correct but boring / Wrong lead / Unsupported) |  |
+| Send-to-a-friend score (1–5) |  |
+| Most important actual consequence |  |
+| Better lead angle |  |
+| Missing historical fact or dependency |  |
+| Certainty correction |  |
+| Notes |  |
+
+### C32 — Bane #1, Haliburton #2, Maxey #3
+
+- **Bucket:** whole_board_cascade
+- **Why included:** Human-reviewed whole-board cascade case — connected surface impact beats any single consequence; do not solve via the Bane/Haliburton 0.06 gap
+- **Counterfactual selection:** #1 desmond-bane, #2 tyrese-haliburton, #3 tyrese-maxey
+- **Selected lead headline:** Three picks erase Edwards in Minnesota, the Haliburton-for-Sabonis trade, and Maxey in Philadelphia
+- **Reader-facing explanation:** Bane goes first, Haliburton second, and Maxey third—removing franchise paths Sacramento, Indiana, Memphis, Philadelphia, Minnesota, and Charlotte actually built.
+- **Consequence category:** `multi_team_ripple`
+- **Candidate class:** `whole_board_cascade`
+- **Certainty:** `certain`
+- **Scope:** `league`
+- **Full causal path:** Golden State Warriors draft Tyrese Haliburton at pick 2. Counterfactual drafting team selects Haliburton → he never becomes Sacramento's draft asset → the February 2022 Haliburton-for-Sabonis package cannot be assembled → Indiana never receives that creation engine via that trade and Sacramento never receives Sabonis via that return. Charlotte Hornets draft Tyrese Maxey at pick 3. Counterfactual drafting team selects Maxey → he never reaches Philadelphia at pick 21 → the Sixers' real second-side / eventual primary scoring bridge disappears from that franchise's horizon. Minnesota Timberwolves draft Desmond Bane at pick 1. Counterfactual Top 3 consumes Bane → he is unavailable at the real late-first slot → Memphis never receives that movement shooter via the historical draft-night path → Memphis spacing/secondary-creation construction changes. Pick 1: Minnesota selects Desmond Bane instead of Anthony Edwards. Anthony Edwards never becomes that franchise's drafted centerpiece in this rewrite (explicit Top 3 assignment). Pick 3: Charlotte selects Tyrese Maxey instead of LaMelo Ball. LaMelo Ball never becomes that franchise's drafted centerpiece in this rewrite (explicit Top 3 assignment).
+- **Lead score:** 86.95 (components: historical_divergence=10.00, causal_reach=10.00, fan_relevance=10.00, specificity=9.00, surprise=7.50, franchise_identity=8.50, confidence=10.00, novelty=9.00)
+- **Bonuses:** whole_board_cascade (8.0)
+- **Penalties:** None (penalty)
+- **Ranking invariant affected result:** no
+- **Next four candidate stories:**
+  1. **83.90** — Minnesota replaces Anthony Edwards with Desmond Bane — Memphis never gets Desmond Bane beside its young core (`multi_team_ripple` / `certain` / `league`)
+     components: historical_divergence=10.00, causal_reach=10.00, fan_relevance=10.00, specificity=8.00, surprise=8.50, franchise_identity=8.50, confidence=10.00, novelty=9.00; bonuses: cross_franchise_synthesis (5.0); penalties: None (penalty)
+  2. **83.84** — The Haliburton-for-Sabonis trade disappears (`downstream_trade` / `certain` / `league`)
+     components: historical_divergence=10.00, causal_reach=8.60, fan_relevance=10.00, specificity=9.00, surprise=9.00, franchise_identity=8.50, confidence=10.00, novelty=9.00; bonuses: named_certain_historical_event (5.0); penalties: None (penalty)
+  3. **81.45** — Golden State drafts Tyrese Haliburton; the Haliburton-for-Sabonis trade disappears (`downstream_trade` / `certain` / `league`)
+     components: historical_divergence=10.00, causal_reach=10.00, fan_relevance=10.00, specificity=9.00, surprise=8.50, franchise_identity=8.50, confidence=10.00, novelty=9.00; bonuses: cross_franchise_synthesis (1.5); penalties: None (penalty)
+  4. **79.30** — Minnesota drafts Desmond Bane; Memphis never gets Desmond Bane beside its young core (`traded_pick_cascade` / `certain` / `league`)
+     components: historical_divergence=10.00, causal_reach=10.00, fan_relevance=9.00, specificity=8.00, surprise=8.50, franchise_identity=8.50, confidence=10.00, novelty=9.00; bonuses: cross_franchise_synthesis (1.5); penalties: None (penalty)
+- **Stories current data could not represent:**
+  - `displaced_player_lands_elsewhere` (cannot_represent): Stay-with-drafter does not invent destinations outside picks 1–3 for real Top 3 players absent from the alternate Top 3 (anthony-edwards, james-wiseman, lamelo-ball). Moves that remain inside the explicit Top 3 are represented as board-assignment candidates.
 
 **Human review**
 

@@ -97,7 +97,7 @@ LeadCandidate
 
 Static input: `data/players/2020/historical-ripples.json`.
 Python owns generation (`logic/redraft2020/lead_story.py`). Winner/loser spotlights remain drafting-team fallout.
-Governing question: most important recognizable NBA reality that changes — categories compete; none is automatic.
+Governing questions: (1) which individual consequence has the highest score, and (2) does the complete rewrite create a larger connected whole-board cascade that is more important than any single consequence? Categories compete; none is automatic. Cascade is an internal candidate class (`whole_board_cascade`) that still uses an existing public category when present.
 
 ## RealityVsRewrite (v1)
 
