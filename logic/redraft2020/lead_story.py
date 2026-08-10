@@ -2102,6 +2102,12 @@ def _render_ripple_headline(event: Dict[str, Any], pack: DataPack) -> str:
         if not focus and teams:
             focus = _lead_team_label(pack.team_name_for(teams[-1]))
         if focus:
+            # Name the era anchor when the franchise is unambiguous.
+            anchor = {
+                "memphis": "Ja Morant",
+            }.get(str(focus).lower())
+            if anchor:
+                return f"{focus} never gets {player_name} beside {anchor}"
             return f"{focus} never gets {player_name} beside its young core"
     if "extension" in lower and player_name:
         # Keep concrete avoided-contract wording without stock "identity" templates.

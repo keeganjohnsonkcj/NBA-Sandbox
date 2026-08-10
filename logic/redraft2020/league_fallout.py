@@ -448,17 +448,27 @@ def _conference_summary(
 
 
 def _balance_note(east: Dict[str, Any], west: Dict[str, Any]) -> str:
+    """Scope standings language to the Top-3-team overlay — not full-league history."""
     e, w = east["mover_count"], west["mover_count"]
     if not e and not w:
-        return "Neither conference reshuffles."
+        return "On this Top-3-team standings board, neither conference reshuffles."
     if e and not w:
-        return "All the movement lands in the East. The West finishes as it really did."
+        return (
+            "On this Top-3-team standings board, modeled seed movement stays in the East."
+        )
     if w and not e:
-        return "All the movement lands in the West. The East finishes as it really did."
+        return (
+            "On this Top-3-team standings board, modeled seed movement stays in the West."
+        )
     if abs(e - w) <= 1:
-        return "Both conferences absorb the rewrite about evenly."
+        return (
+            "On this Top-3-team standings board, both conferences absorb the rewrite "
+            "about evenly."
+        )
     heavier = "West" if w > e else "East"
-    return f"The {heavier} absorbs most of the reshuffle."
+    return (
+        f"On this Top-3-team standings board, the {heavier} absorbs most of the reshuffle."
+    )
 
 
 def _build_key_metrics(
@@ -590,7 +600,8 @@ def _result_line(
             parts.append(_first_summary_sentence(summary))
         certainty = lead.get("certainty")
         if certainty in {"certain", "strong_inference"}:
-            parts.append(f"Certainty: {certainty.replace('_', ' ')}.")
+            # Distinguish historical-dependency strength from modeled fallout confidence.
+            parts.append(f"Historical dependency: {certainty.replace('_', ' ')}.")
 
     # Whole-board cascade Quick verdict stays on the multi-team surface.
     # Drafting-team win spikes remain in biggest_winner / biggest_loser.

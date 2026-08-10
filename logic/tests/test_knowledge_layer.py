@@ -305,6 +305,7 @@ class SourceIntegrityTest(unittest.TestCase):
         for path in (
             "data/players/2020/curated-board.json",
             "data/players/2020/displacement.json",
+            "data/players/2020/historical-ripples.json",
         ):
             row = self.datasets[path]
             self.assertFalse(row["verified"], path)

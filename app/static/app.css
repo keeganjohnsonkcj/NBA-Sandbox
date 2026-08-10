@@ -319,9 +319,120 @@ button:disabled {
   margin-bottom: 18px;
 }
 
+.report-header-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
 .report-header h2 {
   font-size: clamp(2rem, 4vw, 3.4rem);
   font-weight: 800;
+}
+
+.ghost-btn {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  padding: 6px 12px;
+  border-radius: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ghost-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.stale-banner {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(242, 184, 75, 0.45);
+  background: rgba(242, 184, 75, 0.1);
+  color: var(--cream);
+  font-size: 0.88rem;
+}
+
+.report-panel.is-stale #reportRoot {
+  opacity: 0.48;
+  filter: grayscale(0.15);
+  pointer-events: none;
+}
+
+.trust-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.trust-pill.hist {
+  border-color: rgba(88, 199, 131, 0.55);
+  color: #b8f0cc;
+  white-space: normal;
+  max-width: 28ch;
+  text-align: right;
+}
+
+.trust-pill.fallout {
+  border-color: rgba(154, 167, 181, 0.7);
+  color: var(--muted);
+  white-space: normal;
+}
+
+.section-head.compact {
+  margin-bottom: 10px;
+}
+
+.section-head.compact h3 {
+  margin: 2px 0 0;
+}
+
+.compact-rewrite {
+  margin-top: 10px;
+  padding-top: 4px;
+}
+
+.dossier-fold {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.015);
+  padding: 0;
+}
+
+.dossier-fold > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  padding: 14px 16px;
+}
+
+.dossier-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.dossier-fold > summary .fold-hint {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dossier-fold[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.dossier-fold .why-grid {
+  padding: 14px 16px 16px;
 }
 
 .badge,

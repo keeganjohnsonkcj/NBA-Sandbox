@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import json
+import shutil
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -168,7 +172,8 @@ class E3CascadeQuickVerdictFramingTest(unittest.TestCase):
                 self.assertIn("land in the Top 3", result_line)
             elif "goes first" in summary:
                 self.assertIn("goes first", result_line)
-            self.assertIn("Certainty: certain", result_line)
+            self.assertIn("Historical dependency: certain", result_line)
+            self.assertNotIn("Certainty: certain", result_line)
             self.assertNotIn("gain +", result_line)
             self.assertNotIn("Warriors gain", result_line)
             # Spotlights still carry the drafting-team win result.
@@ -203,6 +208,15 @@ class T1ResetWiringTest(unittest.TestCase):
         self.assertIn("await onGenerate()", app_js)
         self.assertIn('$("resetBtn").addEventListener("click", onReset)', app_js)
         self.assertIn("reportRequestSeq", app_js)
+        self.assertIn("markReportStale", app_js)
+        self.assertIn("setPickControlsEnabled(false)", app_js)
+        self.assertIn("Historical dependency:", app_js)
+        self.assertIn("Modeled fallout:", app_js)
+        self.assertIn("renderDossierHeader(report)", app_js)
+        # Verdict leads; rewrite is evidence below.
+        verdict_at = app_js.index("renderDossierHeader(report)")
+        rewrite_at = app_js.index("renderRewriteBoard(report)")
+        self.assertLess(verdict_at, rewrite_at)
         # Old clear-only reset path must not remain as the click handler.
         self.assertNotIn(
             '$("resetBtn").addEventListener("click", () => {\n    renderEditor(true);\n    clearReport();\n  })',
@@ -223,6 +237,193 @@ class T1ResetWiringTest(unittest.TestCase):
         self.assertTrue(envelope["ok"])
         lf = envelope["report"]["league_fallout"]
         self.assertEqual(lf.get("headline"), "Reality holds")
+
+    def test_reset_request_failure_clears_stale_report(self) -> None:
+        """Behavioral: Reset + throwing requestReport must not keep an old dossier."""
+        node = shutil.which("node")
+        if not node:
+            raise unittest.SkipTest("node not available")
+
+        app_js = (REPO_ROOT / "app" / "static" / "app.js").read_text(encoding="utf-8")
+        if not app_js.rstrip().endswith("init();"):
+            self.fail("app.js no longer ends with init(); harness needs updating")
+        app_js_no_init = app_js.rstrip()[: -len("init();")].rstrip() + "\n"
+
+        harness = r"""
+const els = {};
+
+function makeEl(id) {
+  const el = {
+    id: id || "",
+    tagName: "DIV",
+    hidden: false,
+    disabled: false,
+    textContent: "",
+    className: "",
+    children: [],
+    options: [],
+    style: {},
+    _innerHTML: "",
+    _value: "",
+    selected: false,
+    addEventListener() {},
+    appendChild(child) {
+      this.children.push(child);
+      if (child && this.tagName === "SELECT") this.options.push(child);
+      return child;
+    },
+    querySelector(sel) {
+      if (sel === "select") {
+        return this.children.find((c) => c.tagName === "SELECT") || null;
+      }
+      return null;
+    },
+  };
+  Object.defineProperty(el, "innerHTML", {
+    get() { return this._innerHTML; },
+    set(html) {
+      this._innerHTML = String(html == null ? "" : html);
+      this.children = [];
+      if (!this._innerHTML) return;
+      const match = this._innerHTML.match(/id="(pick-\d+)"/);
+      if (match) {
+        const select = document.createElement("select");
+        select.id = match[1];
+        els[match[1]] = select;
+        this.children.push(select);
+      }
+    },
+  });
+  Object.defineProperty(el, "value", {
+    get() { return this._value || ""; },
+    set(v) {
+      this._value = String(v);
+      for (const opt of this.options || []) {
+        opt.selected = opt.value === this._value;
+      }
+    },
+  });
+  return el;
+}
+
+for (const id of [
+  "metaLine", "packWarnText", "assumptionsPanel", "assumptionsList",
+  "editablePicks", "readonlyPicks", "featuredGroup", "featuredGrid",
+  "landscapeGroup", "landscapeGrid", "interestingScenariosPanel",
+  "editorError", "generateBtn", "resetBtn", "reportPanel", "reportRoot",
+  "warningsPanel", "warningsList", "noChangeCallout", "materialBadge",
+  "editPicksBtn", "staleReportBanner",
+]) {
+  els[id] = makeEl(id);
+}
+
+global.window = global;
+global.document = {
+  getElementById(id) {
+    if (!els[id]) els[id] = makeEl(id);
+    return els[id];
+  },
+  createElement(tag) {
+    const el = makeEl(tag);
+    el.tagName = String(tag).toUpperCase();
+    return el;
+  },
+  querySelector() {
+    return null;
+  },
+};
+
+const REALITY = ["anthony-edwards", "james-wiseman", "lamelo-ball"];
+const ALT = ["desmond-bane", "tyrese-haliburton", "tyrese-maxey"];
+const board = [
+  { player_id: "anthony-edwards", name: "Anthony Edwards", position: "SG", original_pick: 1 },
+  { player_id: "james-wiseman", name: "James Wiseman", position: "C", original_pick: 2 },
+  { player_id: "lamelo-ball", name: "LaMelo Ball", position: "PG", original_pick: 3 },
+  { player_id: "desmond-bane", name: "Desmond Bane", position: "SG", original_pick: 30 },
+  { player_id: "tyrese-haliburton", name: "Tyrese Haliburton", position: "PG", original_pick: 12 },
+  { player_id: "tyrese-maxey", name: "Tyrese Maxey", position: "PG", original_pick: 21 },
+];
+
+window.REDRAFT_ADAPTER = {
+  async loadBootstrap() {
+    return {
+      editable_picks: [
+        { pick_number: 1, team_id: "min", team_name: "Minnesota", real_player_id: REALITY[0] },
+        { pick_number: 2, team_id: "gsw", team_name: "Golden State", real_player_id: REALITY[1] },
+        { pick_number: 3, team_id: "cha", team_name: "Charlotte", real_player_id: REALITY[2] },
+      ],
+      curated_board: board,
+      readonly_picks: [],
+      featured_forks: [],
+      scenario_landscape: { insights: [] },
+      assumptions: [],
+      prediction_disclaimer: "test",
+    };
+  },
+  async requestReport() {
+    throw new Error("audit forced failure");
+  },
+};
+
+"""
+        script = (
+            harness
+            + app_js_no_init
+            + r"""
+(async () => {
+  bootstrap = await adapter.loadBootstrap();
+  renderEditor(true);
+  // Simulate an alternate timeline already on screen.
+  for (let i = 0; i < 3; i++) {
+    $(`pick-${i + 1}`).value = ALT[i];
+  }
+  activeReport = { scenario_id: "stale-alt", headline: "STALE CASCADE" };
+  $("reportPanel").hidden = false;
+  $("reportRoot").innerHTML = "<h3>STALE CASCADE</h3>";
+  $("warningsPanel").hidden = false;
+  $("warningsList").innerHTML = "<li>stale warning</li>";
+
+  await onReset();
+
+  const picks = currentSelections().map((s) => s.player_id);
+  console.log(JSON.stringify({
+    picks,
+    reportHidden: $("reportPanel").hidden,
+    reportRoot: $("reportRoot").innerHTML,
+    activeReportIsNull: activeReport === null,
+    warningsHidden: $("warningsPanel").hidden,
+    warningsHtml: $("warningsList").innerHTML,
+    errorHidden: $("editorError").hidden,
+    errorText: $("editorError").textContent,
+    reportRequestSeq,
+  }));
+})().catch((err) => { console.error(err); process.exit(1); });
+"""
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "reset_stale_report_harness.js"
+            path.write_text(script, encoding="utf-8")
+            result = subprocess.run(
+                [node, str(path)], capture_output=True, text=True, check=False
+            )
+        if result.returncode != 0:
+            self.fail(f"node harness failed:\n{result.stderr}\n{result.stdout}")
+        lines = [ln for ln in result.stdout.splitlines() if ln.startswith("{")]
+        self.assertTrue(lines, msg=result.stdout)
+        state = json.loads(lines[-1])
+
+        self.assertEqual(
+            state["picks"],
+            ["anthony-edwards", "james-wiseman", "lamelo-ball"],
+        )
+        self.assertTrue(state["reportHidden"])
+        self.assertEqual(state["reportRoot"], "")
+        self.assertTrue(state["activeReportIsNull"])
+        self.assertTrue(state["warningsHidden"])
+        self.assertEqual(state["warningsHtml"], "")
+        self.assertFalse(state["errorHidden"])
+        self.assertEqual(state["errorText"], "audit forced failure")
+        self.assertGreaterEqual(state["reportRequestSeq"], 1)
 
 
 if __name__ == "__main__":
