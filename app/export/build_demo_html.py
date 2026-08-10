@@ -174,8 +174,14 @@ BODY = """
           <p class="eyebrow">Alternate timeline</p>
           <h2>Your 2020–25 rewrite</h2>
         </div>
-        <p id="materialBadge" class="badge"></p>
+        <div class="report-header-actions">
+          <p id="materialBadge" class="badge"></p>
+          <button type="button" id="editPicksBtn" class="ghost-btn">Edit picks</button>
+        </div>
       </div>
+      <p id="staleReportBanner" class="stale-banner" hidden>
+        Picks changed — this report no longer matches the editor. Run timeline again.
+      </p>
       <div id="noChangeCallout" class="callout" hidden></div>
       <div id="reportRoot"></div>
     </section>

@@ -352,9 +352,11 @@ button:disabled {
   cursor: pointer;
 }
 
-.ghost-btn:hover {
+.ghost-btn:hover,
+.ghost-btn:focus-visible {
   border-color: var(--gold);
   color: var(--gold);
+  outline: none;
 }
 
 .stale-banner {
@@ -2389,8 +2391,14 @@ li {
           <p class="eyebrow">Alternate timeline</p>
           <h2>Your 2020–25 rewrite</h2>
         </div>
-        <p id="materialBadge" class="badge"></p>
+        <div class="report-header-actions">
+          <p id="materialBadge" class="badge"></p>
+          <button type="button" id="editPicksBtn" class="ghost-btn">Edit picks</button>
+        </div>
       </div>
+      <p id="staleReportBanner" class="stale-banner" hidden>
+        Picks changed — this report no longer matches the editor. Run timeline again.
+      </p>
       <div id="noChangeCallout" class="callout" hidden></div>
       <div id="reportRoot"></div>
     </section>
@@ -2801,7 +2809,7 @@ function renderEditor(resetToReality = true) {
     select.value = selected;
     select.addEventListener("change", () => {
       $("editorError").hidden = true;
-      markReportStale();
+      syncReportStaleState();
     });
   }
 }
@@ -2834,12 +2842,20 @@ function toggleClass(el, name, on) {
   el.className = parts.join(" ");
 }
 
-function markReportStale() {
-  if (!activeReport || reportStale) return;
-  reportStale = true;
-  toggleClass($("reportPanel"), "is-stale", true);
+function syncReportStaleState() {
+  // Banner/dim track whether the editor still matches the submitted report picks.
+  const panel = $("reportPanel");
   const banner = $("staleReportBanner");
-  if (banner) banner.hidden = false;
+  if (!activeReport || !activeReportSelections) {
+    reportStale = false;
+    toggleClass(panel, "is-stale", false);
+    if (banner) banner.hidden = true;
+    return;
+  }
+  const stale = !selectionsEqual(activeReportSelections, currentSelections());
+  reportStale = stale;
+  toggleClass(panel, "is-stale", stale);
+  if (banner) banner.hidden = !stale;
 }
 
 function onEditPicks() {

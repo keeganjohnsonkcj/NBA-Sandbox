@@ -345,9 +345,11 @@ button:disabled {
   cursor: pointer;
 }
 
-.ghost-btn:hover {
+.ghost-btn:hover,
+.ghost-btn:focus-visible {
   border-color: var(--gold);
   color: var(--gold);
+  outline: none;
 }
 
 .stale-banner {

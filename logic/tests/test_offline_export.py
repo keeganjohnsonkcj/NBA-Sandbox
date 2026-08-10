@@ -103,6 +103,8 @@ class ExportBuildTest(unittest.TestCase):
             "reportPanel",
             "reportRoot",
             "materialBadge",
+            "editPicksBtn",
+            "staleReportBanner",
             "noChangeCallout",
             "warningsPanel",
             "assumptionsPanel",
@@ -113,6 +115,9 @@ class ExportBuildTest(unittest.TestCase):
             "landscapeRoot",
         ):
             self.assertIn(f'id="{element_id}"', self.html, element_id)
+        self.assertIn('class="report-header-actions"', self.html)
+        self.assertIn('class="ghost-btn"', self.html)
+        self.assertIn("Picks changed — this report no longer matches the editor.", self.html)
 
 
 class EmbeddedCacheTest(unittest.TestCase):

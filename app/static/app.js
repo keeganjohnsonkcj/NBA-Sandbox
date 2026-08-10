@@ -242,7 +242,7 @@ function renderEditor(resetToReality = true) {
     select.value = selected;
     select.addEventListener("change", () => {
       $("editorError").hidden = true;
-      markReportStale();
+      syncReportStaleState();
     });
   }
 }
@@ -275,12 +275,20 @@ function toggleClass(el, name, on) {
   el.className = parts.join(" ");
 }
 
-function markReportStale() {
-  if (!activeReport || reportStale) return;
-  reportStale = true;
-  toggleClass($("reportPanel"), "is-stale", true);
+function syncReportStaleState() {
+  // Banner/dim track whether the editor still matches the submitted report picks.
+  const panel = $("reportPanel");
   const banner = $("staleReportBanner");
-  if (banner) banner.hidden = false;
+  if (!activeReport || !activeReportSelections) {
+    reportStale = false;
+    toggleClass(panel, "is-stale", false);
+    if (banner) banner.hidden = true;
+    return;
+  }
+  const stale = !selectionsEqual(activeReportSelections, currentSelections());
+  reportStale = stale;
+  toggleClass(panel, "is-stale", stale);
+  if (banner) banner.hidden = !stale;
 }
 
 function onEditPicks() {

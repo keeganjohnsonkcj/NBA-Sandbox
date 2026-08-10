@@ -208,7 +208,7 @@ class T1ResetWiringTest(unittest.TestCase):
         self.assertIn("await onGenerate()", app_js)
         self.assertIn('$("resetBtn").addEventListener("click", onReset)', app_js)
         self.assertIn("reportRequestSeq", app_js)
-        self.assertIn("markReportStale", app_js)
+        self.assertIn("syncReportStaleState", app_js)
         self.assertIn("setPickControlsEnabled(false)", app_js)
         self.assertIn("Historical dependency:", app_js)
         self.assertIn("Modeled fallout:", app_js)
@@ -222,6 +222,13 @@ class T1ResetWiringTest(unittest.TestCase):
             '$("resetBtn").addEventListener("click", () => {\n    renderEditor(true);\n    clearReport();\n  })',
             app_js,
         )
+        app_css = (REPO_ROOT / "app" / "static" / "app.css").read_text(encoding="utf-8")
+        self.assertIn(".ghost-btn:focus-visible", app_css)
+        export_builder = (
+            REPO_ROOT / "app" / "export" / "build_demo_html.py"
+        ).read_text(encoding="utf-8")
+        self.assertIn('id="editPicksBtn"', export_builder)
+        self.assertIn('id="staleReportBanner"', export_builder)
 
     def test_baseline_envelope_still_reality_holds(self) -> None:
         envelope = build_timeline_report_from_scenario(
@@ -424,6 +431,242 @@ window.REDRAFT_ADAPTER = {
         self.assertFalse(state["errorHidden"])
         self.assertEqual(state["errorText"], "audit forced failure")
         self.assertGreaterEqual(state["reportRequestSeq"], 1)
+
+    def test_stale_banner_clears_when_submitted_picks_restored(self) -> None:
+        """Behavioral: diverge → stale; restore exact submitted picks → not stale."""
+        node = shutil.which("node")
+        if not node:
+            raise unittest.SkipTest("node not available")
+
+        app_js = (REPO_ROOT / "app" / "static" / "app.js").read_text(encoding="utf-8")
+        if not app_js.rstrip().endswith("init();"):
+            self.fail("app.js no longer ends with init(); harness needs updating")
+        app_js_no_init = app_js.rstrip()[: -len("init();")].rstrip() + "\n"
+
+        harness = r"""
+const els = {};
+
+function makeEl(id) {
+  const el = {
+    id: id || "",
+    tagName: "DIV",
+    hidden: false,
+    disabled: false,
+    textContent: "",
+    className: "",
+    children: [],
+    options: [],
+    style: {},
+    _innerHTML: "",
+    _value: "",
+    selected: false,
+    addEventListener() {},
+    scrollIntoView() {},
+    focus() {},
+    appendChild(child) {
+      this.children.push(child);
+      if (child && this.tagName === "SELECT") this.options.push(child);
+      return child;
+    },
+    querySelector(sel) {
+      if (sel === "select") {
+        return this.children.find((c) => c.tagName === "SELECT") || null;
+      }
+      return null;
+    },
+    querySelectorAll() {
+      return [];
+    },
+  };
+  Object.defineProperty(el, "innerHTML", {
+    get() { return this._innerHTML; },
+    set(html) {
+      this._innerHTML = String(html == null ? "" : html);
+      this.children = [];
+      if (!this._innerHTML) return;
+      const match = this._innerHTML.match(/id="(pick-\d+)"/);
+      if (match) {
+        const select = document.createElement("select");
+        select.id = match[1];
+        els[match[1]] = select;
+        this.children.push(select);
+      }
+    },
+  });
+  Object.defineProperty(el, "value", {
+    get() { return this._value || ""; },
+    set(v) {
+      this._value = String(v);
+      for (const opt of this.options || []) {
+        opt.selected = opt.value === this._value;
+      }
+    },
+  });
+  return el;
+}
+
+for (const id of [
+  "metaLine", "packWarnText", "assumptionsPanel", "assumptionsList",
+  "editablePicks", "readonlyPicks", "featuredGroup", "featuredGrid",
+  "landscapeGroup", "landscapeGrid", "interestingScenariosPanel",
+  "editorError", "generateBtn", "resetBtn", "reportPanel", "reportRoot",
+  "warningsPanel", "warningsList", "noChangeCallout", "materialBadge",
+  "editPicksBtn", "staleReportBanner",
+]) {
+  els[id] = makeEl(id);
+}
+
+global.window = global;
+global.document = {
+  getElementById(id) {
+    if (!els[id]) els[id] = makeEl(id);
+    return els[id];
+  },
+  createElement(tag) {
+    const el = makeEl(tag);
+    el.tagName = String(tag).toUpperCase();
+    return el;
+  },
+  querySelector() {
+    return null;
+  },
+  querySelectorAll() {
+    return [];
+  },
+};
+
+const REALITY = ["anthony-edwards", "james-wiseman", "lamelo-ball"];
+const ALT = ["desmond-bane", "tyrese-haliburton", "tyrese-maxey"];
+const board = [
+  { player_id: "anthony-edwards", name: "Anthony Edwards", position: "SG", original_pick: 1 },
+  { player_id: "james-wiseman", name: "James Wiseman", position: "C", original_pick: 2 },
+  { player_id: "lamelo-ball", name: "LaMelo Ball", position: "PG", original_pick: 3 },
+  { player_id: "desmond-bane", name: "Desmond Bane", position: "SG", original_pick: 30 },
+  { player_id: "tyrese-haliburton", name: "Tyrese Haliburton", position: "PG", original_pick: 12 },
+  { player_id: "tyrese-maxey", name: "Tyrese Maxey", position: "PG", original_pick: 21 },
+];
+
+window.REDRAFT_ADAPTER = {
+  async loadBootstrap() {
+    return {
+      editable_picks: [
+        { pick_number: 1, team_id: "min", team_name: "Minnesota", real_player_id: REALITY[0] },
+        { pick_number: 2, team_id: "gsw", team_name: "Golden State", real_player_id: REALITY[1] },
+        { pick_number: 3, team_id: "cha", team_name: "Charlotte", real_player_id: REALITY[2] },
+      ],
+      curated_board: board,
+      readonly_picks: [],
+      featured_forks: [],
+      scenario_landscape: { insights: [] },
+      assumptions: [],
+      prediction_disclaimer: "test",
+    };
+  },
+  async requestReport(sels) {
+    return {
+      ok: true,
+      validation: { warnings: [], errors: [] },
+      report: {
+        material_change: true,
+        confidence: "Medium",
+        league_fallout: {
+          result_kind: "material",
+          headline: "Bound report",
+          result_line: "Bound result",
+          confidence: "Low",
+          lead_story: { lead: { certainty: "certain" } },
+          biggest_winner: null,
+          biggest_loser: null,
+          most_changed_identity: null,
+          conference_fallout: { east: { rows: [] }, west: { rows: [] } },
+          key_metrics: [],
+          value_removed_elsewhere: { entries: [] },
+        },
+        standings_delta: { impact_cards: [], seasons: {} },
+        what_changed: { changes: [] },
+        basketball_brain: { explanations: [] },
+        reality_vs_rewrite: {
+          summary: "",
+          context_note: "",
+          rows: [
+            { pick_number: 1, changed: true },
+            { pick_number: 2, changed: true },
+            { pick_number: 3, changed: true },
+          ],
+        },
+        scenario_id: "p1=desmond-bane|p2=tyrese-haliburton|p3=tyrese-maxey",
+        appendix: { assumptions: [], speculation: [], facts: [] },
+        confidence_rationale: [],
+      },
+    };
+  },
+};
+
+function staleSnapshot() {
+  const panel = $("reportPanel");
+  const banner = $("staleReportBanner");
+  return {
+    reportStale,
+    bannerHidden: !banner || banner.hidden,
+    panelIsStale: String(panel.className || "").split(/\s+/).includes("is-stale"),
+    picks: currentSelections().map((s) => s.player_id),
+  };
+}
+"""
+        script = (
+            harness
+            + app_js_no_init
+            + r"""
+(async () => {
+  bootstrap = await adapter.loadBootstrap();
+  renderEditor(true);
+  for (let i = 0; i < 3; i++) {
+    $(`pick-${i + 1}`).value = ALT[i];
+  }
+  await onGenerate();
+  const afterRun = staleSnapshot();
+
+  $("pick-2").value = REALITY[1];
+  syncReportStaleState();
+  const afterDiverge = staleSnapshot();
+
+  $("pick-2").value = ALT[1];
+  syncReportStaleState();
+  const afterRestore = staleSnapshot();
+
+  console.log(JSON.stringify({ afterRun, afterDiverge, afterRestore }));
+})().catch((err) => { console.error(err); process.exit(1); });
+"""
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "stale_restore_harness.js"
+            path.write_text(script, encoding="utf-8")
+            result = subprocess.run(
+                [node, str(path)], capture_output=True, text=True, check=False
+            )
+        if result.returncode != 0:
+            self.fail(f"node harness failed:\n{result.stderr}\n{result.stdout}")
+        lines = [ln for ln in result.stdout.splitlines() if ln.startswith("{")]
+        self.assertTrue(lines, msg=result.stdout)
+        state = json.loads(lines[-1])
+
+        submitted = ["desmond-bane", "tyrese-haliburton", "tyrese-maxey"]
+        diverged = ["desmond-bane", "james-wiseman", "tyrese-maxey"]
+
+        self.assertEqual(state["afterRun"]["picks"], submitted)
+        self.assertFalse(state["afterRun"]["reportStale"])
+        self.assertTrue(state["afterRun"]["bannerHidden"])
+        self.assertFalse(state["afterRun"]["panelIsStale"])
+
+        self.assertEqual(state["afterDiverge"]["picks"], diverged)
+        self.assertTrue(state["afterDiverge"]["reportStale"])
+        self.assertFalse(state["afterDiverge"]["bannerHidden"])
+        self.assertTrue(state["afterDiverge"]["panelIsStale"])
+
+        self.assertEqual(state["afterRestore"]["picks"], submitted)
+        self.assertFalse(state["afterRestore"]["reportStale"])
+        self.assertTrue(state["afterRestore"]["bannerHidden"])
+        self.assertFalse(state["afterRestore"]["panelIsStale"])
 
 
 if __name__ == "__main__":
