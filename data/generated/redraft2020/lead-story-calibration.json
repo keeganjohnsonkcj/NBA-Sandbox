@@ -4275,7 +4275,7 @@
       "#2 james-wiseman",
       "#3 lamelo-ball"
     ],
-    "headline": "Minnesota replaces Anthony Edwards with Tyrese Haliburton \u2014 The Haliburton-for-Sabonis trade disappears",
+    "headline": "Minnesota replaces Anthony Edwards with Tyrese Haliburton \u2014 the Haliburton-for-Sabonis trade disappears",
     "summary": "Minnesota loses Anthony Edwards while pulling Tyrese Haliburton into the Top 3, which also means the Haliburton-for-Sabonis trade disappears.",
     "category": "multi_team_ripple",
     "candidate_class": "explicit_top3_reassignment",
@@ -4398,7 +4398,7 @@
     "all_candidates": [
       {
         "candidate_id": "board-ripple:minnesota-timberwolves:tyrese-haliburton",
-        "headline": "Minnesota replaces Anthony Edwards with Tyrese Haliburton \u2014 The Haliburton-for-Sabonis trade disappears",
+        "headline": "Minnesota replaces Anthony Edwards with Tyrese Haliburton \u2014 the Haliburton-for-Sabonis trade disappears",
         "category": "multi_team_ripple",
         "candidate_class": "explicit_top3_reassignment",
         "certainty": "certain",

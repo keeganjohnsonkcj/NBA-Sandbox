@@ -1226,8 +1226,9 @@ def _candidates_cross_franchise_synthesis(
                 f"{ripple_headline} — and {team_label} chooses {rep_name} over {lost_name}"
             )
         else:
+            # Mid-sentence after an em dash: demote leading "The", keep proper nouns.
             headline = (
-                f"{team_label} replaces {lost_name} with {rep_name} — {ripple_headline}"
+                f"{team_label} replaces {lost_name} with {rep_name} — {ripple_clause}"
             )
         loss_sig = int(loss.get("significance") or 0)
         ripple_sig = int(ripple.get("significance") or 0)
@@ -1573,6 +1574,53 @@ def _join_phrases(phrases: Sequence[str], *, max_items: Optional[int] = None) ->
     return f"{', '.join(items[:-1])}, and {items[-1]}"
 
 
+def _pick_ordinal(pick_number: int) -> str:
+    return {1: "No. 1", 2: "No. 2", 3: "No. 3"}.get(
+        int(pick_number), f"pick {pick_number}"
+    )
+
+
+def _cascade_order_bit(diff: Dict[str, Any], pack: DataPack) -> str:
+    """
+    Concise opener naming who moved, from structured draft-diff rows only.
+
+    Full three-pick rewrites keep the existing first/second/third cadence.
+    Partial boards name each changed player and their new pick slot.
+    """
+    changes = sorted(
+        _changed_picks(diff),
+        key=lambda row: (
+            int(row.get("pick_number") or 0),
+            str(row.get("alt_player_id") or ""),
+        ),
+    )
+    if len(changes) >= 3:
+        pick_bits = []
+        for row in changes[:3]:
+            alt = row.get("alt_player_name") or pack.player_name(
+                row.get("alt_player_id") or ""
+            )
+            pick_bits.append(alt.split()[-1] if alt else "a new pick")
+        return (
+            f"{pick_bits[0]} goes first, {pick_bits[1]} second, and {pick_bits[2]} third"
+        )
+
+    named: List[str] = []
+    for row in changes:
+        alt = row.get("alt_player_name") or pack.player_name(
+            row.get("alt_player_id") or ""
+        )
+        short = alt.split()[-1] if alt else "a new pick"
+        named.append(f"{short} at {_pick_ordinal(int(row.get('pick_number') or 0))}")
+    if len(named) == 1:
+        return f"{named[0]} lands in the Top 3"
+    if len(named) == 2:
+        return f"{named[0]} and {named[1]} land in the Top 3"
+    if named:
+        return f"{_join_phrases(named)} land in the Top 3"
+    return "The rewritten Top 3 lands together"
+
+
 def _candidates_whole_board_cascade(
     diff: Dict[str, Any],
     pack: DataPack,
@@ -1730,14 +1778,7 @@ def _candidates_whole_board_cascade(
         if label and label not in franchise_labels:
             franchise_labels.append(label)
 
-    pick_bits = []
-    for row in _changed_picks(diff):
-        alt = row.get("alt_player_name") or pack.player_name(row.get("alt_player_id") or "")
-        pick_bits.append(alt.split()[-1] if alt else "a new pick")
-    if len(pick_bits) >= 3:
-        order_bit = f"{pick_bits[0]} goes first, {pick_bits[1]} second, and {pick_bits[2]} third"
-    else:
-        order_bit = "The rewritten Top 3 lands together"
+    order_bit = _cascade_order_bit(diff, pack)
 
     if len(franchise_labels) >= 2:
         franchise_bit = (

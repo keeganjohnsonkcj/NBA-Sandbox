@@ -39,6 +39,7 @@ let bootstrap = null;
 let activeReport = null;
 let falloutSeason = DEFAULT_SEASON;
 let expandedConferences = false;
+let reportRequestSeq = 0;
 
 const $ = (id) => document.getElementById(id);
 
@@ -76,10 +77,7 @@ async function init() {
   renderFeaturedForks();
   renderLandscape();
 
-  $("resetBtn").addEventListener("click", () => {
-    renderEditor(true);
-    clearReport();
-  });
+  $("resetBtn").addEventListener("click", onReset);
   $("generateBtn").addEventListener("click", onGenerate);
 }
 
@@ -285,9 +283,14 @@ async function onGenerate() {
     return;
   }
 
+  const requestId = ++reportRequestSeq;
   $("generateBtn").disabled = true;
+  const resetBtn = $("resetBtn");
+  if (resetBtn) resetBtn.disabled = true;
   try {
     const envelope = await adapter.requestReport(selections);
+    // Ignore stale responses when Reset / Run / presets overlap.
+    if (requestId !== reportRequestSeq) return;
     renderWarnings(envelope.validation && envelope.validation.warnings);
     if (!envelope.ok) {
       const errs =
@@ -300,11 +303,22 @@ async function onGenerate() {
     }
     renderReport(envelope.report);
   } catch (err) {
+    if (requestId !== reportRequestSeq) return;
     $("editorError").hidden = false;
     $("editorError").textContent = err.message || String(err);
   } finally {
-    $("generateBtn").disabled = false;
+    if (requestId === reportRequestSeq) {
+      $("generateBtn").disabled = false;
+      if (resetBtn) resetBtn.disabled = false;
+    }
   }
+}
+
+async function onReset() {
+  // Same canonical path as famous forks: restore baseline picks, then generate.
+  renderEditor(true);
+  $("editorError").hidden = true;
+  await onGenerate();
 }
 
 function renderWarnings(warnings) {

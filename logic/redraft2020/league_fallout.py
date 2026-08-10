@@ -11,12 +11,17 @@ no new estimates and makes no claims about titles.
 
 from __future__ import annotations
 
+import re
 from typing import Any, Dict, List, Optional
 
 from . import knowledge
 from .data_pack import DataPack
 from .lead_story import build_lead_story, lead_headline_from_story
 from .win_delta import FINAL_HORIZON_SEASON, short_team_name
+
+# Lead summaries often use pick slots like "No. 1"; do not treat those as
+# sentence boundaries when extracting the Quick verdict opener.
+_FIRST_SENTENCE_SPLIT = re.compile(r"(?<!No)\. ")
 
 FALLOUT_MODEL = "league_fallout_v1"
 LANGUAGE_NOTE = "Directional model, not a prediction."
@@ -552,6 +557,15 @@ def _subhead(
     return " · ".join(bits)
 
 
+def _first_summary_sentence(summary: str) -> str:
+    """First sentence of a lead summary, preserving pick-slot abbreviations."""
+    text = (summary or "").strip()
+    if not text:
+        return ""
+    first = _FIRST_SENTENCE_SPLIT.split(text, maxsplit=1)[0].rstrip(".")
+    return f"{first}."
+
+
 def _result_line(
     spotlights: Dict[str, Optional[Dict[str, Any]]],
     conference: Dict[str, Any],
@@ -563,33 +577,44 @@ def _result_line(
     parts: List[str] = []
 
     lead = (lead_story or {}).get("lead") or {}
+    cascade_lead = (
+        lead.get("candidate_class") == "whole_board_cascade"
+        or lead.get("board_role") == "whole_board_cascade"
+        or str(lead.get("headline") or "").startswith(
+            ("Three picks erase", "This Top 3 erases")
+        )
+    )
     if lead.get("summary") or lead.get("headline"):
         summary = (lead.get("summary") or "").strip()
         if summary:
-            first = summary.split(". ")[0].rstrip(".") + "."
-            parts.append(first)
+            parts.append(_first_summary_sentence(summary))
         certainty = lead.get("certainty")
         if certainty in {"certain", "strong_inference"}:
             parts.append(f"Certainty: {certainty.replace('_', ' ')}.")
 
-    if winner:
-        seed_bit = (
-            f" and finish {winner['final_actual_seed']}→{winner['final_seed']} in 2024-25"
-            if winner.get("final_seed") != winner.get("final_actual_seed")
-            else ""
-        )
-        parts.append(
-            f"{winner['short_name']} gain {_signed_wins(winner['peak_win_delta'])} "
-            f"at peak{seed_bit}."
-        )
-    if loser:
-        parts.append(
-            f"{loser['short_name']} pay {_count_wins(loser['peak_win_delta'])} for it."
-        )
-    if identity and identity.get("peak_win_delta") == 0:
-        parts.append(
-            f"{identity['short_name']} change what they look like without changing what they win."
-        )
+    # Whole-board cascade Quick verdict stays on the multi-team surface.
+    # Drafting-team win spikes remain in biggest_winner / biggest_loser.
+    if not cascade_lead:
+        if winner:
+            seed_bit = (
+                f" and finish {winner['final_actual_seed']}→{winner['final_seed']} "
+                f"in 2024-25"
+                if winner.get("final_seed") != winner.get("final_actual_seed")
+                else ""
+            )
+            parts.append(
+                f"{winner['short_name']} gain {_signed_wins(winner['peak_win_delta'])} "
+                f"at peak{seed_bit}."
+            )
+        if loser:
+            parts.append(
+                f"{loser['short_name']} pay {_count_wins(loser['peak_win_delta'])} for it."
+            )
+        if identity and identity.get("peak_win_delta") == 0:
+            parts.append(
+                f"{identity['short_name']} change what they look like without "
+                "changing what they win."
+            )
     if not parts:
         parts.append("Win totals move, but the 2024-25 seeds mostly hold.")
 
