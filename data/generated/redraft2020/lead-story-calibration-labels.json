@@ -5,13 +5,13 @@
   "source_report": "data/generated/redraft2020/lead-story-calibration.json",
   "review_principle": "Choose the most consequential, specific, defensible, recognizable, and sendable change. Category and certainty inform the choice but do not determine it.",
   "summary": {
-    "scenario_count": 31,
-    "gold": 5,
+    "scenario_count": 32,
+    "gold": 6,
     "good": 11,
     "correct_but_boring": 2,
     "wrong_lead": 13,
     "unsupported": 0,
-    "average_send_to_a_friend_score": 2.84
+    "average_send_to_a_friend_score": 2.91
   },
   "system_findings": [
     "The selector now finds real erased-history stories, but the named-certain +8 bonus frequently double-counts confidence and over-promotes low-significance hinges.",
@@ -21,7 +21,8 @@
     "Low-impact named events sometimes beat the loss of Anthony Edwards or LaMelo Ball. Historical significance and fan relevance must dominate mere named-event status.",
     "The headline layer has new stock phrases: franchise identity engine, identity tax in the win column, and draft-night path. Correct concepts still need direct, fan-facing language.",
     "The system should be allowed to say that a rewrite produces little meaningful change rather than inflating a minor erased path into a major lead.",
-    "Speculative-result suppression is working and should be preserved. Cap-flexibility claims are correctly staying below certain franchise-changing consequences in most cases."
+    "Speculative-result suppression is working and should be preserved. Cap-flexibility claims are correctly staying below certain franchise-changing consequences in most cases.",
+    "Some rewrites create a connected whole-board cascade that is more important than any single consequence. The selector must ask both which individual consequence scores highest and whether the complete rewrite creates a larger, connected surface impact. Do not solve Bane→Haliburton→Maxey by adjusting the 0.06 Bane/Haliburton gap."
   ],
   "labels": [
     {
@@ -168,11 +169,11 @@
       "id": "C15",
       "verdict": "Gold",
       "send_to_a_friend_score": 5,
-      "most_important_actual_consequence": "The Haliburton-for-Sabonis hinge disappears in a board that also removes Maxey from Philadelphia and Bane from Memphis.",
-      "better_lead_angle": "The Haliburton-Sabonis deal disappears - the biggest rupture in a star-packed rewrite",
+      "most_important_actual_consequence": "The connected whole-board cascade: Minnesota loses the Edwards era, the Haliburton–Sabonis trade cannot occur, Philadelphia never develops Maxey, and Memphis loses Bane — a surface impact larger than any single hinge.",
+      "better_lead_angle": "Three picks erase Edwards in Minnesota, the Haliburton–Sabonis trade, and Maxey in Philadelphia",
       "missing_historical_fact_or_dependency": null,
-      "certainty_correction": "Keep exact path erasures certain and downstream competitive effects inferential.",
-      "notes": "This is a useful stress test: several excellent candidates compete and the most consequential multi-franchise hinge wins."
+      "certainty_correction": "Named headline anchors are certain from the explicit board and reviewed historical-ripple data; broader franchise-path framing may include strong inference when labeled.",
+      "notes": "Refreshed after whole_board_cascade landed. The prior Gold for the standalone Haliburton–Sabonis hinge is superseded: with Maxey and Bane also pulled, the cascade correctly synthesizes the connected rewrite. Do not retune the Bane/Haliburton gap to force a single-consequence winner."
     },
     {
       "id": "C16",
@@ -333,6 +334,16 @@
       "missing_historical_fact_or_dependency": null,
       "certainty_correction": "The selection is certain; the franchise-identity consequence is strong inference.",
       "notes": "The lead is correct. The scenario is not no meaningful ripple because losing LaMelo is itself meaningful; replace the repeated identity engine wording."
+    },
+    {
+      "id": "C32",
+      "verdict": "Gold",
+      "send_to_a_friend_score": 5,
+      "most_important_actual_consequence": "The connected whole-board cascade: Minnesota loses the Anthony Edwards era, Memphis never gets Bane, the Haliburton–Sabonis trade cannot occur (Indiana never gets Haliburton that way; Sacramento never gets Sabonis that way), Philadelphia never develops Maxey, and Charlotte loses the LaMelo path.",
+      "better_lead_angle": "Three picks erase Edwards in Minnesota, the Haliburton–Sabonis trade, and Maxey in Philadelphia",
+      "missing_historical_fact_or_dependency": null,
+      "certainty_correction": "Named headline anchors (Edwards/Minnesota, Haliburton–Sabonis erasure, Maxey/Philadelphia) are certain from the explicit board and reviewed historical-ripple data; broader franchise-path framing in the explanation may include strong inference when labeled.",
+      "notes": "Human-approved Gold after whole_board_cascade. Prior Bane/Memphis lead was Wrong / correct but incomplete (3/5). Cascade synthesizes across distinct causal clusters; do not solve by changing the 0.06 Bane/Haliburton gap. Guardrails remain: ≥3 clusters, ≥2 types, certain ≤3 anchors, no invented destinations, no auto-win merely by listing more teams."
     }
   ]
 }

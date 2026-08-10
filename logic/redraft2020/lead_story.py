@@ -72,7 +72,23 @@ CANDIDATE_CLASSES = (
     "negative_outcome_avoided",
     "no_meaningful_downstream_ripple",
     "explicit_top3_reassignment",
+    # Synthesis across distinct board + erased-path clusters (not a score retune).
+    "whole_board_cascade",
 )
+
+# Consequence classes that can count toward cascade breadth.
+_CASCADE_ATOM_CLASSES = frozenset(
+    {
+        "franchise_loses_drafted_star",
+        "downstream_trade_erased",
+        "draft_night_routing_changes",
+        "franchise_era_or_identity_disappears",
+        "explicit_top3_reassignment",
+    }
+)
+
+# Cascade soft-select margin: may win when within this of the top standalone score.
+_CASCADE_SCORE_MARGIN = 1.5
 
 GENERIC_LOCAL_PATTERNS = (
     r"\bcleanest\b",
@@ -184,6 +200,7 @@ def generate_candidates(
     out.extend(_candidates_from_board_assignments(diff, pack, cards))
     out.extend(_candidates_cross_franchise_synthesis(diff, pack, out))
     out.extend(_candidates_gain_plus_ripple_synthesis(diff, pack, out))
+    out.extend(_candidates_whole_board_cascade(diff, pack, out))
 
     for card in cards:
         out.append(_candidate_from_impact_card(card, pack))
@@ -332,6 +349,22 @@ def score_candidate(
         total += bonus
         bonuses.append({"code": "cross_franchise_synthesis", "amount": bonus})
 
+    if candidate.get("board_role") == "whole_board_cascade":
+        # Breadth bonus for this class only — does not retune other candidate classes.
+        n_clusters = int(candidate.get("cascade_cluster_count") or 0)
+        n_types = int(candidate.get("cascade_type_count") or 0)
+        n_paths = int(candidate.get("cascade_path_count") or 0)
+        bonus = 4.0
+        if n_clusters >= 4:
+            bonus += 2.0
+        if n_types >= 3:
+            bonus += 1.5
+        if n_paths >= 3:
+            bonus += 1.0
+        bonus = min(8.0, bonus)
+        total += bonus
+        bonuses.append({"code": "whole_board_cascade", "amount": bonus})
+
     scored = dict(candidate)
     scored["dimensions"] = dims
     scored["bonuses"] = bonuses
@@ -398,9 +431,8 @@ def _select_lead(
     else:
         pool = list(eligible)
 
-    lead = max(
-        pool,
-        key=lambda c: (
+    def _lead_key(c: Dict[str, Any]) -> tuple:
+        return (
             float(c["total_score"]),
             float(c.get("primary_star_significance") or 0),
             CERTAINTY_RANK.get(c.get("certainty") or "", 0),
@@ -409,8 +441,34 @@ def _select_lead(
             1 if c.get("candidate_class") == "explicit_top3_reassignment" else 0,
             float(c["dimensions"].get("causal_reach") or 0),
             c.get("candidate_id") or "",
-        ),
-    )
+        )
+
+    lead = max(pool, key=_lead_key)
+
+    # Soft cascade preference: only when a qualifying whole-board cascade is
+    # already competitive with the best standalone consequence (not a free win
+    # for mentioning more teams).
+    cascades = [
+        c
+        for c in pool
+        if c.get("board_role") == "whole_board_cascade"
+        and c.get("lead_eligible", True)
+        and int(c.get("cascade_cluster_count") or 0) >= 3
+    ]
+    if cascades:
+        best_cascade = max(cascades, key=_lead_key)
+        others = [c for c in pool if c.get("candidate_id") != best_cascade.get("candidate_id")]
+        best_other = max(others, key=_lead_key) if others else None
+        cascade_score = float(best_cascade.get("total_score") or 0)
+        other_score = float(best_other.get("total_score") or 0) if best_other else 0.0
+        if best_other is None or cascade_score + 1e-9 >= other_score - _CASCADE_SCORE_MARGIN:
+            if lead.get("candidate_id") != best_cascade.get("candidate_id"):
+                selection_notes.append(
+                    "Whole-board cascade preferred: ≥3 distinct franchise-path "
+                    "consequences remain competitive with the strongest single hinge."
+                )
+            lead = best_cascade
+
     if lead.get("scope") == "drafting_team" and not invariant_applied:
         selection_notes.append(
             "Drafting-team consequence leads because it outscored other grounded "
@@ -1342,6 +1400,424 @@ def _candidates_gain_plus_ripple_synthesis(
             }
         )
     return out
+
+
+def _event_id_by_player(pack: DataPack) -> Dict[str, str]:
+    """Map trigger player → primary historical-ripple event_id for cluster joining."""
+    out: Dict[str, str] = {}
+    for event in pack.historical_ripples or []:
+        pid = event.get("player_id")
+        eid = event.get("event_id")
+        if pid and eid and pid not in out:
+            out[str(pid)] = str(eid)
+    return out
+
+
+def _causal_cluster_root(
+    candidate: Dict[str, Any], event_by_player: Dict[str, str]
+) -> Optional[str]:
+    """
+    Collapse duplicate phrasings of the same underlying consequence.
+
+    board-ripple / gain-ripple / displacement / historical ripple for the same
+    trigger player share one root. Distinct Top 3 star losses stay distinct.
+    """
+    ck = str(candidate.get("cluster_key") or "")
+    source = str(candidate.get("source") or "")
+    role = str(candidate.get("board_role") or "")
+    cls = str(candidate.get("candidate_class") or "")
+
+    if ck.startswith("event:"):
+        return ck
+
+    trigger = candidate.get("trigger_player_id")
+    players = list(candidate.get("players") or [])
+
+    if source == "displacement" or ck.startswith("player-path:"):
+        pid = str(trigger or (players[0] if players else ck.split(":")[-1] or ""))
+        if not pid:
+            return None
+        if pid in event_by_player:
+            return f"event:{event_by_player[pid]}"
+        return f"path:{pid}"
+
+    if ck.startswith("board-ripple:") or ck.startswith("board-gain-ripple:"):
+        pid = str(trigger or ck.split(":")[-1] or "")
+        if not pid:
+            return None
+        if pid in event_by_player:
+            return f"event:{event_by_player[pid]}"
+        return f"path:{pid}"
+
+    if role == "star_loss" and cls == "franchise_loses_drafted_star":
+        lost = str(players[0]) if players else ""
+        if lost:
+            return f"star-loss:{lost}"
+        return None
+
+    # Composites / gains / locals / contracts are not independent cascade atoms.
+    return None
+
+
+def _is_cascade_path_atom(candidate: Dict[str, Any], root: str) -> bool:
+    """Erased real-world destination / named hinge — the expanding rings."""
+    if root.startswith("event:") or root.startswith("path:"):
+        return True
+    role = candidate.get("board_role")
+    return role in {"loss_plus_ripple", "gain_plus_ripple"}
+
+
+def _team_labels_named_in_text(
+    team_ids: Sequence[str], pack: DataPack, text: str
+) -> List[Tuple[str, str]]:
+    """Return (team_id, short_label) for teams whose label appears in text."""
+    blob = (text or "").lower()
+    out: List[Tuple[str, str]] = []
+    for tid in team_ids:
+        if not tid:
+            continue
+        label = _lead_team_label(pack.team_name_for(str(tid)))
+        if label and label.lower() in blob:
+            out.append((str(tid), label))
+    return out
+
+
+def _cascade_path_team_ids(atom: Dict[str, Any], pack: DataPack) -> List[str]:
+    """
+    Historical franchises tied to an erased path — not the counterfactual drafter.
+
+    Prefer teams named in the headline so secondary trade-chip asides in the
+    summary (e.g. Boston on the Bane routing event) do not become anchors.
+    """
+    drafting = atom.get("drafting_team_id")
+    teams = [str(t) for t in (atom.get("teams") or []) if t]
+    headline = atom.get("headline") or ""
+    named_headline = [
+        tid for tid, _ in _team_labels_named_in_text(teams, pack, headline)
+    ]
+    if named_headline:
+        return named_headline
+    # Multi-team hinges (e.g. Haliburton–Sabonis) often name partners in summary.
+    named_summary = [
+        tid
+        for tid, _ in _team_labels_named_in_text(
+            teams, pack, atom.get("summary") or ""
+        )
+    ]
+    if named_summary:
+        return named_summary
+    return [t for t in teams if t != drafting] or teams
+
+
+def _cascade_anchor_phrase(atom: Dict[str, Any], pack: DataPack) -> str:
+    """Compact, recognizable headline fragment for one causal cluster."""
+    root = str(atom.get("_cluster_root") or "")
+    headline = (atom.get("headline") or "").strip().rstrip(".")
+
+    if root.startswith("star-loss:"):
+        pid = root.split(":", 1)[1]
+        name = pack.player_name(pid)
+        short = name.split()[-1] if name else pid
+        team_id = atom.get("drafting_team_id")
+        team = _lead_team_label(pack.team_name_for(team_id or ""))
+        if team:
+            return f"{short} in {team}"
+        return short
+
+    if root.startswith("event:") or root.startswith("path:"):
+        compact = headline
+        for suffix in (
+            " disappears",
+            " cannot occur",
+            " never occur",
+        ):
+            if compact.endswith(suffix):
+                compact = compact[: -len(suffix)]
+        # Named trade / event titles stay as the recognizable hinge.
+        if "trade" in compact.lower() or "for-" in compact.lower() or "for " in compact.lower():
+            clause = _clause_from_headline(compact)
+            if clause:
+                return clause
+        # Synthesis wrappers and "never …" path copy → player + historical home.
+        if (
+            "—" in compact
+            or "which also" in compact.lower()
+            or "replaces" in compact.lower()
+            or "never" in compact.lower()
+        ):
+            trigger = atom.get("trigger_player_id") or (
+                (atom.get("players") or [None])[0]
+            )
+            path_teams = _cascade_path_team_ids(atom, pack)
+            if trigger and path_teams:
+                pname = pack.player_name(trigger)
+                short = pname.split()[-1] if pname else str(trigger)
+                tlabel = _lead_team_label(pack.team_name_for(path_teams[0]))
+                if tlabel:
+                    return f"{short} in {tlabel}"
+        return _clause_from_headline(compact)
+
+    return _clause_from_headline(headline)
+
+
+def _join_phrases(phrases: Sequence[str], *, max_items: Optional[int] = None) -> str:
+    items = [p for p in phrases if p]
+    if max_items is not None:
+        items = items[:max_items]
+    if not items:
+        return "multiple franchise paths"
+    if len(items) == 1:
+        return items[0]
+    if len(items) == 2:
+        return f"{items[0]} and {items[1]}"
+    return f"{', '.join(items[:-1])}, and {items[-1]}"
+
+
+def _candidates_whole_board_cascade(
+    diff: Dict[str, Any],
+    pack: DataPack,
+    existing: Sequence[Dict[str, Any]],
+) -> List[Dict[str, Any]]:
+    """
+    Synthesize a whole-board cascade when one rewrite erases multiple distinct
+    franchise-path consequences — the rock and its expanding rings.
+
+    Guardrails (all required):
+    - ≥3 distinct causal clusters after dedupe
+    - ≥2 distinct consequence types
+    - ≥2 erased real-world path clusters (historical ripple / displacement)
+    - Headline anchors are certain and ≤3
+    - No invented destinations; stay-with-drafter unchanged
+    """
+    event_by_player = _event_id_by_player(pack)
+    atoms: List[Dict[str, Any]] = []
+    for raw in existing:
+        if not raw.get("lead_eligible", True):
+            continue
+        if raw.get("honest_low_impact"):
+            continue
+        if raw.get("certainty") != "certain":
+            # Strong inferences may inform explanation later; they cannot anchor.
+            continue
+        if int(raw.get("significance") or 0) < 7:
+            continue
+        cls = str(raw.get("candidate_class") or "")
+        if cls not in _CASCADE_ATOM_CLASSES:
+            continue
+        # Board reassignment atoms must wrap an erased path, not mere splash.
+        role = str(raw.get("board_role") or "")
+        if cls == "explicit_top3_reassignment" and role not in {
+            "loss_plus_ripple",
+            "gain_plus_ripple",
+        }:
+            continue
+        if cls == "franchise_era_or_identity_disappears" and raw.get("source") not in {
+            "historical_ripple",
+            "displacement",
+        }:
+            continue
+        root = _causal_cluster_root(raw, event_by_player)
+        if not root:
+            continue
+        atom = dict(raw)
+        atom["_cluster_root"] = root
+        atoms.append(atom)
+
+    def _atom_rank(atom: Dict[str, Any]) -> tuple:
+        source = str(atom.get("source") or "")
+        source_rank = {
+            "historical_ripple": 3,
+            "displacement": 2,
+            "board_assignment": 1,
+        }.get(source, 0)
+        return (
+            source_rank,
+            int(atom.get("significance") or 0),
+            int(atom.get("fan_relevance_rating") or 0),
+            1 if atom.get("named_event") else 0,
+            atom.get("candidate_id") or "",
+        )
+
+    # Dedupe by causal cluster — prefer authored ripple copy over synthesis wraps.
+    best_by_root: Dict[str, Dict[str, Any]] = {}
+    for atom in atoms:
+        root = atom["_cluster_root"]
+        prev = best_by_root.get(root)
+        if prev is None or _atom_rank(atom) > _atom_rank(prev):
+            best_by_root[root] = atom
+
+    clusters = list(best_by_root.values())
+    if len(clusters) < 3:
+        return []
+
+    types = {str(c.get("candidate_class") or "") for c in clusters}
+    if len(types) < 2:
+        return []
+
+    path_clusters = [c for c in clusters if _is_cascade_path_atom(c, c["_cluster_root"])]
+    if len(path_clusters) < 2:
+        return []
+
+    # Rank clusters for headline anchors (≤3) and explanation coverage.
+    ranked = sorted(
+        clusters,
+        key=lambda c: (
+            1 if _is_cascade_path_atom(c, c["_cluster_root"]) else 0,
+            int(c.get("fan_relevance_rating") or 0),
+            int(c.get("significance") or 0),
+            1 if c.get("named_event") else 0,
+            c.get("candidate_id") or "",
+        ),
+        reverse=True,
+    )
+    # Prefer a mix: at least one star-loss splash and the strongest path rings.
+    anchors: List[Dict[str, Any]] = []
+    star_losses = [c for c in ranked if str(c.get("_cluster_root")).startswith("star-loss:")]
+    paths = [c for c in ranked if _is_cascade_path_atom(c, c["_cluster_root"])]
+    if star_losses:
+        anchors.append(star_losses[0])
+    for c in paths:
+        if c in anchors:
+            continue
+        anchors.append(c)
+        if len(anchors) >= 3:
+            break
+    if len(anchors) < 2:
+        anchors = ranked[:3]
+    anchors = anchors[:3]
+
+    anchor_phrases = [_cascade_anchor_phrase(a, pack) for a in anchors]
+    # Normalize first phrase capitalization after the opener ("… erase …").
+    if anchor_phrases:
+        first = anchor_phrases[0]
+        if first.startswith("the "):
+            anchor_phrases[0] = first  # keep mid-sentence style after "erase"
+        elif first and first[0].islower():
+            anchor_phrases[0] = first[0].upper() + first[1:]
+
+    changed_pick_count = len(_changed_picks(diff))
+    opener = (
+        "Three picks erase"
+        if changed_pick_count >= 3
+        else "This Top 3 erases"
+    )
+    headline = f"{opener} {_join_phrases(anchor_phrases, max_items=3)}"
+
+    # Broader surface: historical franchises whose paths were erased — not the
+    # counterfactual Top 3 splash homes and not unnamed secondary trade chips.
+    team_ids: List[str] = []
+    player_ids: List[str] = []
+    for c in clusters:
+        root = str(c.get("_cluster_root") or "")
+        if root.startswith("star-loss:"):
+            drafting = c.get("drafting_team_id")
+            if drafting and drafting not in team_ids:
+                team_ids.append(str(drafting))
+        else:
+            for tid in _cascade_path_team_ids(c, pack):
+                if tid not in team_ids:
+                    team_ids.append(tid)
+        for pid in c.get("players") or []:
+            if pid and pid not in player_ids:
+                player_ids.append(str(pid))
+        trigger = c.get("trigger_player_id")
+        if trigger and trigger not in player_ids:
+            player_ids.append(str(trigger))
+
+    franchise_labels = []
+    for tid in team_ids:
+        label = _lead_team_label(pack.team_name_for(tid))
+        if label and label not in franchise_labels:
+            franchise_labels.append(label)
+
+    pick_bits = []
+    for row in _changed_picks(diff):
+        alt = row.get("alt_player_name") or pack.player_name(row.get("alt_player_id") or "")
+        pick_bits.append(alt.split()[-1] if alt else "a new pick")
+    if len(pick_bits) >= 3:
+        order_bit = f"{pick_bits[0]} goes first, {pick_bits[1]} second, and {pick_bits[2]} third"
+    else:
+        order_bit = "The rewritten Top 3 lands together"
+
+    if len(franchise_labels) >= 2:
+        franchise_bit = (
+            "removing franchise paths "
+            + _join_phrases(franchise_labels, max_items=8)
+            + " actually built"
+        )
+    else:
+        franchise_bit = "removing multiple franchise paths those teams actually built"
+
+    summary = f"{order_bit}—{franchise_bit}."
+
+    causal_parts = []
+    for c in ranked:
+        path = (c.get("causal_path") or "").strip()
+        if path and path not in causal_parts:
+            causal_parts.append(path)
+        if len(causal_parts) >= 6:
+            break
+    causal_path = " ".join(causal_parts)
+
+    sig = min(10, max(int(c.get("significance") or 0) for c in clusters) + 1)
+    fan = min(10, max(int(c.get("fan_relevance_rating") or 0) for c in clusters) + 1)
+    primary_star = max(
+        int(c.get("primary_star_significance") or c.get("significance") or 0)
+        for c in clusters
+    )
+
+    trigger_ids = sorted(
+        {
+            str(c.get("trigger_player_id") or "")
+            for c in path_clusters
+            if c.get("trigger_player_id")
+        }
+        | {
+            str((c.get("players") or [None])[0] or "")
+            for c in clusters
+            if str(c.get("_cluster_root", "")).startswith("star-loss:")
+        }
+    )
+    trigger_ids = [t for t in trigger_ids if t]
+    candidate_id = "board-cascade:" + "-".join(trigger_ids[:6] or ["board"])
+
+    return [
+        {
+            "candidate_id": candidate_id,
+            "source": "board_assignment",
+            "category": "multi_team_ripple",
+            "candidate_class": "whole_board_cascade",
+            "scope": "league",
+            "headline": headline,
+            "summary": summary,
+            "causal_path": causal_path,
+            "certainty": "certain",
+            "confidence": "Medium",
+            "significance": sig,
+            "fan_relevance_rating": fan,
+            "teams": team_ids,
+            "players": player_ids,
+            "multi_team": True,
+            "franchise_defining": True,
+            "named_event": any(bool(c.get("named_event")) for c in path_clusters),
+            "named_entities": _named_entities(
+                players=player_ids,
+                teams=team_ids,
+                pack=pack,
+                extra=[headline, summary],
+            ),
+            "drafting_team_id": None,
+            "trigger_player_id": trigger_ids[0] if trigger_ids else None,
+            "lead_eligible": True,
+            "cluster_key": "whole-board-cascade",
+            "board_role": "whole_board_cascade",
+            "primary_star_significance": primary_star,
+            "cascade_cluster_count": len(clusters),
+            "cascade_type_count": len(types),
+            "cascade_path_count": len(path_clusters),
+            "cascade_anchor_count": len(anchors),
+        }
+    ]
 
 
 def _candidate_from_ripple(
