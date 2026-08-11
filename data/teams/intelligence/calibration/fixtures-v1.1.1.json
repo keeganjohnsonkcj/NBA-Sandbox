@@ -1,0 +1,90 @@
+{
+  "model_version": "team_intelligence_calibration_fixtures_v1",
+  "packet_version": "v1.1.1",
+  "description": "Human-calibration fixtures for valid boards only. Scenarios 2 and 8 are excluded (invalid_prompt_qualitative_only).",
+  "gold_a_locked": {
+    "scenario_id": "gold-a-maxey-philly-lebron",
+    "selections": [
+      {"pick_number": 1, "player_id": "tyrese-haliburton"},
+      {"pick_number": 2, "player_id": "tyrese-maxey"},
+      {"pick_number": 3, "player_id": "desmond-bane"}
+    ],
+    "expected_lead_contains": "maxey-philadelphia-lebron-2026"
+  },
+  "fixtures": [
+    {
+      "scenario_id": "ti-calib-v111-s1",
+      "package_architecture": "causal_braid",
+      "expected_lead_contains": "haliburton-trade-indiana-identity-braid",
+      "selections": [
+        {"pick_number": 1, "player_id": "tyrese-haliburton"},
+        {"pick_number": 2, "player_id": "james-wiseman"},
+        {"pick_number": 3, "player_id": "lamelo-ball"}
+      ]
+    },
+    {
+      "scenario_id": "ti-calib-v111-s3",
+      "package_architecture": "singular_hero_with_rabbit_holes",
+      "expected_lead_contains": "gsw-bane-two-era-bridge",
+      "selections": [
+        {"pick_number": 1, "player_id": "james-wiseman"},
+        {"pick_number": 2, "player_id": "desmond-bane"},
+        {"pick_number": 3, "player_id": "deni-avdija"}
+      ]
+    },
+    {
+      "scenario_id": "ti-calib-v111-s4",
+      "package_architecture": "identity_hero_with_transaction_scaffolding",
+      "expected_lead_contains": "haliburton-trade-indiana-identity-braid",
+      "selections": [
+        {"pick_number": 1, "player_id": "tyrese-haliburton"},
+        {"pick_number": 2, "player_id": "lamelo-ball"},
+        {"pick_number": 3, "player_id": "onyeka-okongwu"}
+      ]
+    },
+    {
+      "scenario_id": "ti-calib-v111-s5",
+      "package_architecture": "singular_gsw_hero_with_memphis_support",
+      "expected_lead_contains": "gsw-bane-two-era-bridge",
+      "selections": [
+        {"pick_number": 1, "player_id": "anthony-edwards"},
+        {"pick_number": 2, "player_id": "desmond-bane"},
+        {"pick_number": 3, "player_id": "james-wiseman"}
+      ]
+    },
+    {
+      "scenario_id": "ti-calib-v111-s6",
+      "package_architecture": "singular_edwards_identity_hero_with_broad_support",
+      "expected_lead_contains": "edwards-minnesota-franchise-identity",
+      "selections": [
+        {"pick_number": 1, "player_id": "tyrese-haliburton"},
+        {"pick_number": 2, "player_id": "anthony-edwards"},
+        {"pick_number": 3, "player_id": "desmond-bane"}
+      ]
+    },
+    {
+      "scenario_id": "ti-calib-v111-s7",
+      "package_architecture": "avdija_downstream_afterlife_hero",
+      "research_gated": true,
+      "expected_lead_contains": null,
+      "note": "Hero option D only; Avdija Portland spine remains research-gated (may_lead=false). Do not fabricate a full ranking.",
+      "selections": [
+        {"pick_number": 1, "player_id": "onyeka-okongwu"},
+        {"pick_number": 2, "player_id": "devin-vassell"},
+        {"pick_number": 3, "player_id": "deni-avdija"}
+      ]
+    }
+  ],
+  "excluded_invalid": [
+    {
+      "scenario_id": "ti-calib-v111-s2",
+      "status": "invalid_prompt_qualitative_only",
+      "reason": "Edwards remains Minnesota #1; proposed Minnesota-never-Edwards consequence is false for the board."
+    },
+    {
+      "scenario_id": "ti-calib-v111-s8",
+      "status": "invalid_prompt_qualitative_only",
+      "reason": "Wiseman and Ball unchanged baselines were incorrectly offered as competing alternate covers."
+    }
+  ]
+}

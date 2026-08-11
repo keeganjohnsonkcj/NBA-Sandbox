@@ -1,0 +1,139 @@
+{
+  "model_version": "team_intelligence_reaction_taxonomy_v1",
+  "description": "Audience lanes and reaction timing for Team Intelligence Pack reaction records. Distinguishes reporting modes; does not treat one social post as fan consensus.",
+  "audience_lanes": [
+    {
+      "id": "official_league_or_team_fact",
+      "label": "Official league or team fact",
+      "typical_evidence_mode": "transaction_or_record",
+      "may_support_fact": true,
+      "note": "NBA.com / team releases / official transactions."
+    },
+    {
+      "id": "transaction_reporting",
+      "label": "Transaction reporting",
+      "typical_evidence_mode": "reporting",
+      "may_support_fact": true,
+      "note": "Beat or national reporters breaking deals; still not alternate-timeline proof."
+    },
+    {
+      "id": "national_analysis",
+      "label": "National analysis",
+      "typical_evidence_mode": "opinion_or_analysis",
+      "may_support_fact": false,
+      "note": "ESPN, The Athletic, The Ringer, etc. interpretive pieces."
+    },
+    {
+      "id": "local_beat_reporting",
+      "label": "Local beat reporting",
+      "typical_evidence_mode": "reporting",
+      "may_support_fact": true,
+      "note": "City beat writers; often strongest for locker-room/FO texture."
+    },
+    {
+      "id": "film_analytics_analysis",
+      "label": "Film and analytics analysis",
+      "typical_evidence_mode": "film_or_data",
+      "may_support_fact": false,
+      "note": "Synergy/tracking/film breakdowns; strong for on-court interpretation."
+    },
+    {
+      "id": "draft_scouting",
+      "label": "Draft analysis and scouting",
+      "typical_evidence_mode": "scouting",
+      "may_support_fact": false,
+      "note": "Pre-draft boards and prospect reports; time-scoped to draft era."
+    },
+    {
+      "id": "process_fit_analysis",
+      "label": "Process / fit technical analysis",
+      "typical_evidence_mode": "opinion_or_analysis",
+      "may_support_fact": false,
+      "note": "Roster-construction, scheme-fit, or transaction-process critique that is not pure mainstream grade theater. Counts as a technical-analysis lane for world-versus-nerds expert sides."
+    },
+    {
+      "id": "player_or_coach_firsthand",
+      "label": "Player or coach firsthand comments",
+      "typical_evidence_mode": "firsthand",
+      "may_support_fact": false,
+      "note": "Quotes are characterizations of what was said, not universal traits."
+    },
+    {
+      "id": "fan_community_reaction",
+      "label": "Fan/community reaction",
+      "typical_evidence_mode": "community",
+      "may_support_fact": false,
+      "note": "Requires multiple independent community signals before calling consensus."
+    },
+    {
+      "id": "contemporary_hot_take",
+      "label": "Contemporary hot takes",
+      "typical_evidence_mode": "opinion_or_speculation",
+      "may_support_fact": false,
+      "note": "Useful for zeitgeist; weak as sole lead support."
+    },
+    {
+      "id": "hindsight_retrospective",
+      "label": "Hindsight retrospectives and redrafts",
+      "typical_evidence_mode": "retrospective",
+      "may_support_fact": false,
+      "note": "Valuable for re-ranking narrative; mark time_proximity as hindsight."
+    },
+    {
+      "id": "aggregation_engagement",
+      "label": "Aggregation or engagement-driven content",
+      "typical_evidence_mode": "aggregation",
+      "may_support_fact": false,
+      "note": "Not independent reporting. Do not treat as a second source."
+    }
+  ],
+  "reaction_timings": [
+    "pre_draft",
+    "draft_night",
+    "immediate_aftermath",
+    "one_season_reassessment",
+    "multi_year_hindsight"
+  ],
+  "consensus_labels": [
+    {
+      "id": "broad_consensus",
+      "requires_independent_sources": 3,
+      "note": "Normally at least three specific, genuinely independent analysis-capable sources. Independence is derived from the source registry, not authored on the reaction. Official fact pages and generic hubs do not count."
+    },
+    {
+      "id": "multi_source_agreement",
+      "requires_independent_sources": 2,
+      "note": "At least two specific independent analysis-capable sources. Prefer this over broad_consensus when the third independent voice is missing."
+    },
+    {
+      "id": "meaningful_minority",
+      "requires_independent_sources": 1,
+      "note": "A coherent minority view with identifiable proponents."
+    },
+    {
+      "id": "representative_anecdote",
+      "requires_independent_sources": 1,
+      "note": "Illustrative single-source or sparse sample — never call this fan consensus."
+    },
+    {
+      "id": "contested",
+      "requires_independent_sources": 2,
+      "note": "Specific independent sources clearly disagree."
+    },
+    {
+      "id": "unavailable",
+      "requires_independent_sources": 0,
+      "note": "Gap acknowledged; do not invent consensus."
+    }
+  ],
+  "content_modes": [
+    "reporting",
+    "film_work",
+    "data_work",
+    "opinion",
+    "aggregation",
+    "speculation",
+    "firsthand_quote",
+    "official_record"
+  ]
+}

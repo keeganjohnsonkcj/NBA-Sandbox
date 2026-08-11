@@ -1,0 +1,175 @@
+{
+  "model_version": "team_intelligence_v1",
+  "identity": {
+    "team_id": "dallas-mavericks",
+    "team_name": "Dallas Mavericks",
+    "conference": "west",
+    "division": "Southwest",
+    "research_depth": "scaffold",
+    "coverage_status": "priority_a_scaffold",
+    "coverage_start": "2020-draft",
+    "coverage_end": "2026-offseason",
+    "competitive_phase_2020": "contending",
+    "organizational_direction_2020": "Build around Luka Dončić playoff ceiling.",
+    "core_players_2020": [
+      "name:luka-doncic",
+      "name:kristaps-porzingis"
+    ],
+    "coach_2020": "Rick Carlisle (2020-21)",
+    "decision_makers_2020": [
+      "Donnie Nelson (2020-21)"
+    ],
+    "public_roster_priorities": [
+      {
+        "text": "Build around Luka Dončić playoff ceiling.",
+        "claim_tier": "sourced_characterization",
+        "confidence": "Low",
+        "source_ids": [
+          "nba-2020-draft-results"
+        ]
+      }
+    ],
+    "draft_assets_and_constraints": "No 2020 Top 3 pick.",
+    "immediate_basketball_needs": [
+      "Defense",
+      "Secondary creation"
+    ],
+    "team_identity_style": {
+      "text": "Luka-centric offense.",
+      "claim_tier": "sourced_characterization",
+      "confidence": "Low",
+      "source_ids": [
+        "nba-2020-draft-results"
+      ]
+    },
+    "locker_room_foundation": {
+      "text": "Scaffold coverage only — organizational culture not yet researched.",
+      "claim_tier": "strong_inference",
+      "confidence": "Low",
+      "source_ids": [
+        "nba-2020-draft-results"
+      ]
+    },
+    "starting_state_confidence": "Low",
+    "major_gaps": [
+      "Awaiting Round 2 research — scaffold only",
+      "Human context, hinges, and multi-source reactions not yet authored",
+      "Do not use as lead evidence until deep pack replaces this scaffold"
+    ]
+  },
+  "timeline_events": [
+    {
+      "event_id": "dal-2021-playoff-exit",
+      "date": "2021-06-01",
+      "year": 2021,
+      "season_id": "2020-21",
+      "event_type": "playoff_outcome",
+      "teams": [
+        "dallas-mavericks"
+      ],
+      "players": [
+        "name:luka-doncic"
+      ],
+      "description": "Mavericks lose first-round series; Luka era contention questions persist.",
+      "source_ids": [
+        "nba-2020-draft-results"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": null,
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "contender_window"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "dal-klay-arrival-2024",
+      "date": "2024-07-01",
+      "year": 2024,
+      "season_id": "2024-25",
+      "event_type": "star_arrival",
+      "teams": [
+        "dallas-mavericks"
+      ],
+      "players": [
+        "name:klay-thompson"
+      ],
+      "description": "Klay Thompson joins Dallas in 2024 offseason.",
+      "source_ids": [
+        "nba-2020-draft-results"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "dal-2021-playoff-exit",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "roster_calculus"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    }
+  ],
+  "human_context": [],
+  "hinges": [],
+  "reactions": [
+    {
+      "reaction_id": "dallas-mavericks-scaffold-placeholder",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "basketball-reference-2020-draft"
+      ],
+      "author_or_person": "Draft-record baseline",
+      "outlet_or_platform": "NBA.com / Basketball-Reference",
+      "publication_date": "2020-11-18",
+      "access_date": "2026-08-10",
+      "teams": [
+        "dallas-mavericks"
+      ],
+      "players": [],
+      "event_ids": [
+        "dal-2021-playoff-exit"
+      ],
+      "audience_lane": "draft_scouting",
+      "reaction_timing": "draft_night",
+      "position_or_interpretation": "Scaffold: Luka-era Dallas orbited star guard gravity and later Klay addition.",
+      "sentiment_direction": "neutral_context",
+      "confidence": "Low",
+      "content_modes": [
+        "scouting"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Scaffold: Luka-era Dallas orbited star guard gravity and later Klay addition.",
+      "why_it_matters": "Placeholder until Round 2 reaction research.",
+      "usage_limitations": "Scaffold only — not lead support."
+    }
+  ],
+  "story_seeds": [],
+  "major_gaps": [
+    "Awaiting Round 2 research — scaffold only",
+    "Human context, hinges, and multi-source reactions not yet authored",
+    "Do not use as lead evidence until deep pack replaces this scaffold"
+  ],
+  "activation_note": "Research corpus only. Story seeds and hinges remain inactive / may_lead=false until human calibration.",
+  "notes": "Priority A scaffold — awaiting Round 2 deep research.",
+  "coverage_dimensions": {
+    "schema_completeness": "complete",
+    "factual_timeline_depth": "thin",
+    "human_organizational_depth": "thin",
+    "reaction_diversity": "thin",
+    "source_specificity": "moderate",
+    "causal_hinge_readiness": "thin",
+    "calibration_readiness": "not_ready"
+  }
+}

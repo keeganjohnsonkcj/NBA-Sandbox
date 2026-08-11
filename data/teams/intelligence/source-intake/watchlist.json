@@ -1,0 +1,6 @@
+{
+  "model_version": "team_intelligence_source_intake_v1",
+  "description": "Keegan-supplied source watchlist. Sparse by design until intake arrives. Rows are authoring aids — not runtime dependencies.",
+  "accessed_date": "2026-08-10",
+  "rows": []
+}

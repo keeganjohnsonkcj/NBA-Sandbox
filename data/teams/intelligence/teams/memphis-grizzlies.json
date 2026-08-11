@@ -1,0 +1,666 @@
+{
+  "model_version": "team_intelligence_v1",
+  "identity": {
+    "team_id": "memphis-grizzlies",
+    "team_name": "Memphis Grizzlies",
+    "conference": "west",
+    "division": "Southwest",
+    "research_depth": "deep",
+    "coverage_status": "priority_a_round1",
+    "coverage_start": "2020-draft",
+    "coverage_end": "2026-offseason",
+    "competitive_phase_2020": "rising",
+    "organizational_direction_2020": "Add shooting/secondary creation to a young defense-first core.",
+    "core_players_2020": [
+      "name:ja-morant",
+      "name:jaren-jackson-jr"
+    ],
+    "coach_2020": "Taylor Jenkins",
+    "decision_makers_2020": [
+      "Zach Kleiman"
+    ],
+    "public_roster_priorities": [
+      {
+        "text": "Spacing and secondary creation beside Ja / JJJ.",
+        "claim_tier": "sourced_characterization",
+        "confidence": "Medium",
+        "source_ids": [
+          "nba-bane-most-improved",
+          "nba-2020-draft-results"
+        ]
+      }
+    ],
+    "draft_assets_and_constraints": "Receives Bane via 2020 draft-night routing with Boston.",
+    "immediate_basketball_needs": [
+      "Shooting",
+      "Secondary creation",
+      "Wing scoring"
+    ],
+    "team_identity_style": {
+      "text": "Young, fast, physical, defense-first rising core.",
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "source_ids": [
+        "nba-bane-growth-grizzlies-co-star",
+        "nba-2022-west-semifinal-2"
+      ]
+    },
+    "locker_room_foundation": {
+      "text": "Ja-centered energy; Bane later becomes low-maintenance co-star presence.",
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "source_ids": [
+        "nba-bane-growth-grizzlies-co-star",
+        "nba-bane-most-improved"
+      ]
+    },
+    "starting_state_confidence": "Medium",
+    "major_gaps": [
+      "Post-Bane trade (if modeled later) needs separate dated nodes"
+    ]
+  },
+  "timeline_events": [
+    {
+      "event_id": "mem-bane-routing-2020",
+      "date": "2020-11-18",
+      "year": 2020,
+      "season_id": "2020-21",
+      "event_type": "draft_night_routing",
+      "teams": [
+        "memphis-grizzlies",
+        "boston-celtics"
+      ],
+      "players": [
+        "desmond-bane"
+      ],
+      "description": "Bane reaches Memphis via the historical late-first draft-night path.",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "basketball-reference-2020-draft"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": null,
+      "downstream_event_ids": [
+        "mem-bane-mip-role",
+        "mem-2022-wcsf-bane"
+      ],
+      "impact_domains": [
+        "draft_path"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "mem-ja-rise-2021",
+      "date": "2021-05-01",
+      "year": 2021,
+      "season_id": "2020-21",
+      "event_type": "organizational_identity",
+      "teams": [
+        "memphis-grizzlies"
+      ],
+      "players": [
+        "name:ja-morant"
+      ],
+      "description": "Ja Morant establishes himself as Memphis franchise engine in sophomore season.",
+      "source_ids": [
+        "ti-memphis-ja-morant-rise",
+        "ti-grizzlies-2022-playoff-run"
+      ],
+      "claim_tier": "sourced_characterization",
+      "certainty": "strong_inference",
+      "required_prior_event_id": "mem-bane-routing-2020",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "organizational_identity"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false
+    },
+    {
+      "event_id": "mem-bane-mip-role",
+      "date": "2022-01-15",
+      "year": 2022,
+      "season_id": "2021-22",
+      "event_type": "player_development",
+      "teams": [
+        "memphis-grizzlies"
+      ],
+      "players": [
+        "desmond-bane"
+      ],
+      "description": "Bane develops into a most-improved shooting/secondary-creation co-star.",
+      "source_ids": [
+        "nba-bane-most-improved",
+        "nba-bane-growth-grizzlies-co-star"
+      ],
+      "claim_tier": "sourced_characterization",
+      "certainty": "strong_inference",
+      "required_prior_event_id": "mem-bane-routing-2020",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "shooting",
+        "secondary_creation",
+        "team_culture"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false
+    },
+    {
+      "event_id": "mem-2022-wcsf-bane",
+      "date": "2022-05-01",
+      "year": 2022,
+      "season_id": "2021-22",
+      "event_type": "playoff_series",
+      "teams": [
+        "memphis-grizzlies",
+        "golden-state-warriors"
+      ],
+      "players": [
+        "desmond-bane"
+      ],
+      "description": "Bane is a material participant in the 2022 West semifinal vs Golden State.",
+      "source_ids": [
+        "nba-2022-west-semifinal-2",
+        "nba-grizzlies-warriors-game5-takeaways-2022",
+        "nba-bane-growth-grizzlies-co-star"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "mem-bane-mip-role",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "rivalry",
+        "contender_window"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "mem-playoffs-2022",
+      "date": "2022-04-28",
+      "year": 2022,
+      "season_id": "2021-22",
+      "event_type": "playoff_outcome",
+      "teams": [
+        "memphis-grizzlies"
+      ],
+      "players": [
+        "name:ja-morant",
+        "desmond-bane"
+      ],
+      "description": "Grizzlies advance to 2022 West semifinals.",
+      "source_ids": [
+        "ti-grizzlies-2022-playoff-run",
+        "nba-2022-west-semifinal-2"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "mem-bane-mip-role",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "contender_window"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "mem-bane-all-star-push-2023",
+      "date": "2023-01-15",
+      "year": 2023,
+      "season_id": "2022-23",
+      "event_type": "player_development",
+      "teams": [
+        "memphis-grizzlies"
+      ],
+      "players": [
+        "desmond-bane"
+      ],
+      "description": "Bane enters All-Star conversation as Memphis co-star.",
+      "source_ids": [
+        "ti-bane-analyst-allstar",
+        "nba-bane-most-improved"
+      ],
+      "claim_tier": "sourced_characterization",
+      "certainty": "strong_inference",
+      "required_prior_event_id": "mem-2022-wcsf-bane",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "secondary_creation"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_support_only",
+      "may_lead": false
+    }
+  ],
+  "human_context": [
+    {
+      "context_id": "mem-bane-costar-presence",
+      "subject": "desmond-bane",
+      "start_season": "2021-22",
+      "end_season": "2023-24",
+      "impact_domains": [
+        "team_culture",
+        "secondary_creation"
+      ],
+      "source_said": "Bane framed as low-maintenance co-star growth beside Memphis young core.",
+      "multi_source_agreement": "Shooting leap + secondary creation are the agreed value.",
+      "brain_inference": "Removing Bane changes both Memphis spacing and the rivalry personality vs GSW.",
+      "editorial_projection": "",
+      "cannot_safely_conclude": "Cannot declare alternate series winners.",
+      "source_ids": [
+        "nba-bane-most-improved",
+        "nba-bane-growth-grizzlies-co-star",
+        "nba-2022-west-semifinal-2"
+      ],
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "universal_trait": false
+    },
+    {
+      "context_id": "mem-ja-bane-duo",
+      "subject": "memphis-grizzlies",
+      "start_season": "2021-22",
+      "end_season": "2023-24",
+      "impact_domains": [
+        "organizational_identity",
+        "team_culture"
+      ],
+      "source_said": "Coverage pairs Ja's star energy with Bane's professional co-star growth.",
+      "multi_source_agreement": "National features treat duo as defining Memphis personality.",
+      "brain_inference": "Top 3 Bane removal leaves Ja-centric core without historical spacing partner.",
+      "editorial_projection": "",
+      "cannot_safely_conclude": "Cannot claim duo guarantees series wins vs GSW.",
+      "source_ids": [
+        "ti-memphis-ja-morant-rise",
+        "nba-bane-growth-grizzlies-co-star",
+        "ti-bane-cbs-prepped"
+      ],
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "universal_trait": false
+    },
+    {
+      "context_id": "mem-scouting-steal",
+      "subject": "desmond-bane",
+      "start_season": "2020-21",
+      "end_season": "2021-22",
+      "impact_domains": [
+        "draft_path",
+        "player_development"
+      ],
+      "source_said": "Late-first Bane remembered as draft-night routing win for Memphis.",
+      "multi_source_agreement": "Hindsight treats Bane as process parable for Memphis FO.",
+      "brain_inference": "Bane Top 3 pull erases late-first steal narrative and 2022 rivalry conditions.",
+      "editorial_projection": "",
+      "cannot_safely_conclude": "Cannot claim steal was inevitable.",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "ti-bane-analyst-allstar",
+        "ti-bane-sportingnews-space"
+      ],
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "universal_trait": false
+    }
+  ],
+  "hinges": [
+    {
+      "hinge_id": "mem-bane-rivalry-hinge",
+      "required_prior_facts": [
+        "Bane available for Memphis draft-night path"
+      ],
+      "causal_nodes": [
+        {
+          "event_id": "mem-bane-routing-2020",
+          "role": "trigger"
+        },
+        {
+          "event_id": "mem-bane-mip-role",
+          "role": "development"
+        },
+        {
+          "event_id": "mem-2022-wcsf-bane",
+          "role": "rivalry"
+        }
+      ],
+      "broken_path": "Bane Top 3 pull erases Memphis spacing co-star and 2022 rivalry participation form.",
+      "teams_reached": [
+        "memphis-grizzlies",
+        "golden-state-warriors",
+        "boston-celtics"
+      ],
+      "players_reached": [
+        "desmond-bane"
+      ],
+      "immediate_team_impact": "Spacing/secondary creation hole beside Ja/JJJ.",
+      "league_impact": "Warriors–Grizzlies rivalry conditions change.",
+      "long_range_consequence": "Rising-Grizzlies personality loses a defining wing threat.",
+      "human_organizational_consequence": "Quiet co-star glue/professionalism path never arrives.",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "nba-bane-most-improved",
+        "nba-bane-growth-grizzlies-co-star",
+        "nba-2022-west-semifinal-2",
+        "nba-grizzlies-warriors-game5-takeaways-2022"
+      ],
+      "terminal_claim_tier": "strong_inference",
+      "confidence": "Medium",
+      "cannot_safely_conclude": "No alternate series winner; no invented Bane destination beyond Top 3.",
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false
+    },
+    {
+      "hinge_id": "mem-bane-development-hinge",
+      "required_prior_facts": [
+        "Bane routed to Memphis 2020"
+      ],
+      "causal_nodes": [
+        {
+          "event_id": "mem-bane-routing-2020",
+          "role": "trigger"
+        },
+        {
+          "event_id": "mem-bane-mip-role",
+          "role": "development"
+        }
+      ],
+      "broken_path": "Without Memphis Bane path, co-star development arc and spacing identity never forms.",
+      "teams_reached": [
+        "memphis-grizzlies"
+      ],
+      "players_reached": [
+        "desmond-bane",
+        "name:ja-morant"
+      ],
+      "immediate_team_impact": "Ja-led core lacks historical secondary creator.",
+      "league_impact": "West young contender template shifts.",
+      "long_range_consequence": "2022 playoff personality differs.",
+      "human_organizational_consequence": "Culture of low-maintenance co-star professionalism missing.",
+      "source_ids": [
+        "nba-bane-most-improved",
+        "nba-bane-growth-grizzlies-co-star",
+        "ti-bane-analyst-allstar"
+      ],
+      "terminal_claim_tier": "strong_inference",
+      "confidence": "Medium",
+      "cannot_safely_conclude": "No invented shooting replacement.",
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false
+    }
+  ],
+  "reactions": [
+    {
+      "reaction_id": "mem-bane-draft-scouting",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "basketball-reference-2020-draft"
+      ],
+      "author_or_person": "Draft record",
+      "outlet_or_platform": "NBA.com / Basketball-Reference",
+      "publication_date": "2020-11-18",
+      "access_date": "2026-08-10",
+      "teams": [
+        "memphis-grizzlies"
+      ],
+      "players": [
+        "desmond-bane"
+      ],
+      "event_ids": [
+        "mem-bane-routing-2020"
+      ],
+      "audience_lane": "draft_scouting",
+      "reaction_timing": "draft_night",
+      "position_or_interpretation": "Late-first routing landed Memphis a win-now shooting profile.",
+      "sentiment_direction": "positive",
+      "confidence": "Medium",
+      "content_modes": [
+        "scouting"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Draft-night record for Bane-to-Memphis path.",
+      "why_it_matters": "Scouting lane anchor for Bane hinge.",
+      "usage_limitations": "Routing fact; not multi-scout consensus."
+    },
+    {
+      "reaction_id": "mem-bane-team-firsthand",
+      "source_ids": [
+        "nba-bane-growth-grizzlies-co-star",
+        "nba-bane-most-improved"
+      ],
+      "author_or_person": "NBA.com feature framing",
+      "outlet_or_platform": "NBA.com",
+      "publication_date": "2023-01-15",
+      "access_date": "2026-08-10",
+      "teams": [
+        "memphis-grizzlies"
+      ],
+      "players": [
+        "desmond-bane"
+      ],
+      "event_ids": [
+        "mem-bane-mip-role"
+      ],
+      "audience_lane": "player_or_coach_firsthand",
+      "reaction_timing": "one_season_reassessment",
+      "position_or_interpretation": "Team/feature coverage frames Bane as co-star growth beside Ja.",
+      "sentiment_direction": "affirming",
+      "confidence": "Medium",
+      "content_modes": [
+        "reporting"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Official/feature channel co-star characterization for Bane.",
+      "why_it_matters": "Firsthand/team lane for deep pack.",
+      "usage_limitations": "Team-adjacent feature; not direct player quote archive."
+    },
+    {
+      "reaction_id": "mem-bane-film-analysis",
+      "source_ids": [
+        "ti-bane-sportingnews-space",
+        "ti-bane-analyst-allstar"
+      ],
+      "author_or_person": "Sporting News / The Analyst",
+      "outlet_or_platform": "Sporting News / The Analyst",
+      "publication_date": "2022-03-15",
+      "access_date": "2026-08-10",
+      "teams": [
+        "memphis-grizzlies"
+      ],
+      "players": [
+        "desmond-bane"
+      ],
+      "event_ids": [
+        "mem-bane-mip-role"
+      ],
+      "audience_lane": "film_analytics_analysis",
+      "reaction_timing": "one_season_reassessment",
+      "position_or_interpretation": "Bane's shot creation and spacing grade as co-star skill.",
+      "sentiment_direction": "affirming",
+      "confidence": "Medium",
+      "content_modes": [
+        "film_work",
+        "opinion"
+      ],
+      "consensus_label": "multi_source_agreement",
+      "paraphrase": "Film/analytics desks highlight Bane's off-dribble value beyond spot-up role.",
+      "why_it_matters": "Analytics lane for co-star characterization.",
+      "usage_limitations": "Analytics praise ≠ universal consensus."
+    },
+    {
+      "reaction_id": "mem-bane-steal-hindsight",
+      "source_ids": [
+        "nba-bane-most-improved",
+        "nba-bane-growth-grizzlies-co-star",
+        "ti-bane-cbs-prepped"
+      ],
+      "author_or_person": "Retrospective draft analysts",
+      "outlet_or_platform": "NBA.com / CBS Sports",
+      "publication_date": "2022-06-01",
+      "access_date": "2026-08-10",
+      "teams": [
+        "memphis-grizzlies"
+      ],
+      "players": [
+        "desmond-bane"
+      ],
+      "event_ids": [
+        "mem-bane-mip-role"
+      ],
+      "audience_lane": "hindsight_retrospective",
+      "reaction_timing": "multi_year_hindsight",
+      "position_or_interpretation": "Late-first steal that changed how wings were valued.",
+      "sentiment_direction": "vindicated",
+      "confidence": "Medium",
+      "content_modes": [
+        "retrospective",
+        "film_work"
+      ],
+      "consensus_label": "multi_source_agreement",
+      "paraphrase": "Hindsight treats Bane as a scouting-process parable, not a trivia wing.",
+      "why_it_matters": "Supports late-pick valuation and quiet-role-player patterns.",
+      "usage_limitations": "Steal narrative can inflate inevitability."
+    },
+    {
+      "reaction_id": "mem-wcsf-contemporary",
+      "source_ids": [
+        "nba-2022-west-semifinal-2",
+        "nba-grizzlies-warriors-game5-takeaways-2022"
+      ],
+      "author_or_person": "NBA.com playoff desks",
+      "outlet_or_platform": "NBA.com",
+      "publication_date": "2022-05-12",
+      "access_date": "2026-08-10",
+      "teams": [
+        "memphis-grizzlies",
+        "golden-state-warriors"
+      ],
+      "players": [
+        "desmond-bane"
+      ],
+      "event_ids": [
+        "mem-2022-wcsf-bane"
+      ],
+      "audience_lane": "national_analysis",
+      "reaction_timing": "immediate_aftermath",
+      "position_or_interpretation": "Physical Memphis vs veteran Golden State becomes West semifinal storyline.",
+      "sentiment_direction": "intense",
+      "confidence": "Medium",
+      "content_modes": [
+        "reporting",
+        "opinion"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Series framed as clash of rising defense-first Memphis and championship Golden State.",
+      "why_it_matters": "Rivalry conditions for counterfactual Bane removal.",
+      "usage_limitations": "Series narrative ≠ outcome prediction."
+    },
+    {
+      "reaction_id": "mem-bane-cbs-prepped",
+      "source_ids": [
+        "ti-bane-cbs-prepped"
+      ],
+      "author_or_person": "CBS Sports",
+      "outlet_or_platform": "CBS Sports",
+      "publication_date": "2022-04-10",
+      "access_date": "2026-08-10",
+      "teams": [
+        "memphis-grizzlies"
+      ],
+      "players": [
+        "desmond-bane"
+      ],
+      "event_ids": [
+        "mem-bane-mip-role"
+      ],
+      "audience_lane": "national_analysis",
+      "reaction_timing": "one_season_reassessment",
+      "position_or_interpretation": "Bane prepared for starring stretches with or without Ja available.",
+      "sentiment_direction": "affirming",
+      "confidence": "Medium",
+      "content_modes": [
+        "reporting",
+        "opinion"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "National piece on Bane's readiness as co-star.",
+      "why_it_matters": "Supports co-star characterization.",
+      "usage_limitations": "Single-outlet feature."
+    }
+  ],
+  "story_seeds": [
+    {
+      "seed_id": "mem-seed-rivalry-conditions",
+      "pattern_id": "rivalry_never_develops_same_conditions",
+      "summary": "Bane removal + GSW upgrade rewrites 2022 rivalry conditions.",
+      "teams": [
+        "memphis-grizzlies",
+        "golden-state-warriors"
+      ],
+      "players": [
+        "desmond-bane"
+      ],
+      "hinge_ids": [
+        "mem-bane-rivalry-hinge"
+      ],
+      "claim_tier": "strong_inference",
+      "status": "inactive",
+      "may_lead": false,
+      "recommended_status": "supporting_only",
+      "evidence_readiness": "high_already_live_in_v2",
+      "cover_worthiness": "already_gold_c_adjacent"
+    },
+    {
+      "seed_id": "mem-seed-co-star-path",
+      "pattern_id": "homegrown_identity_disappears",
+      "summary": "Bane Top 3 pull erases Memphis co-star development path.",
+      "teams": [
+        "memphis-grizzlies"
+      ],
+      "players": [
+        "desmond-bane"
+      ],
+      "hinge_ids": [
+        "mem-bane-development-hinge"
+      ],
+      "claim_tier": "strong_inference",
+      "status": "inactive",
+      "may_lead": false,
+      "recommended_status": "needs_exact_sourcing",
+      "evidence_readiness": "medium",
+      "cover_worthiness": "supporting"
+    }
+  ],
+  "major_gaps": [
+    "Post-Bane trade (if modeled later) needs separate dated nodes"
+  ],
+  "activation_note": "Research corpus only. Story seeds and hinges remain inactive / may_lead=false until human calibration.",
+  "notes": "",
+  "coverage_dimensions": {
+    "schema_completeness": "complete",
+    "factual_timeline_depth": "substantial",
+    "human_organizational_depth": "moderate",
+    "reaction_diversity": "substantial",
+    "source_specificity": "substantial",
+    "causal_hinge_readiness": "substantial",
+    "calibration_readiness": "ready_with_gaps"
+  }
+}

@@ -217,18 +217,16 @@ class GoldCBaneRivalryTest(unittest.TestCase):
             == "editorial-chain:bane-warriors-grizzlies-rivalry-personality"
         ]
         self.assertEqual(len(rivalry), 1)
+        # Calibration: GSW bridge repair owns the cover; rivalry is Supporting.
         lead = story["lead"]
         self.assertEqual(
             lead.get("candidate_id"),
-            "editorial-chain:bane-warriors-grizzlies-rivalry-personality",
+            "editorial-chain:gsw-bane-two-era-bridge",
         )
         blob = f"{lead.get('headline')} {lead.get('summary')}".lower()
-        self.assertIn("rival", blob)
-        self.assertTrue("memphis" in blob or "grizzlies" in blob)
-        self.assertTrue(
-            "west" in blob or "contender" in blob or "golden state" in blob,
-            msg=blob,
-        )
+        self.assertTrue("bane" in blob or "golden state" in blob or "wiseman" in blob)
+        self.assertTrue("memphis" in blob or "grizzlies" in blob or "bridge" in blob)
+        self.assertFalse(rivalry[0].get("lead_eligible", True))
 
 
 class GoldDComplementaryTest(unittest.TestCase):
@@ -257,6 +255,11 @@ class GoldDComplementaryTest(unittest.TestCase):
         self.assertIn("editorial_projection", tiers)
         self.assertNotIn("contract", blob)
         self.assertEqual(fallout.get("headline"), hero.get("declaration"))
+        # Avdija Portland afterlife remains research-gated (may not lead yet).
+        self.assertNotEqual(
+            lead.get("candidate_id"),
+            "editorial-chain:avdija-washington-portland-afterlife",
+        )
 
 
 class GoldEBaselineTest(unittest.TestCase):
@@ -362,7 +365,12 @@ class BaneEvidenceTest(unittest.TestCase):
             "nba-grizzlies-warriors-game5-takeaways-2022",
         }
         self.assertTrue(required.issubset(registry))
-        chain = pack.editorial_event_chains_by_player["desmond-bane"][0]
+        chains = pack.editorial_event_chains_by_player["desmond-bane"]
+        chain = next(
+            c
+            for c in chains
+            if c.get("chain_id") == "bane-warriors-grizzlies-rivalry-personality"
+        )
         all_ids = {
             sid
             for node in chain.get("nodes") or []

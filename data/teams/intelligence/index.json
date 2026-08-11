@@ -1,0 +1,589 @@
+{
+  "model_version": "team_intelligence_index_v1",
+  "description": "Coverage index for the 2020→2026 Team Intelligence Pack. Deep = Priority A research; skeleton = Priority B league context. Story seeds remain inactive until human calibration.",
+  "coverage_start": "2020-draft",
+  "coverage_end": "2026-offseason",
+  "priority_a_round1_count": 7,
+  "priority_a_scaffold_count": 12,
+  "priority_b_count": 11,
+  "teams": [
+    {
+      "team_id": "atlanta-hawks",
+      "team_name": "Atlanta Hawks",
+      "conference": "east",
+      "division": "Southeast",
+      "research_depth": "scaffold",
+      "coverage_status": "priority_a_scaffold",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 2,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Awaiting Round 2 research — scaffold only",
+        "Human context, hinges, and multi-source reactions not yet authored",
+        "Do not use as lead evidence until deep pack replaces this scaffold"
+      ],
+      "path": "teams/atlanta-hawks.json"
+    },
+    {
+      "team_id": "boston-celtics",
+      "team_name": "Boston Celtics",
+      "conference": "east",
+      "division": "Atlantic",
+      "research_depth": "scaffold",
+      "coverage_status": "priority_a_scaffold",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 2,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Awaiting Round 2 research — scaffold only",
+        "Human context, hinges, and multi-source reactions not yet authored",
+        "Do not use as lead evidence until deep pack replaces this scaffold"
+      ],
+      "path": "teams/boston-celtics.json"
+    },
+    {
+      "team_id": "brooklyn-nets",
+      "team_name": "Brooklyn Nets",
+      "conference": "east",
+      "division": "Atlantic",
+      "research_depth": "skeleton",
+      "coverage_status": "priority_b_league_context",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 2,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Deep chemistry/reporting archive not yet ingested",
+        "Fan-community reaction sampling unavailable",
+        "No hinges authored pending Priority A completion"
+      ],
+      "path": "teams/brooklyn-nets.json"
+    },
+    {
+      "team_id": "charlotte-hornets",
+      "team_name": "Charlotte Hornets",
+      "conference": "east",
+      "division": "Southeast",
+      "research_depth": "deep",
+      "coverage_status": "priority_a_round1",
+      "starting_state_confidence": "Medium",
+      "timeline_event_count": 6,
+      "human_context_count": 2,
+      "reaction_count": 5,
+      "hinge_count": 2,
+      "story_seed_count": 2,
+      "major_gaps": [
+        "Availability/injury narrative needs tighter medical-sourced limits"
+      ],
+      "path": "teams/charlotte-hornets.json"
+    },
+    {
+      "team_id": "chicago-bulls",
+      "team_name": "Chicago Bulls",
+      "conference": "east",
+      "division": "Central",
+      "research_depth": "scaffold",
+      "coverage_status": "priority_a_scaffold",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 2,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Awaiting Round 2 research — scaffold only",
+        "Human context, hinges, and multi-source reactions not yet authored",
+        "Do not use as lead evidence until deep pack replaces this scaffold"
+      ],
+      "path": "teams/chicago-bulls.json"
+    },
+    {
+      "team_id": "cleveland-cavaliers",
+      "team_name": "Cleveland Cavaliers",
+      "conference": "east",
+      "division": "Central",
+      "research_depth": "scaffold",
+      "coverage_status": "priority_a_scaffold",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 1,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Awaiting Round 2 research — scaffold only",
+        "Human context, hinges, and multi-source reactions not yet authored",
+        "Do not use as lead evidence until deep pack replaces this scaffold"
+      ],
+      "path": "teams/cleveland-cavaliers.json"
+    },
+    {
+      "team_id": "detroit-pistons",
+      "team_name": "Detroit Pistons",
+      "conference": "east",
+      "division": "Central",
+      "research_depth": "scaffold",
+      "coverage_status": "priority_a_scaffold",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 1,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Awaiting Round 2 research — scaffold only",
+        "Human context, hinges, and multi-source reactions not yet authored",
+        "Do not use as lead evidence until deep pack replaces this scaffold"
+      ],
+      "path": "teams/detroit-pistons.json"
+    },
+    {
+      "team_id": "indiana-pacers",
+      "team_name": "Indiana Pacers",
+      "conference": "east",
+      "division": "Central",
+      "research_depth": "deep",
+      "coverage_status": "priority_a_round1",
+      "starting_state_confidence": "Medium",
+      "timeline_event_count": 6,
+      "human_context_count": 2,
+      "reaction_count": 6,
+      "hinge_count": 2,
+      "story_seed_count": 2,
+      "major_gaps": [
+        "Post-trade Carlisle culture local sourcing can be deepened"
+      ],
+      "path": "teams/indiana-pacers.json"
+    },
+    {
+      "team_id": "miami-heat",
+      "team_name": "Miami Heat",
+      "conference": "east",
+      "division": "Southeast",
+      "research_depth": "skeleton",
+      "coverage_status": "priority_b_league_context",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 2,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Butler departure/2020s endgame not fully dated in-pack",
+        "Local beat depth pending intake"
+      ],
+      "path": "teams/miami-heat.json"
+    },
+    {
+      "team_id": "milwaukee-bucks",
+      "team_name": "Milwaukee Bucks",
+      "conference": "east",
+      "division": "Central",
+      "research_depth": "skeleton",
+      "coverage_status": "priority_b_league_context",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 2,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Post-Dame fitness/chemistry reporting not ingested",
+        "No causal hinges authored yet"
+      ],
+      "path": "teams/milwaukee-bucks.json"
+    },
+    {
+      "team_id": "new-york-knicks",
+      "team_name": "New York Knicks",
+      "conference": "east",
+      "division": "Atlantic",
+      "research_depth": "scaffold",
+      "coverage_status": "priority_a_scaffold",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 1,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Awaiting Round 2 research — scaffold only",
+        "Human context, hinges, and multi-source reactions not yet authored",
+        "Do not use as lead evidence until deep pack replaces this scaffold"
+      ],
+      "path": "teams/new-york-knicks.json"
+    },
+    {
+      "team_id": "orlando-magic",
+      "team_name": "Orlando Magic",
+      "conference": "east",
+      "division": "Southeast",
+      "research_depth": "scaffold",
+      "coverage_status": "priority_a_scaffold",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 1,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Awaiting Round 2 research — scaffold only",
+        "Human context, hinges, and multi-source reactions not yet authored",
+        "Do not use as lead evidence until deep pack replaces this scaffold"
+      ],
+      "path": "teams/orlando-magic.json"
+    },
+    {
+      "team_id": "philadelphia-76ers",
+      "team_name": "Philadelphia 76ers",
+      "conference": "east",
+      "division": "Atlantic",
+      "research_depth": "deep",
+      "coverage_status": "priority_a_round1",
+      "starting_state_confidence": "High",
+      "timeline_event_count": 6,
+      "human_context_count": 3,
+      "reaction_count": 4,
+      "hinge_count": 2,
+      "story_seed_count": 2,
+      "major_gaps": [
+        "Morey/Brown negotiation texture still mostly national",
+        "Philly fan reaction diversity incomplete"
+      ],
+      "path": "teams/philadelphia-76ers.json"
+    },
+    {
+      "team_id": "toronto-raptors",
+      "team_name": "Toronto Raptors",
+      "conference": "east",
+      "division": "Atlantic",
+      "research_depth": "skeleton",
+      "coverage_status": "priority_b_league_context",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 2,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Canada local beat depth pending",
+        "Fan reaction corpus unavailable"
+      ],
+      "path": "teams/toronto-raptors.json"
+    },
+    {
+      "team_id": "washington-wizards",
+      "team_name": "Washington Wizards",
+      "conference": "east",
+      "division": "Southeast",
+      "research_depth": "scaffold",
+      "coverage_status": "priority_a_scaffold",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 1,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Awaiting Round 2 research — scaffold only",
+        "Human context, hinges, and multi-source reactions not yet authored",
+        "Do not use as lead evidence until deep pack replaces this scaffold"
+      ],
+      "path": "teams/washington-wizards.json"
+    },
+    {
+      "team_id": "dallas-mavericks",
+      "team_name": "Dallas Mavericks",
+      "conference": "west",
+      "division": "Southwest",
+      "research_depth": "scaffold",
+      "coverage_status": "priority_a_scaffold",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 2,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Awaiting Round 2 research — scaffold only",
+        "Human context, hinges, and multi-source reactions not yet authored",
+        "Do not use as lead evidence until deep pack replaces this scaffold"
+      ],
+      "path": "teams/dallas-mavericks.json"
+    },
+    {
+      "team_id": "denver-nuggets",
+      "team_name": "Denver Nuggets",
+      "conference": "west",
+      "division": "Northwest",
+      "research_depth": "skeleton",
+      "coverage_status": "priority_b_league_context",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 1,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Post-title aging curve reporting thin in-pack",
+        "No hinges yet"
+      ],
+      "path": "teams/denver-nuggets.json"
+    },
+    {
+      "team_id": "golden-state-warriors",
+      "team_name": "Golden State Warriors",
+      "conference": "west",
+      "division": "Pacific",
+      "research_depth": "deep",
+      "coverage_status": "priority_a_round1",
+      "starting_state_confidence": "Medium",
+      "timeline_event_count": 6,
+      "human_context_count": 2,
+      "reaction_count": 5,
+      "hinge_count": 2,
+      "story_seed_count": 2,
+      "major_gaps": [
+        "Myers departure causal weight remains intentionally low-confidence",
+        "Rescue-chain local beat depth still thin"
+      ],
+      "path": "teams/golden-state-warriors.json"
+    },
+    {
+      "team_id": "houston-rockets",
+      "team_name": "Houston Rockets",
+      "conference": "west",
+      "division": "Southwest",
+      "research_depth": "skeleton",
+      "coverage_status": "priority_b_league_context",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 1,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Full young-core timeline not authored",
+        "Local culture reporting pending"
+      ],
+      "path": "teams/houston-rockets.json"
+    },
+    {
+      "team_id": "la-clippers",
+      "team_name": "LA Clippers",
+      "conference": "west",
+      "division": "Pacific",
+      "research_depth": "skeleton",
+      "coverage_status": "priority_b_league_context",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 1,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "PG departure / Kawhi late-window details pending deeper nodes"
+      ],
+      "path": "teams/la-clippers.json"
+    },
+    {
+      "team_id": "los-angeles-lakers",
+      "team_name": "Los Angeles Lakers",
+      "conference": "west",
+      "division": "Pacific",
+      "research_depth": "scaffold",
+      "coverage_status": "priority_a_scaffold",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 2,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Awaiting Round 2 research — scaffold only",
+        "Human context, hinges, and multi-source reactions not yet authored",
+        "Do not use as lead evidence until deep pack replaces this scaffold"
+      ],
+      "path": "teams/los-angeles-lakers.json"
+    },
+    {
+      "team_id": "memphis-grizzlies",
+      "team_name": "Memphis Grizzlies",
+      "conference": "west",
+      "division": "Southwest",
+      "research_depth": "deep",
+      "coverage_status": "priority_a_round1",
+      "starting_state_confidence": "Medium",
+      "timeline_event_count": 6,
+      "human_context_count": 3,
+      "reaction_count": 6,
+      "hinge_count": 2,
+      "story_seed_count": 2,
+      "major_gaps": [
+        "Post-Bane trade (if modeled later) needs separate dated nodes"
+      ],
+      "path": "teams/memphis-grizzlies.json"
+    },
+    {
+      "team_id": "minnesota-timberwolves",
+      "team_name": "Minnesota Timberwolves",
+      "conference": "west",
+      "division": "Northwest",
+      "research_depth": "deep",
+      "coverage_status": "priority_a_round1",
+      "starting_state_confidence": "Medium",
+      "timeline_event_count": 6,
+      "human_context_count": 3,
+      "reaction_count": 5,
+      "hinge_count": 2,
+      "story_seed_count": 2,
+      "major_gaps": [
+        "Rosas/Finch front-office tension needs more primary local sourcing",
+        "Fan-community reaction sampling still thin"
+      ],
+      "path": "teams/minnesota-timberwolves.json"
+    },
+    {
+      "team_id": "new-orleans-pelicans",
+      "team_name": "New Orleans Pelicans",
+      "conference": "west",
+      "division": "Southwest",
+      "research_depth": "skeleton",
+      "coverage_status": "priority_b_league_context",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 1,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Later Zion departure/reset nodes not fully authored",
+        "Local beat depth pending"
+      ],
+      "path": "teams/new-orleans-pelicans.json"
+    },
+    {
+      "team_id": "oklahoma-city-thunder",
+      "team_name": "Oklahoma City Thunder",
+      "conference": "west",
+      "division": "Northwest",
+      "research_depth": "skeleton",
+      "coverage_status": "priority_b_league_context",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 2,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Pick-protection encyclopedia not stored",
+        "Deep hinges for copycat effects pending research"
+      ],
+      "path": "teams/oklahoma-city-thunder.json"
+    },
+    {
+      "team_id": "phoenix-suns",
+      "team_name": "Phoenix Suns",
+      "conference": "west",
+      "division": "Pacific",
+      "research_depth": "skeleton",
+      "coverage_status": "priority_b_league_context",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 2,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Beal fit reporting incomplete",
+        "Ownership/FO conflict nuance pending"
+      ],
+      "path": "teams/phoenix-suns.json"
+    },
+    {
+      "team_id": "portland-trail-blazers",
+      "team_name": "Portland Trail Blazers",
+      "conference": "west",
+      "division": "Northwest",
+      "research_depth": "scaffold",
+      "coverage_status": "priority_a_scaffold",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 1,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Awaiting Round 2 research — scaffold only",
+        "Human context, hinges, and multi-source reactions not yet authored",
+        "Do not use as lead evidence until deep pack replaces this scaffold"
+      ],
+      "path": "teams/portland-trail-blazers.json"
+    },
+    {
+      "team_id": "sacramento-kings",
+      "team_name": "Sacramento Kings",
+      "conference": "west",
+      "division": "Pacific",
+      "research_depth": "deep",
+      "coverage_status": "priority_a_round1",
+      "starting_state_confidence": "Medium",
+      "timeline_event_count": 6,
+      "human_context_count": 2,
+      "reaction_count": 5,
+      "hinge_count": 2,
+      "story_seed_count": 2,
+      "major_gaps": [
+        "Local drought-narrative primary sources still thin"
+      ],
+      "path": "teams/sacramento-kings.json"
+    },
+    {
+      "team_id": "san-antonio-spurs",
+      "team_name": "San Antonio Spurs",
+      "conference": "west",
+      "division": "Southwest",
+      "research_depth": "scaffold",
+      "coverage_status": "priority_a_scaffold",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 1,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Awaiting Round 2 research — scaffold only",
+        "Human context, hinges, and multi-source reactions not yet authored",
+        "Do not use as lead evidence until deep pack replaces this scaffold"
+      ],
+      "path": "teams/san-antonio-spurs.json"
+    },
+    {
+      "team_id": "utah-jazz",
+      "team_name": "Utah Jazz",
+      "conference": "west",
+      "division": "Northwest",
+      "research_depth": "skeleton",
+      "coverage_status": "priority_b_league_context",
+      "starting_state_confidence": "Low",
+      "timeline_event_count": 1,
+      "human_context_count": 0,
+      "reaction_count": 1,
+      "hinge_count": 0,
+      "story_seed_count": 0,
+      "major_gaps": [
+        "Full post-Gobert asset tree not stored",
+        "Local rebuild culture pending"
+      ],
+      "path": "teams/utah-jazz.json"
+    }
+  ]
+}

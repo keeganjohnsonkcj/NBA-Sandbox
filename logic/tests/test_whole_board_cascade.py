@@ -236,8 +236,11 @@ class CascadeGoldAndContrastTest(unittest.TestCase):
     def test_haliburton_standalone_still_wins(self) -> None:
         _, _, _, _, story = _story(HALIBURTON_TO_GSW)
         lead = story["lead"]
-        self.assertEqual(lead.get("candidate_class"), "downstream_trade_erased")
-        self.assertIn("sabonis", (lead.get("headline") or "").lower())
+        # Calibration: trade erasure + Indiana identity braid owns over bare ripple.
+        self.assertEqual(lead.get("candidate_class"), "organizational_identity_chain")
+        blob = (lead.get("headline") or "").lower()
+        self.assertIn("sabonis", blob)
+        self.assertTrue("indiana" in blob or "haliburton" in blob)
 
     def test_williams_charlotte_star_loss_still_wins(self) -> None:
         _, _, _, _, story = _story(WILLIAMS_TO_CHA)

@@ -1,0 +1,624 @@
+{
+  "model_version": "team_intelligence_v1",
+  "identity": {
+    "team_id": "golden-state-warriors",
+    "team_name": "Golden State Warriors",
+    "conference": "west",
+    "division": "Pacific",
+    "research_depth": "deep",
+    "coverage_status": "priority_a_round1",
+    "coverage_start": "2020-draft",
+    "coverage_end": "2026-offseason",
+    "competitive_phase_2020": "closing-window",
+    "organizational_direction_2020": "Re-arm a championship core after the injury-wrecked 2019-20 freefall without fully resetting the Curry timeline.",
+    "core_players_2020": [
+      "name:stephen-curry",
+      "name:klay-thompson",
+      "name:draymond-green"
+    ],
+    "coach_2020": "Steve Kerr",
+    "decision_makers_2020": [
+      "Bob Myers",
+      "Joe Lacob"
+    ],
+    "public_roster_priorities": [
+      {
+        "text": "Add a long-horizon big/wing who can age into the next window without seizing Curry's ball.",
+        "claim_tier": "sourced_characterization",
+        "confidence": "Medium",
+        "source_ids": [
+          "nba-warriors-2021-draft-profile",
+          "ti-wiseman-athletic-draft"
+        ]
+      }
+    ],
+    "draft_assets_and_constraints": "Owned 2020 No. 2 overall pick.",
+    "immediate_basketball_needs": [
+      "Future rim protection / finishing",
+      "Two-way size",
+      "Bridge pieces that do not demand Day-1 creation"
+    ],
+    "team_identity_style": {
+      "text": "Motion offense, star gravity, championship standards, limited rookie on-ball runway.",
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "source_ids": [
+        "nba-warriors-roster-history",
+        "nba-warriors-2021-draft-profile"
+      ]
+    },
+    "locker_room_foundation": {
+      "text": "Veteran championship core still defined the culture; rookies fit around it.",
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "source_ids": [
+        "nba-warriors-roster-history",
+        "ti-wiseman-sfchronicle-fit"
+      ]
+    },
+    "starting_state_confidence": "Medium",
+    "major_gaps": [
+      "Myers departure causal weight remains intentionally low-confidence",
+      "Rescue-chain local beat depth still thin"
+    ]
+  },
+  "timeline_events": [
+    {
+      "event_id": "gsw-2020-draft-wiseman-2",
+      "date": "2020-11-18",
+      "year": 2020,
+      "season_id": "2020-21",
+      "event_type": "draft_selection",
+      "teams": [
+        "golden-state-warriors"
+      ],
+      "players": [
+        "james-wiseman"
+      ],
+      "description": "Golden State selects James Wiseman No. 2 overall.",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "basketball-reference-2020-draft"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": null,
+      "downstream_event_ids": [
+        "gsw-wiseman-path-fails",
+        "gsw-2022-title"
+      ],
+      "impact_domains": [
+        "draft_path"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "gsw-wiseman-path-fails",
+      "date": "2023-02-09",
+      "year": 2023,
+      "season_id": "2022-23",
+      "event_type": "roster_outcome",
+      "teams": [
+        "golden-state-warriors",
+        "detroit-pistons"
+      ],
+      "players": [
+        "james-wiseman"
+      ],
+      "description": "Wiseman's Warriors tenure ends without becoming the intended succession big; later moves elsewhere.",
+      "source_ids": [
+        "ti-wiseman-detroit-move",
+        "ti-wiseman-athletic-draft"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "gsw-2020-draft-wiseman-2",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "failed_pick",
+        "team_building"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "gsw-2022-title",
+      "date": "2022-06-16",
+      "year": 2022,
+      "season_id": "2021-22",
+      "event_type": "championship",
+      "teams": [
+        "golden-state-warriors"
+      ],
+      "players": [
+        "name:stephen-curry"
+      ],
+      "description": "Golden State wins the 2022 NBA championship.",
+      "source_ids": [
+        "ti-warriors-2022-championship",
+        "nba-2022-west-semifinal-2"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": null,
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "contender_window",
+        "legacy"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "gsw-klay-leaves-2024",
+      "date": "2024-07-01",
+      "year": 2024,
+      "season_id": "2024-25",
+      "event_type": "star_departure",
+      "teams": [
+        "golden-state-warriors",
+        "dallas-mavericks"
+      ],
+      "players": [
+        "name:klay-thompson"
+      ],
+      "description": "Klay Thompson departs Golden State for Dallas.",
+      "source_ids": [
+        "nba-klay-thompson-dallas-2024",
+        "nba-warriors-roster-history"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": null,
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "closing_window",
+        "roster_calculus"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "gsw-myers-steps-down-2023",
+      "date": "2023-05-30",
+      "year": 2023,
+      "season_id": "2022-23",
+      "event_type": "front_office_change",
+      "teams": [
+        "golden-state-warriors"
+      ],
+      "players": [],
+      "description": "Bob Myers steps down as Warriors GM.",
+      "source_ids": [
+        "nba-bob-myers-step-down"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": null,
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "front_office_direction"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "gsw-2023-playoff-exit",
+      "date": "2023-05-12",
+      "year": 2023,
+      "season_id": "2022-23",
+      "event_type": "playoff_outcome",
+      "teams": [
+        "golden-state-warriors"
+      ],
+      "players": [
+        "name:stephen-curry"
+      ],
+      "description": "Warriors eliminated in 2023 playoffs after title defense season.",
+      "source_ids": [
+        "nba-warriors-roster-history",
+        "nba-bob-myers-step-down"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "gsw-2022-title",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "contender_window"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    }
+  ],
+  "human_context": [
+    {
+      "context_id": "gsw-succession-anxiety",
+      "subject": "golden-state-warriors",
+      "start_season": "2020-21",
+      "end_season": "2025-26",
+      "impact_domains": [
+        "front_office_confidence",
+        "organizational_identity"
+      ],
+      "source_said": "Coverage treats the post-2020 pick as part of whether Golden State can bridge the Curry era rather than reset it.",
+      "multi_source_agreement": "Wiseman is widely remembered as a miss relative to bridge expectations.",
+      "brain_inference": "A material Top 3 upgrade at No. 2 changes succession calculus and later roster desperation without proving exact replacements.",
+      "editorial_projection": "Maxey or Bane at No. 2 could become a bridge narrative rather than a dead end.",
+      "cannot_safely_conclude": "Cannot claim Myers stays, Klay stays, or another title as fact.",
+      "source_ids": [
+        "ti-wiseman-detroit-move",
+        "nba-warriors-2021-draft-profile",
+        "nba-klay-thompson-dallas-2024",
+        "nba-bob-myers-step-down"
+      ],
+      "claim_tier": "strong_inference",
+      "confidence": "Medium",
+      "universal_trait": false
+    },
+    {
+      "context_id": "gsw-bridge-vs-reset",
+      "subject": "james-wiseman",
+      "start_season": "2020-21",
+      "end_season": "2022-23",
+      "impact_domains": [
+        "player_development",
+        "organizational_identity"
+      ],
+      "source_said": "Draft coverage framed Wiseman as dynasty-bridge big rather than immediate star.",
+      "multi_source_agreement": "Bay Area and national draft desks split on readiness vs tools.",
+      "brain_inference": "Bridge framing raised FO credibility stakes when the path failed.",
+      "editorial_projection": "",
+      "cannot_safely_conclude": "Cannot claim a different pick guarantees another title.",
+      "source_ids": [
+        "ti-wiseman-ringer-dynasty",
+        "ti-wiseman-sfchronicle-fit",
+        "ti-wiseman-athletic-draft"
+      ],
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "universal_trait": false
+    }
+  ],
+  "hinges": [
+    {
+      "hinge_id": "gsw-wiseman-miss-to-bridge",
+      "required_prior_facts": [
+        "Wiseman is the real No. 2 path",
+        "Warriors remain oriented to Curry-era bridging"
+      ],
+      "causal_nodes": [
+        {
+          "event_id": "gsw-2020-draft-wiseman-2",
+          "role": "trigger"
+        },
+        {
+          "event_id": "gsw-wiseman-path-fails",
+          "role": "failure"
+        },
+        {
+          "event_id": "gsw-klay-leaves-2024",
+          "role": "later_calculus"
+        }
+      ],
+      "broken_path": "If Golden State drafts a material creator/shooter instead of Wiseman, the failed-big succession dead end never occurs in its historical form.",
+      "teams_reached": [
+        "golden-state-warriors"
+      ],
+      "players_reached": [
+        "james-wiseman",
+        "tyrese-maxey",
+        "desmond-bane"
+      ],
+      "immediate_team_impact": "No. 2 becomes a bridge piece rather than a miss.",
+      "league_impact": "Changes West contender construction around aging stars.",
+      "long_range_consequence": "Later roster calculus around Klay/Butler/Porzingis eras shifts without inventing exact trades.",
+      "human_organizational_consequence": "FO credibility and succession anxiety change if the 2020 pick lands.",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "ti-wiseman-detroit-move",
+        "nba-warriors-roster-history",
+        "nba-klay-thompson-dallas-2024"
+      ],
+      "terminal_claim_tier": "strong_inference",
+      "confidence": "Medium",
+      "cannot_safely_conclude": "No guaranteed extra title; no invented replacement trades.",
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false
+    },
+    {
+      "hinge_id": "gsw-title-without-succession",
+      "required_prior_facts": [
+        "Warriors won 2022 title",
+        "Wiseman did not become succession big"
+      ],
+      "causal_nodes": [
+        {
+          "event_id": "gsw-2022-title",
+          "role": "peak"
+        },
+        {
+          "event_id": "gsw-wiseman-path-fails",
+          "role": "succession_gap"
+        }
+      ],
+      "broken_path": "2022 title occurred without a working Wiseman bridge — counterfactual No. 2 pick rewrites post-title roster math.",
+      "teams_reached": [
+        "golden-state-warriors"
+      ],
+      "players_reached": [
+        "james-wiseman",
+        "name:stephen-curry"
+      ],
+      "immediate_team_impact": "Championship followed by succession anxiety rather than seamless handoff.",
+      "league_impact": "West aging-star contender template stays relevant.",
+      "long_range_consequence": "Later star departures and rescue moves trace partly to 2020 miss.",
+      "human_organizational_consequence": "Championship culture coexists with draft-miss regret.",
+      "source_ids": [
+        "ti-warriors-2022-championship",
+        "ti-wiseman-detroit-move",
+        "nba-klay-thompson-dallas-2024"
+      ],
+      "terminal_claim_tier": "strong_inference",
+      "confidence": "Medium",
+      "cannot_safely_conclude": "Do not claim exact rescue trades as counterfactual certainties.",
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false
+    }
+  ],
+  "reactions": [
+    {
+      "reaction_id": "gsw-draft-night-wiseman-split",
+      "source_ids": [
+        "ti-wiseman-ringer-dynasty",
+        "ti-wiseman-athletic-draft",
+        "ti-wiseman-sfchronicle-fit"
+      ],
+      "author_or_person": "Draft media",
+      "outlet_or_platform": "The Ringer / Athletic / SF Chronicle",
+      "publication_date": "2020-11-18",
+      "access_date": "2026-08-10",
+      "teams": [
+        "golden-state-warriors"
+      ],
+      "players": [
+        "james-wiseman"
+      ],
+      "event_ids": [
+        "gsw-2020-draft-wiseman-2"
+      ],
+      "audience_lane": "draft_scouting",
+      "reaction_timing": "draft_night",
+      "position_or_interpretation": "Tools big fits Warriors archetypes; some preferred a more ready contributor.",
+      "sentiment_direction": "mixed",
+      "confidence": "Medium",
+      "content_modes": [
+        "scouting",
+        "opinion"
+      ],
+      "consensus_label": "contested",
+      "paraphrase": "Draft night split between archetype fit optimism and readiness skepticism.",
+      "why_it_matters": "Classic world-vs-nerds: scheme fit vs available-creation critiques.",
+      "usage_limitations": "Do not flatten into unanimous approval or doom."
+    },
+    {
+      "reaction_id": "gsw-wiseman-exit-hindsight",
+      "source_ids": [
+        "ti-wiseman-detroit-move",
+        "ti-wiseman-athletic-draft"
+      ],
+      "author_or_person": "Transaction / retrospective desks",
+      "outlet_or_platform": "NBA.com / The Athletic",
+      "publication_date": "2023-02-09",
+      "access_date": "2026-08-10",
+      "teams": [
+        "golden-state-warriors"
+      ],
+      "players": [
+        "james-wiseman"
+      ],
+      "event_ids": [
+        "gsw-wiseman-path-fails"
+      ],
+      "audience_lane": "hindsight_retrospective",
+      "reaction_timing": "multi_year_hindsight",
+      "position_or_interpretation": "Wiseman tenure remembered as failed succession bet.",
+      "sentiment_direction": "critical",
+      "confidence": "Medium",
+      "content_modes": [
+        "retrospective",
+        "reporting"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Departure crystallized the miss narrative around the No. 2 pick.",
+      "why_it_matters": "Hindsight anchor for bridge-vs-miss hinge.",
+      "usage_limitations": "Miss narrative may overstate draft-night certainty."
+    },
+    {
+      "reaction_id": "gsw-local-wiseman-fit",
+      "source_ids": [
+        "ti-wiseman-sfchronicle-fit"
+      ],
+      "author_or_person": "SF Chronicle beat",
+      "outlet_or_platform": "SF Chronicle",
+      "publication_date": "2020-11-18",
+      "access_date": "2026-08-10",
+      "teams": [
+        "golden-state-warriors"
+      ],
+      "players": [
+        "james-wiseman"
+      ],
+      "event_ids": [
+        "gsw-2020-draft-wiseman-2"
+      ],
+      "audience_lane": "local_beat_reporting",
+      "reaction_timing": "draft_night",
+      "position_or_interpretation": "Local beat emphasized scheme fit within Kerr's motion system.",
+      "sentiment_direction": "cautiously_positive",
+      "confidence": "Medium",
+      "content_modes": [
+        "scouting",
+        "opinion"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Bay Area coverage stressed fit over immediate readiness.",
+      "why_it_matters": "Local lens on dynasty-bridge expectations.",
+      "usage_limitations": "Single-outlet local framing."
+    },
+    {
+      "reaction_id": "gsw-2022-title-celebration",
+      "source_ids": [
+        "ti-warriors-2022-championship"
+      ],
+      "author_or_person": "NBA.com official",
+      "outlet_or_platform": "NBA.com",
+      "publication_date": "2022-06-16",
+      "access_date": "2026-08-10",
+      "teams": [
+        "golden-state-warriors"
+      ],
+      "players": [
+        "name:stephen-curry"
+      ],
+      "event_ids": [
+        "gsw-2022-title"
+      ],
+      "audience_lane": "official_league_or_team_fact",
+      "reaction_timing": "immediate_aftermath",
+      "position_or_interpretation": "Curry-era Warriors validated with fourth title in eight years.",
+      "sentiment_direction": "celebratory",
+      "confidence": "High",
+      "content_modes": [
+        "reporting"
+      ],
+      "consensus_label": "unavailable",
+      "paraphrase": "Official championship record; not an analytical consensus claim.",
+      "why_it_matters": "Timeline anchor for title-without-succession hinge.",
+      "usage_limitations": "Fact record, not opinion consensus."
+    },
+    {
+      "reaction_id": "gsw-wiseman-film-readiness",
+      "source_ids": [
+        "ti-wiseman-sfchronicle-fit",
+        "ti-wiseman-athletic-draft"
+      ],
+      "author_or_person": "SF Chronicle / The Athletic draft film desks",
+      "outlet_or_platform": "SF Chronicle / The Athletic",
+      "publication_date": "2020-11-18",
+      "access_date": "2026-08-10",
+      "teams": [
+        "golden-state-warriors"
+      ],
+      "players": [
+        "james-wiseman"
+      ],
+      "event_ids": [
+        "gsw-2020-draft-wiseman-2"
+      ],
+      "audience_lane": "film_analytics_analysis",
+      "reaction_timing": "draft_night",
+      "position_or_interpretation": "Limited college sample and raw creation/decision-making raised readiness questions even while tools remained elite.",
+      "sentiment_direction": "skeptical_of_readiness",
+      "confidence": "Medium",
+      "content_modes": [
+        "film_work",
+        "scouting"
+      ],
+      "consensus_label": "multi_source_agreement",
+      "paraphrase": "Film-facing draft pieces agreed Wiseman's upside was enormous and his on-ball/creation readiness was the open risk.",
+      "why_it_matters": "Nerd-lane half of Wiseman dynasty-fit vs readiness contrast.",
+      "usage_limitations": "Draft-night film risk ≠ proof of later failure."
+    }
+  ],
+  "story_seeds": [
+    {
+      "seed_id": "gsw-seed-succession-bridge",
+      "pattern_id": "dynasty_succession_bridge_appears",
+      "summary": "Maxey/Bane at No. 2 converts Wiseman miss into a Curry-era bridge narrative.",
+      "teams": [
+        "golden-state-warriors"
+      ],
+      "players": [
+        "tyrese-maxey",
+        "desmond-bane",
+        "james-wiseman"
+      ],
+      "hinge_ids": [
+        "gsw-wiseman-miss-to-bridge"
+      ],
+      "claim_tier": "strong_inference",
+      "status": "inactive",
+      "may_lead": false,
+      "recommended_status": "ready_for_calibration",
+      "evidence_readiness": "high",
+      "cover_worthiness": "high_as_rabbit_or_secondary_lead"
+    },
+    {
+      "seed_id": "gsw-seed-post-title-anxiety",
+      "pattern_id": "failed_pick_no_longer_causes_desperation",
+      "summary": "Failed Wiseman bridge accelerates post-2022 roster anxiety.",
+      "teams": [
+        "golden-state-warriors"
+      ],
+      "players": [
+        "james-wiseman",
+        "name:klay-thompson"
+      ],
+      "hinge_ids": [
+        "gsw-title-without-succession"
+      ],
+      "claim_tier": "strong_inference",
+      "status": "inactive",
+      "may_lead": false,
+      "recommended_status": "supporting_only",
+      "evidence_readiness": "medium",
+      "cover_worthiness": "supporting"
+    }
+  ],
+  "major_gaps": [
+    "Myers departure causal weight remains intentionally low-confidence",
+    "Rescue-chain local beat depth still thin"
+  ],
+  "activation_note": "Research corpus only. Story seeds and hinges remain inactive / may_lead=false until human calibration.",
+  "notes": "",
+  "coverage_dimensions": {
+    "schema_completeness": "complete",
+    "factual_timeline_depth": "substantial",
+    "human_organizational_depth": "moderate",
+    "reaction_diversity": "substantial",
+    "source_specificity": "substantial",
+    "causal_hinge_readiness": "substantial",
+    "calibration_readiness": "ready_with_gaps"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "year": 2020,
-  "model_version": "editorial_event_chains_v1",
-  "description": "Dated causal chains for Results Brain v2. Nodes store reusable facts, sourced characterizations, strong inferences, and editorial projections. Python assembles the hero package; this file does not store one canned paragraph per scenario.",
+  "model_version": "editorial_event_chains_v1_1_calibration",
+  "description": "Dated causal chains for Results Brain v2, including Team Intelligence human-calibration activation spines (Haliburton identity braid, Edwards Minnesota identity, GSW–Bane bridge). Avdija Portland afterlife remains research-gated (may_lead=false). Gold A Maxey chain unchanged.",
   "editorial_horizon": {
     "label": "2020 draft through 2026 offseason",
     "start_year": 2020,
@@ -26,8 +26,14 @@
         "recruitment_attractiveness",
         "legacy"
       ],
-      "teams": ["philadelphia-76ers"],
-      "related_players": ["jaylen-brown", "lebron-james", "joel-embiid"],
+      "teams": [
+        "philadelphia-76ers"
+      ],
+      "related_players": [
+        "jaylen-brown",
+        "lebron-james",
+        "joel-embiid"
+      ],
       "may_lead": true,
       "significance": 10,
       "fan_relevance": 10,
@@ -43,13 +49,20 @@
           "node_id": "maxey-never-drafted-philly-2020",
           "year": 2020,
           "season_id": "2020-21",
-          "teams": ["philadelphia-76ers"],
-          "players": ["tyrese-maxey"],
+          "teams": [
+            "philadelphia-76ers"
+          ],
+          "players": [
+            "tyrese-maxey"
+          ],
           "claim": "Philadelphia never drafts Tyrese Maxey at No. 21 in this rewrite.",
           "impact_domain": "draft_path",
           "certainty_tier": "certain",
           "claim_tier": "fact",
-          "source_ids": ["nba-2020-draft-results", "basketball-reference-2020-draft"],
+          "source_ids": [
+            "nba-2020-draft-results",
+            "basketball-reference-2020-draft"
+          ],
           "required_prior": null,
           "may_lead": false
         },
@@ -57,8 +70,13 @@
           "node_id": "maxey-cultural-foundation-removed",
           "year": 2025,
           "season_id": "2025-26",
-          "teams": ["philadelphia-76ers"],
-          "players": ["tyrese-maxey", "joel-embiid"],
+          "teams": [
+            "philadelphia-76ers"
+          ],
+          "players": [
+            "tyrese-maxey",
+            "joel-embiid"
+          ],
           "claim": "Maxey never becomes Philadelphia's competitive and cultural foundation beside Embiid — the energetic, relationship-building leader and on-court elevation that made him central to the roster's attractiveness.",
           "impact_domain": "organizational_identity",
           "certainty_tier": "strong_inference",
@@ -78,8 +96,14 @@
           "node_id": "sixers-roster-direction-changes",
           "year": 2026,
           "season_id": "2025-26",
-          "teams": ["philadelphia-76ers"],
-          "players": ["tyrese-maxey", "jaylen-brown", "joel-embiid"],
+          "teams": [
+            "philadelphia-76ers"
+          ],
+          "players": [
+            "tyrese-maxey",
+            "jaylen-brown",
+            "joel-embiid"
+          ],
           "claim": "Strong inference: without Maxey as that emotional and competitive bridge, Philadelphia is less likely to sustain the same all-in organizational direction — including the Jaylen Brown move as the same historical step — rather than resetting the era.",
           "impact_domain": "front_office_direction",
           "certainty_tier": "strong_inference",
@@ -98,8 +122,15 @@
           "node_id": "lebron-never-joins-philly-2026",
           "year": 2026,
           "season_id": "2025-26",
-          "teams": ["philadelphia-76ers"],
-          "players": ["lebron-james", "tyrese-maxey", "jaylen-brown", "joel-embiid"],
+          "teams": [
+            "philadelphia-76ers"
+          ],
+          "players": [
+            "lebron-james",
+            "tyrese-maxey",
+            "jaylen-brown",
+            "joel-embiid"
+          ],
           "claim": "LeBron James never joins Philadelphia in 2026 because the Maxey–Brown–Embiid destination that made the Sixers a compelling final landing spot never exists in its historical form.",
           "impact_domain": "legacy",
           "certainty_tier": "speculative",
@@ -122,9 +153,19 @@
           "impact_domain": "team_building",
           "title": "Golden State converts the Wiseman miss into a Curry-era bridge",
           "summary": "If Golden State drafts Maxey, the franchise gains a real succession bridge instead of the Wiseman dead end — changing later roster calculus around Klay Thompson, Jimmy Butler, and Kristaps Porziņģis without inventing exact replacement trades.",
-          "years": [2020, 2024, 2025, 2026],
-          "teams": ["golden-state-warriors"],
-          "players": ["tyrese-maxey", "james-wiseman"],
+          "years": [
+            2020,
+            2024,
+            2025,
+            2026
+          ],
+          "teams": [
+            "golden-state-warriors"
+          ],
+          "players": [
+            "tyrese-maxey",
+            "james-wiseman"
+          ],
           "certainty": "strong_inference",
           "requires_drafting_team_id": "golden-state-warriors",
           "source_ids": [
@@ -138,24 +179,516 @@
           "impact_domain": "team_building",
           "title": "Minnesota trades Edwards’ homegrown path for Maxey’s creation engine",
           "summary": "If Minnesota drafts Maxey at No. 1, the Wolves gain a different primary creation profile while the historical Edwards era never begins in Minnesota — a drafting-team identity swap, not an invented later destination for Edwards.",
-          "years": [2020, 2024],
-          "teams": ["minnesota-timberwolves"],
-          "players": ["tyrese-maxey", "anthony-edwards"],
+          "years": [
+            2020,
+            2024
+          ],
+          "teams": [
+            "minnesota-timberwolves"
+          ],
+          "players": [
+            "tyrese-maxey",
+            "anthony-edwards"
+          ],
           "certainty": "strong_inference",
           "requires_drafting_team_id": "minnesota-timberwolves",
-          "source_ids": ["nba-2020-draft-results"]
+          "source_ids": [
+            "nba-2020-draft-results"
+          ]
         },
         {
           "hint_id": "cha-maxey-vs-lamelo-identity",
           "impact_domain": "team_building",
           "title": "Charlotte swaps the LaMelo era for Maxey’s scoring-creation identity",
           "summary": "If Charlotte drafts Maxey at No. 3, the Hornets build around a different guard engine while the historical LaMelo-centered identity never forms in Charlotte — again without inventing LaMelo’s alternate destination.",
-          "years": [2020, 2024],
-          "teams": ["charlotte-hornets"],
-          "players": ["tyrese-maxey", "lamelo-ball"],
+          "years": [
+            2020,
+            2024
+          ],
+          "teams": [
+            "charlotte-hornets"
+          ],
+          "players": [
+            "tyrese-maxey",
+            "lamelo-ball"
+          ],
           "certainty": "strong_inference",
           "requires_drafting_team_id": "charlotte-hornets",
-          "source_ids": ["nba-2020-draft-results"]
+          "source_ids": [
+            "nba-2020-draft-results"
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": "haliburton-trade-indiana-identity-braid",
+      "title": "Haliburton removal erases Sabonis trade and Indiana identity spine",
+      "trigger_player_id": "tyrese-haliburton",
+      "activation_mode": "pulled_player",
+      "required_prior": {
+        "player_id": "tyrese-haliburton",
+        "must_be_on_team_id": "sacramento-kings",
+        "condition": "Haliburton must remain a Sacramento asset for the historical Sabonis swap."
+      },
+      "category": "franchise_turning_point",
+      "candidate_class": "organizational_identity_chain",
+      "package_architecture": "causal_braid",
+      "package_signals": {
+        "causal_coherence": 9,
+        "shared_hinge_strength": 9,
+        "downstream_connectivity": 8,
+        "bundle_complexity": 4,
+        "independent_hero_collision": 2,
+        "reader_cognitive_load": 4
+      },
+      "impact_domains": [
+        "organizational_identity",
+        "team_culture",
+        "front_office_direction"
+      ],
+      "teams": [
+        "indiana-pacers",
+        "sacramento-kings"
+      ],
+      "related_players": [
+        "domantas-sabonis"
+      ],
+      "may_lead": true,
+      "significance": 10,
+      "fan_relevance": 9,
+      "franchise_defining": true,
+      "named_event": true,
+      "confidence": "Medium",
+      "start_year": 2020,
+      "end_year": 2024,
+      "time_span_label": "2020 DRAFT → 2024 IDENTITY",
+      "terminal_claim_tier": "sourced_characterization",
+      "nodes": [
+        {
+          "node_id": "hali-never-sacramento-asset",
+          "year": 2020,
+          "season_id": "2020-21",
+          "teams": [
+            "sacramento-kings"
+          ],
+          "players": [
+            "tyrese-haliburton"
+          ],
+          "claim": "Haliburton never becomes Sacramento's draft asset in this rewrite.",
+          "impact_domain": "draft_path",
+          "certainty_tier": "certain",
+          "claim_tier": "fact",
+          "source_ids": [
+            "nba-2020-draft-results",
+            "basketball-reference-2020-draft"
+          ],
+          "required_prior": null,
+          "may_lead": false
+        },
+        {
+          "node_id": "hali-sabonis-trade-erased",
+          "year": 2022,
+          "season_id": "2021-22",
+          "teams": [
+            "sacramento-kings",
+            "indiana-pacers"
+          ],
+          "players": [
+            "tyrese-haliburton",
+            "domantas-sabonis"
+          ],
+          "claim": "The exact Haliburton-for-Sabonis trade cannot occur in its historical form.",
+          "impact_domain": "transaction",
+          "certainty_tier": "certain",
+          "claim_tier": "fact",
+          "source_ids": [
+            "ti-sabonis-trade-nba"
+          ],
+          "required_prior": "hali-never-sacramento-asset",
+          "may_lead": false
+        },
+        {
+          "node_id": "indiana-hali-identity-never-forms",
+          "year": 2024,
+          "season_id": "2023-24",
+          "teams": [
+            "indiana-pacers"
+          ],
+          "players": [
+            "tyrese-haliburton"
+          ],
+          "claim": "Indiana never develops its Haliburton-centered pace, passing, and organizational identity through that historical trade path.",
+          "impact_domain": "organizational_identity",
+          "certainty_tier": "strong_inference",
+          "claim_tier": "sourced_characterization",
+          "source_ids": [
+            "ti-hali-hindsight-ringer",
+            "ti-indiana-in-season-tournament",
+            "ti-sabonis-trade-athletic"
+          ],
+          "required_prior": "hali-sabonis-trade-erased",
+          "may_lead": true
+        }
+      ],
+      "closing_bow": "Erase the exact trade package and Indiana loses the historical hinge that built its Haliburton-era offense and identity.",
+      "declaration_template": "{drafting_team} drafts Tyrese Haliburton in 2020—the historical Haliburton-for-Sabonis deal disappears, and Indiana’s later Haliburton-centered identity loses the trade that created it.",
+      "impact_summary_template": "Once Haliburton is no longer a Sacramento draft asset, the exact historical Haliburton-for-Sabonis package cannot occur in its historical form. That certain hinge is what opened Indiana’s later pace-and-passing identity; without it, that Haliburton-centered organizational story does not form through the same route. Sacramento’s frontcourt construction also changes locally, but the sharper league consequence is Indiana’s lost identity path—without asserting any alternate Sacramento acquisition route.",
+      "rabbit_hole_hints": [
+        {
+          "hint_id": "indiana-fiscal-research",
+          "status": "research_only",
+          "public_eligible": false,
+          "impact_domain": "front_office_direction",
+          "title": "Indiana ownership / fiscal behavior research",
+          "summary": "Conditional research: how Indiana's spending appetite might differ without the Haliburton-era identity — not an automatic fact.",
+          "years": [
+            2022,
+            2026
+          ],
+          "teams": [
+            "indiana-pacers"
+          ],
+          "players": [
+            "tyrese-haliburton"
+          ],
+          "certainty": "speculative",
+          "source_ids": []
+        },
+        {
+          "hint_id": "east-pathway-research",
+          "status": "research_only",
+          "public_eligible": false,
+          "impact_domain": "contender_window",
+          "title": "Eastern Conference negative-space pathways",
+          "summary": "Research candidate: earlier pathways for teams such as New York if Indiana's timeline changes — not a live conclusion.",
+          "years": [
+            2023,
+            2026
+          ],
+          "teams": [
+            "indiana-pacers",
+            "new-york-knicks"
+          ],
+          "players": [],
+          "certainty": "speculative",
+          "source_ids": []
+        }
+      ]
+    },
+    {
+      "chain_id": "edwards-minnesota-franchise-identity",
+      "title": "Edwards removal erases Minnesota's franchise-face identity",
+      "trigger_player_id": "anthony-edwards",
+      "activation_mode": "historical_path_erased",
+      "required_prior": {
+        "player_id": "anthony-edwards",
+        "must_be_on_team_id": "minnesota-timberwolves",
+        "condition": "Edwards must remain Minnesota's No. 1 historical path for the franchise-face identity to form as it did."
+      },
+      "category": "franchise_turning_point",
+      "candidate_class": "organizational_identity_chain",
+      "package_architecture": "singular_edwards_identity_hero_with_broad_support",
+      "package_signals": {
+        "causal_coherence": 9,
+        "shared_hinge_strength": 8,
+        "downstream_connectivity": 7,
+        "bundle_complexity": 3,
+        "independent_hero_collision": 3,
+        "reader_cognitive_load": 3
+      },
+      "impact_domains": [
+        "organizational_identity",
+        "leadership",
+        "team_culture",
+        "legacy"
+      ],
+      "teams": [
+        "minnesota-timberwolves"
+      ],
+      "related_players": [],
+      "may_lead": true,
+      "significance": 10,
+      "fan_relevance": 10,
+      "franchise_defining": true,
+      "named_event": true,
+      "confidence": "Medium",
+      "start_year": 2020,
+      "end_year": 2024,
+      "time_span_label": "2020 DRAFT → 2024 IDENTITY",
+      "terminal_claim_tier": "sourced_characterization",
+      "nodes": [
+        {
+          "node_id": "edwards-never-minnesota-one",
+          "year": 2020,
+          "season_id": "2020-21",
+          "teams": [
+            "minnesota-timberwolves"
+          ],
+          "players": [
+            "anthony-edwards"
+          ],
+          "claim": "Minnesota never selects Anthony Edwards at No. 1 in this rewrite.",
+          "impact_domain": "draft_path",
+          "certainty_tier": "certain",
+          "claim_tier": "fact",
+          "source_ids": [
+            "nba-2020-draft-results",
+            "basketball-reference-2020-draft"
+          ],
+          "required_prior": null,
+          "may_lead": false
+        },
+        {
+          "node_id": "edwards-franchise-face-removed",
+          "year": 2024,
+          "season_id": "2023-24",
+          "teams": [
+            "minnesota-timberwolves"
+          ],
+          "players": [
+            "anthony-edwards"
+          ],
+          "claim": "Minnesota never receives Edwards as its franchise-face personality, competitive ambition, and organizational gravity center.",
+          "impact_domain": "organizational_identity",
+          "certainty_tier": "strong_inference",
+          "claim_tier": "sourced_characterization",
+          "source_ids": [
+            "ti-edwards-espn-accomplishments",
+            "ti-edwards-startribune-face"
+          ],
+          "required_prior": "edwards-never-minnesota-one",
+          "may_lead": true
+        }
+      ],
+      "closing_bow": "Take Edwards off Minnesota’s historical No. 1 path and the Wolves lose the personality and gravity that made him their franchise face.",
+      "declaration_template": "In 2020 Minnesota never drafts Anthony Edwards—{landing_team} takes him instead—and the franchise-face identity that followed never begins.",
+      "impact_summary_template": "Edwards is not interchangeable depth. Redirect Minnesota’s historical No. 1 path to {landing_team} and the Wolves lose the competitive ambition, public face, and organizational gravity that defined the Edwards era through 2024. Later construction questions around Minnesota’s contention timeline remain open, but they do not dilute how central Edwards was to the franchise’s identity.",
+      "outranked_supporting_package": {
+        "title_template": "Minnesota loses Edwards — and {landing_team} inherits the franchise face",
+        "summary_template": "Minnesota never drafts Anthony Edwards while {landing_team} does, erasing the Wolves’ historical franchise-face identity and planting that player on a different franchise path.",
+        "gsw_summary_template": "Minnesota never drafts Anthony Edwards while Golden State does, erasing the Wolves’ historical franchise-face identity and planting that player beside the late-Curry contender window. That alternate Warriors core dramatically changes Golden State’s championship runway; whether Steph pushes for a fifth ring against LeBron’s four remains a speculative legacy stake—not a settled championship outcome.",
+        "certainty": "strong_inference",
+        "claim_tier": "sourced_characterization",
+        "source_ids": [
+          "nba-2020-draft-results",
+          "basketball-reference-2020-draft",
+          "ti-edwards-espn-accomplishments",
+          "ti-edwards-startribune-face"
+        ],
+        "impact_domain": "organizational_identity",
+        "years": [2020, 2024]
+      },
+      "rabbit_hole_hints": [
+        {
+          "hint_id": "gobert-dependency-research",
+          "status": "research_only",
+          "public_eligible": false,
+          "impact_domain": "front_office_direction",
+          "title": "Gobert-trade dependency research",
+          "summary": "Conditional research: whether Minnesota still accelerates into the Gobert trade without Edwards — not an automatic fact.",
+          "years": [
+            2022,
+            2024
+          ],
+          "teams": [
+            "minnesota-timberwolves",
+            "utah-jazz"
+          ],
+          "players": [
+            "anthony-edwards"
+          ],
+          "certainty": "speculative",
+          "source_ids": [
+            "ti-gobert-trade-nba"
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": "gsw-bane-two-era-bridge",
+      "title": "Golden State repairs the failed Wiseman bridge with Bane",
+      "trigger_player_id": "desmond-bane",
+      "activation_mode": "pulled_player",
+      "requires_drafting_team_id": "golden-state-warriors",
+      "requires_gsw_material_upgrade": true,
+      "required_prior": {
+        "player_id": "desmond-bane",
+        "must_be_available_at_original_pick": true,
+        "condition": "Bane must be available to be selected by Golden State in the Top 3."
+      },
+      "category": "franchise_turning_point",
+      "candidate_class": "organizational_identity_chain",
+      "package_architecture": "singular_hero_with_rabbit_holes",
+      "package_signals": {
+        "causal_coherence": 8,
+        "shared_hinge_strength": 8,
+        "downstream_connectivity": 8,
+        "bundle_complexity": 5,
+        "independent_hero_collision": 3,
+        "reader_cognitive_load": 4
+      },
+      "impact_domains": [
+        "organizational_identity",
+        "team_building",
+        "legacy",
+        "contender_window"
+      ],
+      "teams": [
+        "golden-state-warriors",
+        "memphis-grizzlies"
+      ],
+      "related_players": [
+        "james-wiseman"
+      ],
+      "may_lead": true,
+      "significance": 10,
+      "fan_relevance": 9,
+      "franchise_defining": true,
+      "named_event": true,
+      "confidence": "Medium",
+      "start_year": 2020,
+      "end_year": 2023,
+      "time_span_label": "2020 DRAFT → 2023 BRIDGE",
+      "terminal_claim_tier": "strong_inference",
+      "nodes": [
+        {
+          "node_id": "gsw-drafts-bane-not-wiseman",
+          "year": 2020,
+          "season_id": "2020-21",
+          "teams": [
+            "golden-state-warriors"
+          ],
+          "players": [
+            "desmond-bane",
+            "james-wiseman"
+          ],
+          "claim": "Golden State selects Desmond Bane instead of James Wiseman at No. 2.",
+          "impact_domain": "draft_path",
+          "certainty_tier": "certain",
+          "claim_tier": "fact",
+          "source_ids": [
+            "nba-2020-draft-results",
+            "basketball-reference-2020-draft"
+          ],
+          "required_prior": null,
+          "may_lead": false
+        },
+        {
+          "node_id": "bane-bridge-piece-acquired",
+          "year": 2022,
+          "season_id": "2021-22",
+          "teams": [
+            "golden-state-warriors"
+          ],
+          "players": [
+            "desmond-bane"
+          ],
+          "claim": "Bane’s demonstrated shooting and secondary creation establish the plausible two-era bridge piece Golden State needed beside the Curry core.",
+          "impact_domain": "team_building",
+          "certainty_tier": "strong_inference",
+          "claim_tier": "strong_inference",
+          "source_ids": [
+            "ti-bane-sportingnews-space",
+            "ti-bane-analyst-allstar",
+            "ti-warriors-2022-championship"
+          ],
+          "required_prior": "gsw-drafts-bane-not-wiseman",
+          "may_lead": true
+        },
+        {
+          "node_id": "wiseman-bridge-failure-avoided",
+          "year": 2023,
+          "season_id": "2022-23",
+          "teams": [
+            "golden-state-warriors"
+          ],
+          "players": [
+            "james-wiseman"
+          ],
+          "claim": "Golden State never reaches the historical Wiseman succession exit that ended without a long-term bridge role.",
+          "impact_domain": "organizational_identity",
+          "certainty_tier": "strong_inference",
+          "claim_tier": "sourced_characterization",
+          "source_ids": [
+            "ti-wiseman-detroit-move",
+            "ti-wiseman-ringer-dynasty"
+          ],
+          "required_prior": "bane-bridge-piece-acquired",
+          "may_lead": false
+        }
+      ],
+      "closing_bow": "Replace Wiseman with Bane and Golden State rewrites the failed succession bridge that defined that draft miss.",
+      "declaration_template": "In 2020 Golden State drafts Desmond Bane instead of James Wiseman—and the failed two-era bridge is rewritten.",
+      "impact_summary_template": "When Golden State converts the No. 2 pick into Bane’s shooting and secondary creation, the Warriors avoid the historical Wiseman succession dead-end and keep a more plausible bridge beside the Curry-era core. Memphis loses that same co-star development path, and the 2022 Warriors–Grizzlies series no longer forms under the same conditions—important aftershocks beside the Golden State organizational break.",
+      "rabbit_hole_hints": [
+        {
+          "hint_id": "memphis-bane-loss",
+          "status": "public",
+          "public_eligible": true,
+          "impact_domain": "team_building",
+          "title": "Memphis loses Bane’s co-star path",
+          "summary": "Memphis never receives Bane’s shooting and secondary-creation development beside its young core.",
+          "years": [
+            2020,
+            2022
+          ],
+          "teams": [
+            "memphis-grizzlies"
+          ],
+          "players": [
+            "desmond-bane"
+          ],
+          "certainty": "strong_inference",
+          "claim_tier": "strong_inference",
+          "source_ids": [
+            "nba-bane-most-improved",
+            "nba-bane-growth-grizzlies-co-star"
+          ]
+        },
+        {
+          "hint_id": "rivalry-history-aftershock",
+          "status": "public",
+          "public_eligible": true,
+          "impact_domain": "rivalry",
+          "title": "Warriors–Grizzlies series conditions change",
+          "summary": "The 2022 Western Conference semifinal personality those franchises built no longer forms under the same opposing-wing conditions.",
+          "years": [
+            2022
+          ],
+          "teams": [
+            "golden-state-warriors",
+            "memphis-grizzlies"
+          ],
+          "players": [
+            "desmond-bane"
+          ],
+          "certainty": "strong_inference",
+          "claim_tier": "strong_inference",
+          "source_ids": [
+            "nba-2022-west-semifinal-2",
+            "nba-grizzlies-warriors-game5-takeaways-2022"
+          ]
+        },
+        {
+          "hint_id": "bane-orlando-research",
+          "status": "research_only",
+          "public_eligible": false,
+          "impact_domain": "transaction",
+          "title": "Bane→Orlando afterlife research",
+          "summary": "Research the later Orlando transaction as part of the displaced historical chain — not automatic hero copy.",
+          "years": [
+            2025,
+            2026
+          ],
+          "teams": [
+            "orlando-magic",
+            "memphis-grizzlies"
+          ],
+          "players": [
+            "desmond-bane"
+          ],
+          "certainty": "speculative",
+          "source_ids": []
         }
       ]
     },
@@ -175,10 +708,13 @@
         "contender_window",
         "team_culture"
       ],
-      "teams": ["memphis-grizzlies", "golden-state-warriors"],
+      "teams": [
+        "memphis-grizzlies",
+        "golden-state-warriors"
+      ],
       "related_players": [],
-      "may_lead": true,
-      "significance": 8,
+      "may_lead": false,
+      "significance": 6,
       "fan_relevance": 8,
       "franchise_defining": true,
       "named_event": true,
@@ -193,13 +729,20 @@
           "node_id": "bane-memphis-path-erased",
           "year": 2020,
           "season_id": "2020-21",
-          "teams": ["memphis-grizzlies"],
-          "players": ["desmond-bane"],
+          "teams": [
+            "memphis-grizzlies"
+          ],
+          "players": [
+            "desmond-bane"
+          ],
           "claim": "Memphis never receives Bane beside its young core via the historical draft-night path.",
           "impact_domain": "draft_path",
           "certainty_tier": "certain",
           "claim_tier": "fact",
-          "source_ids": ["nba-2020-draft-results", "basketball-reference-2020-draft"],
+          "source_ids": [
+            "nba-2020-draft-results",
+            "basketball-reference-2020-draft"
+          ],
           "required_prior": null,
           "may_lead": false
         },
@@ -207,8 +750,12 @@
           "node_id": "bane-shooting-creation-removed",
           "year": 2021,
           "season_id": "2021-22",
-          "teams": ["memphis-grizzlies"],
-          "players": ["desmond-bane"],
+          "teams": [
+            "memphis-grizzlies"
+          ],
+          "players": [
+            "desmond-bane"
+          ],
           "claim": "Memphis never develops Bane's most-improved shooting and secondary-creation co-star role beside its young core.",
           "impact_domain": "team_culture",
           "certainty_tier": "strong_inference",
@@ -227,8 +774,13 @@
           "node_id": "bane-2022-series-role-erased",
           "year": 2022,
           "season_id": "2021-22",
-          "teams": ["memphis-grizzlies", "golden-state-warriors"],
-          "players": ["desmond-bane"],
+          "teams": [
+            "memphis-grizzlies",
+            "golden-state-warriors"
+          ],
+          "players": [
+            "desmond-bane"
+          ],
           "claim": "Bane's material participation in the 2022 Warriors–Grizzlies Western Conference semifinal matchup never happens in its historical form.",
           "impact_domain": "rivalry",
           "certainty_tier": "certain",
@@ -247,8 +799,13 @@
           "node_id": "warriors-grizzlies-matchup-changes",
           "year": 2022,
           "season_id": "2021-22",
-          "teams": ["memphis-grizzlies", "golden-state-warriors"],
-          "players": ["desmond-bane"],
+          "teams": [
+            "memphis-grizzlies",
+            "golden-state-warriors"
+          ],
+          "players": [
+            "desmond-bane"
+          ],
           "claim": "The recognized Warriors–Grizzlies West rivalry loses one of its defining opposing wing threats while Golden State's own Top 3 upgrade changes the other side of that landscape.",
           "impact_domain": "rivalry",
           "certainty_tier": "strong_inference",
@@ -259,7 +816,7 @@
             "nba-bane-growth-grizzlies-co-star"
           ],
           "required_prior": "bane-2022-series-role-erased",
-          "may_lead": true
+          "may_lead": false
         }
       ],
       "closing_bow": "It is not only Memphis spacing that changes — the West rivalry those two franchises actually fought is rewritten at both ends.",
@@ -271,12 +828,159 @@
           "impact_domain": "team_building",
           "title": "Golden State drafts Bane instead of Wiseman",
           "summary": "When Golden State is the team that pulls Bane, the Warriors also convert the Wiseman miss into a different wing-shooting acquisition — a local gain that sits beside the erased Memphis rivalry path.",
-          "years": [2020, 2022],
-          "teams": ["golden-state-warriors"],
-          "players": ["desmond-bane", "james-wiseman"],
+          "years": [
+            2020,
+            2022
+          ],
+          "teams": [
+            "golden-state-warriors"
+          ],
+          "players": [
+            "desmond-bane",
+            "james-wiseman"
+          ],
           "certainty": "strong_inference",
           "requires_drafting_team_id": "golden-state-warriors",
-          "source_ids": ["nba-2020-draft-results", "nba-warriors-2021-draft-profile"]
+          "source_ids": [
+            "nba-2020-draft-results",
+            "nba-warriors-2021-draft-profile"
+          ]
+        }
+      ],
+      "package_architecture": "rabbit_hole_support",
+      "activation_note": "Human calibration v1.1.1: rivalry/history is Supporting/rabbit hole unless a higher significance threshold clears. GSW bridge repair owns the cover when GSW drafts Bane."
+    },
+    {
+      "chain_id": "avdija-washington-portland-afterlife",
+      "title": "Avdija Top 3 consumption erases Washington→Portland pathway",
+      "trigger_player_id": "deni-avdija",
+      "activation_mode": "pulled_player",
+      "required_prior": {
+        "player_id": "deni-avdija",
+        "must_be_on_team_id": "washington-wizards",
+        "condition": "Avdija must remain a Washington asset for the Portland trade path."
+      },
+      "category": "downstream_trade",
+      "candidate_class": "organizational_identity_chain",
+      "package_architecture": "avdija_downstream_afterlife_hero",
+      "research_gated": true,
+      "package_signals": {
+        "causal_coherence": 8,
+        "shared_hinge_strength": 7,
+        "downstream_connectivity": 9,
+        "bundle_complexity": 5,
+        "independent_hero_collision": 2,
+        "reader_cognitive_load": 4
+      },
+      "impact_domains": [
+        "team_building",
+        "organizational_identity"
+      ],
+      "teams": [
+        "washington-wizards",
+        "portland-trail-blazers",
+        "charlotte-hornets"
+      ],
+      "related_players": [],
+      "may_lead": false,
+      "significance": 7,
+      "fan_relevance": 7,
+      "franchise_defining": false,
+      "named_event": true,
+      "confidence": "Medium",
+      "start_year": 2020,
+      "end_year": 2025,
+      "time_span_label": "2020 DRAFT → 2025 PORTLAND RUNWAY",
+      "terminal_claim_tier": "strong_inference",
+      "activation_note": "Research-gated after calibration Scenario 7. Exact trade erasure may render as Supporting; full afterlife cover stays may_lead=false until evidence clears.",
+      "nodes": [
+        {
+          "node_id": "avdija-never-washington",
+          "year": 2020,
+          "season_id": "2020-21",
+          "teams": [
+            "washington-wizards",
+            "charlotte-hornets"
+          ],
+          "players": [
+            "deni-avdija"
+          ],
+          "claim": "Washington never receives Avdija's historical development path when he is consumed in the Top 3.",
+          "impact_domain": "draft_path",
+          "certainty_tier": "certain",
+          "claim_tier": "fact",
+          "source_ids": [
+            "nba-2020-draft-results",
+            "basketball-reference-2020-draft"
+          ],
+          "required_prior": null,
+          "may_lead": false
+        },
+        {
+          "node_id": "avdija-portland-path-erased",
+          "year": 2024,
+          "season_id": "2023-24",
+          "teams": [
+            "washington-wizards",
+            "portland-trail-blazers"
+          ],
+          "players": [
+            "deni-avdija"
+          ],
+          "claim": "The exact historical Washington→Portland Avdija transaction cannot occur when Avdija is consumed in the Top 3.",
+          "impact_domain": "transaction",
+          "certainty_tier": "certain",
+          "claim_tier": "fact",
+          "source_ids": [
+            "ti-avdija-blazers-acquire-official",
+            "ti-avdija-wizards-trade-official"
+          ],
+          "required_prior": "avdija-never-washington",
+          "may_lead": false
+        },
+        {
+          "node_id": "portland-avdija-runway-lost",
+          "year": 2025,
+          "season_id": "2025-26",
+          "teams": [
+            "portland-trail-blazers"
+          ],
+          "players": [
+            "deni-avdija"
+          ],
+          "claim": "Portland loses the historical development runway it received from acquiring Avdija.",
+          "impact_domain": "team_building",
+          "certainty_tier": "strong_inference",
+          "claim_tier": "strong_inference",
+          "source_ids": [
+            "ti-avdija-blazers-acquire-official",
+            "ti-avdija-athletic-breakout",
+            "ti-portland-2025-26-preview"
+          ],
+          "required_prior": "avdija-portland-path-erased",
+          "may_lead": false
+        }
+      ],
+      "closing_bow": "Quiet-board value lives in the full afterlife path — Washington development through Portland — not draft reputation alone.",
+      "declaration_template": "Pulling Avdija into the Top 3 erases Washington's development path and Portland's later acquisition hinge.",
+      "impact_summary_template": "The certain hinge is the erased Washington→Portland transaction. Portland’s later development runway is a separate strong inference — and any full afterlife cover remains research-gated until that evidence clears.",
+      "rabbit_hole_hints": [
+        {
+          "hint_id": "avdija-exact-trade-erasure",
+          "status": "public",
+          "public_eligible": true,
+          "impact_domain": "transaction",
+          "title": "The exact Avdija trade path to Portland disappears",
+          "summary": "If Avdija is consumed in the Top 3, Washington never possesses the same Avdija asset and the exact historical Washington→Portland transaction cannot occur.",
+          "years": [2020, 2024],
+          "teams": ["washington-wizards", "portland-trail-blazers"],
+          "players": ["deni-avdija"],
+          "certainty": "certain",
+          "claim_tier": "fact",
+          "source_ids": [
+            "ti-avdija-blazers-acquire-official",
+            "ti-avdija-wizards-trade-official"
+          ]
         }
       ]
     }

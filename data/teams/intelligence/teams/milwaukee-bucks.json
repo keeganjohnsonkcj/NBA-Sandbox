@@ -1,0 +1,174 @@
+{
+  "model_version": "team_intelligence_v1",
+  "identity": {
+    "team_id": "milwaukee-bucks",
+    "team_name": "Milwaukee Bucks",
+    "conference": "east",
+    "division": "Central",
+    "research_depth": "skeleton",
+    "coverage_status": "priority_b_league_context",
+    "coverage_start": "2020-draft",
+    "coverage_end": "2026-offseason",
+    "competitive_phase_2020": "contending",
+    "organizational_direction_2020": "Close Giannis Antetokounmpo title window with complementary stars.",
+    "core_players_2020": [
+      "name:giannis-antetokounmpo",
+      "name:khris-middleton"
+    ],
+    "coach_2020": "Mike Budenholzer (2020)",
+    "decision_makers_2020": [
+      "Jon Horst"
+    ],
+    "public_roster_priorities": [
+      {
+        "text": "Close Giannis Antetokounmpo title window with complementary stars.",
+        "claim_tier": "sourced_characterization",
+        "confidence": "Low",
+        "source_ids": [
+          "nba-com-coverage",
+          "team-beat-coverage"
+        ]
+      }
+    ],
+    "draft_assets_and_constraints": "No 2020 Top 3 pick; later Dame acquisition is major East event.",
+    "immediate_basketball_needs": [
+      "Creation",
+      "Shooting",
+      "Wing defense"
+    ],
+    "team_identity_style": {
+      "text": "Giannis-centered contender managing aging complementary pieces.",
+      "claim_tier": "sourced_characterization",
+      "confidence": "Low",
+      "source_ids": [
+        "nba-com-coverage",
+        "team-beat-coverage"
+      ]
+    },
+    "locker_room_foundation": {
+      "text": "Skeleton coverage only — deepen before using as lead evidence.",
+      "claim_tier": "strong_inference",
+      "confidence": "Low",
+      "source_ids": [
+        "team-beat-coverage"
+      ]
+    },
+    "starting_state_confidence": "Low",
+    "major_gaps": [
+      "Post-Dame fitness/chemistry reporting not ingested",
+      "No causal hinges authored yet"
+    ]
+  },
+  "timeline_events": [
+    {
+      "event_id": "mil-2021-title",
+      "date": "2021-07-20",
+      "year": 2021,
+      "season_id": "2020-21",
+      "event_type": "championship",
+      "teams": [
+        "milwaukee-bucks"
+      ],
+      "players": [
+        "name:giannis-antetokounmpo"
+      ],
+      "description": "Milwaukee wins the 2021 NBA championship.",
+      "source_ids": [
+        "nba-com-coverage",
+        "espn-retrospectives"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": null,
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "legacy",
+        "contender_window"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "mil-dame-arrival-2023",
+      "date": "2023-09-27",
+      "year": 2023,
+      "season_id": "2023-24",
+      "event_type": "star_arrival",
+      "teams": [
+        "milwaukee-bucks",
+        "portland-trail-blazers"
+      ],
+      "players": [
+        "name:damian-lillard"
+      ],
+      "description": "Bucks acquire Damian Lillard in an all-in extension of the Giannis window.",
+      "source_ids": [
+        "nba-com-coverage",
+        "espn-retrospectives"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "mil-2021-title",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "all_in",
+        "contender_window"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    }
+  ],
+  "human_context": [],
+  "hinges": [],
+  "reactions": [
+    {
+      "reaction_id": "milwaukee-bucks-skeleton-league-context",
+      "source_ids": [
+        "nba-com-coverage",
+        "espn-retrospectives",
+        "nba-2024-25-standings"
+      ],
+      "author_or_person": "League-context desks",
+      "outlet_or_platform": "NBA.com / ESPN / standings baselines",
+      "publication_date": "2024-04-15",
+      "access_date": "2026-08-10",
+      "teams": [
+        "milwaukee-bucks"
+      ],
+      "players": [],
+      "event_ids": [
+        "mil-2021-title"
+      ],
+      "audience_lane": "national_analysis",
+      "reaction_timing": "multi_year_hindsight",
+      "position_or_interpretation": "Dame-to-Milwaukee remembered as urgent Giannis-retention all-in.",
+      "sentiment_direction": "neutral_context",
+      "confidence": "Low",
+      "content_modes": [
+        "opinion",
+        "reporting"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Dame-to-Milwaukee remembered as urgent Giannis-retention all-in.",
+      "why_it_matters": "Keeps Priority B teams visible for league reactions without fake depth.",
+      "usage_limitations": "Skeleton only — not lead support; not fan consensus."
+    }
+  ],
+  "story_seeds": [],
+  "major_gaps": [
+    "Post-Dame fitness/chemistry reporting not ingested",
+    "No causal hinges authored yet"
+  ],
+  "activation_note": "Research corpus only. Story seeds and hinges remain inactive / may_lead=false until human calibration.",
+  "notes": "Priority B skeleton — verified starting-state / major-event coverage only."
+}

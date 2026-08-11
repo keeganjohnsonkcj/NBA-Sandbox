@@ -1,0 +1,81 @@
+{
+  "model_version": "team_intelligence_source_quality_v1",
+  "description": "Inspectable source-quality model for Team Intelligence Pack and verification-notes extensions. Distinguishes real factual history from characterization, analytics interpretation, opinion, fan belief, hindsight, speculation, and engagement bait.",
+  "source_types": [
+    "official",
+    "reference",
+    "transaction_reporting",
+    "local_beat",
+    "national_analysis",
+    "film_analytics",
+    "draft_scouting",
+    "firsthand",
+    "fan_community",
+    "retrospective",
+    "aggregation",
+    "editorial"
+  ],
+  "evidence_modes": [
+    "transaction_or_record",
+    "reporting",
+    "film_or_data",
+    "scouting",
+    "firsthand",
+    "opinion_or_analysis",
+    "community",
+    "retrospective",
+    "aggregation",
+    "opinion_or_speculation"
+  ],
+  "specificity_levels": [
+    "specific_article",
+    "specific_dataset",
+    "outlet_section",
+    "generic_homepage_hub"
+  ],
+  "time_proximity_levels": [
+    "contemporaneous",
+    "near_term_reassessment",
+    "multi_year_hindsight",
+    "unknown"
+  ],
+  "credibility_levels": [
+    "high",
+    "medium",
+    "low",
+    "unrated"
+  ],
+  "fields": {
+    "source_type": "Controlled type from source_types.",
+    "audience_lane": "Maps to reaction-taxonomy audience_lanes when applicable.",
+    "evidence_mode": "What kind of evidence the source usually provides.",
+    "original_reporting": "true when the outlet originated reporting rather than aggregating.",
+    "independence_group": "Stable group key; copies/aggregates share a group and do not count as independent.",
+    "specificity": "How specific the citation is; generic hubs cannot sole-support lead-worthy material.",
+    "time_proximity": "When the source spoke relative to the event.",
+    "credibility": "Authoring-time trust band.",
+    "known_bias_or_perspective": "Short note on viewpoint.",
+    "supports_fact": "May underwrite claim_tier=fact when used appropriately.",
+    "supports_characterization": "May underwrite sourced_characterization.",
+    "supports_inference_only": "Useful for inference scaffolding only.",
+    "may_support_lead": "Eligible as part of a multi-source lead gate; still never sole generic hub.",
+    "usage_note": "Hard limits for Results Brain use."
+  },
+  "lead_support_rules": [
+    "A generic news homepage / hub source cannot be the sole support beneath a potentially lead-worthy chain or hinge.",
+    "Editorial projections require multiple reviewed supports on intermediate nodes.",
+    "Aggregated copies are not independent sources.",
+    "Fan consensus requires multiple independent community signals; otherwise label representative_anecdote or unavailable.",
+    "All source_ids must resolve in data/sources/verification-notes.json."
+  ],
+  "generic_hub_source_ids": [
+    "nba-com-coverage",
+    "team-beat-coverage",
+    "espn-retrospectives",
+    "the-ringer-retrospectives",
+    "yahoo-sports-coverage",
+    "wikipedia-2020-draft",
+    "nba-teams",
+    "nba-2020-draft"
+  ]
+}

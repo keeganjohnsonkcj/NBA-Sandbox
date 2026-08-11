@@ -1,0 +1,178 @@
+{
+  "model_version": "team_intelligence_v1",
+  "identity": {
+    "team_id": "boston-celtics",
+    "team_name": "Boston Celtics",
+    "conference": "east",
+    "division": "Atlantic",
+    "research_depth": "scaffold",
+    "coverage_status": "priority_a_scaffold",
+    "coverage_start": "2020-draft",
+    "coverage_end": "2026-offseason",
+    "competitive_phase_2020": "contending",
+    "organizational_direction_2020": "Extend Tatum/Brown contention window.",
+    "core_players_2020": [
+      "name:jayson-tatum",
+      "name:jaylen-brown"
+    ],
+    "coach_2020": "Brad Stevens (2020-21)",
+    "decision_makers_2020": [
+      "Danny Ainge (2020-21)"
+    ],
+    "public_roster_priorities": [
+      {
+        "text": "Extend Tatum/Brown contention window.",
+        "claim_tier": "sourced_characterization",
+        "confidence": "Low",
+        "source_ids": [
+          "nba-2020-draft-results"
+        ]
+      }
+    ],
+    "draft_assets_and_constraints": "Selected at 14 and 30 in 2020 (via conveyance).",
+    "immediate_basketball_needs": [
+      "Playmaking",
+      "Bench scoring"
+    ],
+    "team_identity_style": {
+      "text": "Two-wing contender.",
+      "claim_tier": "sourced_characterization",
+      "confidence": "Low",
+      "source_ids": [
+        "nba-2020-draft-results"
+      ]
+    },
+    "locker_room_foundation": {
+      "text": "Scaffold coverage only — organizational culture not yet researched.",
+      "claim_tier": "strong_inference",
+      "confidence": "Low",
+      "source_ids": [
+        "nba-2020-draft-results"
+      ]
+    },
+    "starting_state_confidence": "Low",
+    "major_gaps": [
+      "Awaiting Round 2 research — scaffold only",
+      "Human context, hinges, and multi-source reactions not yet authored",
+      "Do not use as lead evidence until deep pack replaces this scaffold"
+    ]
+  },
+  "timeline_events": [
+    {
+      "event_id": "bos-2020-draft-14-30",
+      "date": "2020-11-18",
+      "year": 2020,
+      "season_id": "2020-21",
+      "event_type": "draft_selection",
+      "teams": [
+        "boston-celtics"
+      ],
+      "players": [
+        "aaron-nesmith",
+        "name:payton-pritchard-era-context"
+      ],
+      "description": "Boston selects at Nos. 14 and 30 in 2020 draft.",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "basketball-reference-2020-draft"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": null,
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "draft_path"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "bos-2024-title",
+      "date": "2024-06-17",
+      "year": 2024,
+      "season_id": "2023-24",
+      "event_type": "championship",
+      "teams": [
+        "boston-celtics"
+      ],
+      "players": [
+        "name:jayson-tatum",
+        "name:jaylen-brown"
+      ],
+      "description": "Boston wins 2024 NBA championship.",
+      "source_ids": [
+        "nba-2020-draft-results"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "bos-2020-draft-14-30",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "legacy"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    }
+  ],
+  "human_context": [],
+  "hinges": [],
+  "reactions": [
+    {
+      "reaction_id": "boston-celtics-scaffold-placeholder",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "basketball-reference-2020-draft"
+      ],
+      "author_or_person": "Draft-record baseline",
+      "outlet_or_platform": "NBA.com / Basketball-Reference",
+      "publication_date": "2020-11-18",
+      "access_date": "2026-08-10",
+      "teams": [
+        "boston-celtics"
+      ],
+      "players": [],
+      "event_ids": [
+        "bos-2020-draft-14-30"
+      ],
+      "audience_lane": "draft_scouting",
+      "reaction_timing": "draft_night",
+      "position_or_interpretation": "Scaffold: Tatum/Brown core remained East contender through mid-2020s.",
+      "sentiment_direction": "neutral_context",
+      "confidence": "Low",
+      "content_modes": [
+        "scouting"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Scaffold: Tatum/Brown core remained East contender through mid-2020s.",
+      "why_it_matters": "Placeholder until Round 2 reaction research.",
+      "usage_limitations": "Scaffold only — not lead support."
+    }
+  ],
+  "story_seeds": [],
+  "major_gaps": [
+    "Awaiting Round 2 research — scaffold only",
+    "Human context, hinges, and multi-source reactions not yet authored",
+    "Do not use as lead evidence until deep pack replaces this scaffold"
+  ],
+  "activation_note": "Research corpus only. Story seeds and hinges remain inactive / may_lead=false until human calibration.",
+  "notes": "Priority A scaffold — awaiting Round 2 deep research.",
+  "coverage_dimensions": {
+    "schema_completeness": "complete",
+    "factual_timeline_depth": "thin",
+    "human_organizational_depth": "thin",
+    "reaction_diversity": "thin",
+    "source_specificity": "moderate",
+    "causal_hinge_readiness": "thin",
+    "calibration_readiness": "not_ready"
+  }
+}

@@ -203,9 +203,25 @@ def build_lead_distribution_audit(cache: Dict[str, Any]) -> Dict[str, Any]:
         "scenario_count": len(roots),
         "lead_class_counts": dict(class_counts.most_common()),
         "lead_id_counts": dict(id_counts.most_common(20)),
+        "maxey_projection_leads": id_counts.get(
+            "editorial-chain:maxey-philadelphia-lebron-2026", 0
+        ),
         "maxey_leads": id_counts.get(
             "editorial-chain:maxey-philadelphia-lebron-2026", 0
         ),
+        "bane_rivalry_leads": id_counts.get(
+            "editorial-chain:bane-warriors-grizzlies-rivalry-personality", 0
+        ),
+        "gsw_bane_bridge_leads": id_counts.get(
+            "editorial-chain:gsw-bane-two-era-bridge", 0
+        ),
+        "haliburton_identity_braid_leads": id_counts.get(
+            "editorial-chain:haliburton-trade-indiana-identity-braid", 0
+        ),
+        "edwards_identity_leads": id_counts.get(
+            "editorial-chain:edwards-minnesota-franchise-identity", 0
+        ),
+        # Legacy alias: rivalry chain only (not GSW–Bane bridge).
         "bane_leads": id_counts.get(
             "editorial-chain:bane-warriors-grizzlies-rivalry-personality", 0
         ),

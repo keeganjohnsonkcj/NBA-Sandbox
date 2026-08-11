@@ -65,6 +65,14 @@ def main(argv: List[str] | None = None) -> int:
             [python, "tools/build_lead_audits.py", "--check"],
         ),
         (
+            "team intelligence audit",
+            [python, "tools/build_team_intelligence_audit.py", "--check"],
+        ),
+        (
+            "team intelligence source audit",
+            [python, "tools/build_team_intelligence_source_audit.py", "--check"],
+        ),
+        (
             "export audit",
             [python, "tools/audit_export.py"],
         ),

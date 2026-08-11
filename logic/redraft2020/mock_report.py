@@ -242,7 +242,7 @@ def sanitize_source_status(source_status: Dict[str, Any]) -> Dict[str, Any]:
     offline can imply a live fetch. Returns a deep copy; the input is untouched.
     """
     scrubbed = json.loads(json.dumps(source_status or {}))
-    for group in ("factual_sources", "style_inspiration"):
+    for group in ("factual_sources", "intelligence_sources", "style_inspiration"):
         for source in scrubbed.get(group) or []:
             if isinstance(source, dict):
                 source.pop("url", None)

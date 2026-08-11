@@ -1,0 +1,428 @@
+{
+  "model_version": "team_intelligence_story_patterns_v1",
+  "description": "Reusable consequence patterns for research and calibration. These are thinking atoms, not canned headlines, and do not automatically become lead candidates. Prefer mapping to existing Results Brain candidate classes when possible.",
+  "existing_candidate_class_reuse": [
+    "organizational_identity_chain",
+    "franchise_era_or_identity_disappears",
+    "franchise_loses_drafted_star",
+    "franchise_gains_different_star",
+    "explicit_top3_reassignment",
+    "localized_roster_consequence",
+    "league_incentive_shift",
+    "whole_board_cascade",
+    "downstream_trade"
+  ],
+  "patterns": [
+    {
+      "pattern_id": "homegrown_identity_disappears",
+      "label": "Homegrown identity disappears",
+      "maps_to_candidate_class": "franchise_era_or_identity_disappears",
+      "evidence_required": [
+        "Player was publicly/organizationally framed as franchise face or foundational young core piece",
+        "Dated presence on the historical team path",
+        "At least one sourced characterization of identity role"
+      ],
+      "causal_depth_required": "draft_path → identity formation → later organizational behavior",
+      "cover_worthy_when": "Removing the player erases a recognizable franchise era label fans actually used",
+      "normally_supporting_when": "Identity shift is real but a larger dated destination/trade hinge exists",
+      "lazy_versions_to_reject": [
+        "Team drafts someone else so identity changes",
+        "Generic 'everything is different' without naming the identity"
+      ],
+      "must_not_invent": [
+        "Exact alternate franchise face from outside Top 3",
+        "Guaranteed title in the alternate identity"
+      ]
+    },
+    {
+      "pattern_id": "locker_room_glue_never_arrives",
+      "label": "Locker-room glue never arrives",
+      "maps_to_candidate_class": "organizational_identity_chain",
+      "evidence_required": [
+        "Time-scoped sourced characterizations of leadership/locker-room role",
+        "Multiple independent supports preferred",
+        "Clear separation of characterization vs inference"
+      ],
+      "causal_depth_required": "presence → cultural function → organizational credibility or retention behavior",
+      "cover_worthy_when": "The cultural removal is the hinge for a later dated consequence",
+      "normally_supporting_when": "Culture note is real but not the strongest dated spine",
+      "lazy_versions_to_reject": [
+        "Universal personality claims from one profile",
+        "Good vibes without organizational consequence"
+      ],
+      "must_not_invent": [
+        "Universal trait language",
+        "Invented locker-room crises"
+      ]
+    },
+    {
+      "pattern_id": "dynasty_succession_bridge_appears",
+      "label": "Dynasty succession bridge appears",
+      "maps_to_candidate_class": "organizational_identity_chain",
+      "evidence_required": [
+        "Aging championship core still oriented to contention",
+        "Historical draft miss or bridge failure is documented",
+        "Counterfactual player supplies a credible bridge archetype"
+      ],
+      "causal_depth_required": "draft upgrade → runway change → later roster calculus (no invented trades)",
+      "cover_worthy_when": "The bridge rewrite changes a recognizable late-dynasty question",
+      "normally_supporting_when": "Local gain is smaller than an erased multi-year destination path elsewhere",
+      "lazy_versions_to_reject": [
+        "They would have won another title",
+        "Star definitely stays"
+      ],
+      "must_not_invent": [
+        "Exact replacement trades",
+        "Championship certainty"
+      ]
+    },
+    {
+      "pattern_id": "failed_pick_no_longer_causes_desperation",
+      "label": "Failed pick no longer causes desperation",
+      "maps_to_candidate_class": "localized_roster_consequence",
+      "evidence_required": [
+        "Historical pick underperformed relative to organizational expectation",
+        "Later desperation move or roster churn is documented",
+        "Counterfactual removes the failed path"
+      ],
+      "causal_depth_required": "failed pick → FO pressure → later move class",
+      "cover_worthy_when": "The desperation pattern is a named historical behavior, not vibes",
+      "normally_supporting_when": "Pressure change is real but quieter than a named trade erasure",
+      "lazy_versions_to_reject": [
+        "Any miss causes desperation",
+        "Invented panic trades"
+      ],
+      "must_not_invent": [
+        "Exact alternate panic trade"
+      ]
+    },
+    {
+      "pattern_id": "famous_trade_never_possible",
+      "label": "Famous trade never becomes possible",
+      "maps_to_candidate_class": "downstream_trade",
+      "evidence_required": [
+        "Named historical trade identity",
+        "Required prior player/asset presence",
+        "Source-backed transaction fact"
+      ],
+      "causal_depth_required": "required asset absent → exact trade cannot occur → franchise paths diverge",
+      "cover_worthy_when": "Trade is fan-famous and reshapes multiple franchises",
+      "normally_supporting_when": "Trade is real but a deeper organizational destination spine outranks it",
+      "lazy_versions_to_reject": [
+        "Invented replacement trade packages",
+        "Title claims from the trade erasure alone"
+      ],
+      "must_not_invent": [
+        "Replacement trade identities",
+        "Exact alternate destinations outside Top 3"
+      ]
+    },
+    {
+      "pattern_id": "rivalry_never_develops_same_conditions",
+      "label": "Rivalry never develops under the same conditions",
+      "maps_to_candidate_class": "organizational_identity_chain",
+      "evidence_required": [
+        "Recognized historical competitive meeting or rivalry phase",
+        "Material player participation or stylistic clash documented",
+        "Both sides' competitive phases identified"
+      ],
+      "causal_depth_required": "player/path removal → series/rivalry personality change (not invented series winner)",
+      "cover_worthy_when": "Fans recognize the rivalry and the missing piece was material",
+      "normally_supporting_when": "Series context exists but a larger franchise hinge leads",
+      "lazy_versions_to_reject": [
+        "They would have won the series",
+        "Rivalry invented from one regular-season game"
+      ],
+      "must_not_invent": [
+        "Alternate series winners",
+        "Finals outcomes"
+      ]
+    },
+    {
+      "pattern_id": "rebuild_ends_earlier",
+      "label": "Rebuild ends earlier",
+      "maps_to_candidate_class": "localized_roster_consequence",
+      "evidence_required": [
+        "Documented rebuild posture",
+        "Counterfactual supplies a primary engine or missing piece",
+        "Strong inference language only for timeline compression"
+      ],
+      "causal_depth_required": "acquisition → contention acceleration claim with humility",
+      "cover_worthy_when": "The rewrite clearly supplies the missing engine the rebuild hunted",
+      "normally_supporting_when": "Acceleration is plausible but undated or weakly sourced",
+      "lazy_versions_to_reject": [
+        "Instant contender language",
+        "Fake standings precision"
+      ],
+      "must_not_invent": [
+        "Exact playoff seeds as fact",
+        "Championship claims"
+      ]
+    },
+    {
+      "pattern_id": "rebuild_recession_continues",
+      "label": "Rebuild recession continues",
+      "maps_to_candidate_class": "localized_roster_consequence",
+      "evidence_required": [
+        "Historical young-core success that shortened the rebuild",
+        "Counterfactual removes that success path"
+      ],
+      "causal_depth_required": "missing foundation → prolonged lottery/retool pressure",
+      "cover_worthy_when": "The lost foundation is the franchise's actual climb engine",
+      "normally_supporting_when": "Quiet board with no famous trade — still valid supporting meaning",
+      "lazy_versions_to_reject": [
+        "Barely matters framing",
+        "Belittling quiet boards"
+      ],
+      "must_not_invent": [
+        "Guaranteed longer lottery streak as fact"
+      ]
+    },
+    {
+      "pattern_id": "front_office_survives_or_changes",
+      "label": "Front office survives or changes direction",
+      "maps_to_candidate_class": "organizational_identity_chain",
+      "evidence_required": [
+        "Documented FO tenure or direction shift",
+        "Roster-path success/failure linked carefully",
+        "Acknowledge non-basketball factors when present"
+      ],
+      "causal_depth_required": "roster path → credibility → FO continuity (usually inference)",
+      "cover_worthy_when": "FO change is public and tightly timed to the path",
+      "normally_supporting_when": "Personal/contract factors make FO survival weakly supported",
+      "lazy_versions_to_reject": [
+        "GM definitely fired/stays solely because of one pick"
+      ],
+      "must_not_invent": [
+        "Personnel decisions as certain facts in counterfactuals"
+      ]
+    },
+    {
+      "pattern_id": "coach_credibility_shift",
+      "label": "Coach retains or loses organizational credibility",
+      "maps_to_candidate_class": "organizational_identity_chain",
+      "evidence_required": [
+        "Coach tenure facts",
+        "Sourced evaluations of fit with young core",
+        "Humility about multi-cause firings"
+      ],
+      "causal_depth_required": "roster path → coach evaluation environment",
+      "cover_worthy_when": "Coach/player partnership was a public identity (e.g. rising young core)",
+      "normally_supporting_when": "Coaching change has many causes",
+      "lazy_versions_to_reject": [
+        "One player caused the firing as fact"
+      ],
+      "must_not_invent": [
+        "Exact alternate coaching hires"
+      ]
+    },
+    {
+      "pattern_id": "all_in_move_loses_sense",
+      "label": "All-in move no longer makes sense",
+      "maps_to_candidate_class": "organizational_identity_chain",
+      "evidence_required": [
+        "Historical all-in transaction or max-level commitment",
+        "Foundation player/path that made the commitment coherent",
+        "Strong inference labeling"
+      ],
+      "causal_depth_required": "foundation removed → all-in logic weakens → later destination path changes",
+      "cover_worthy_when": "All-in step is named and fan-famous",
+      "normally_supporting_when": "Intermediate node only beneath a larger destination claim",
+      "lazy_versions_to_reject": [
+        "They never try again",
+        "Invented alternate stars acquired"
+      ],
+      "must_not_invent": [
+        "Exact alternate all-in targets"
+      ]
+    },
+    {
+      "pattern_id": "future_destination_loses_foundation",
+      "label": "Future destination loses its foundation",
+      "maps_to_candidate_class": "organizational_identity_chain",
+      "evidence_required": [
+        "Dated real destination event",
+        "Multi-node organizational chain",
+        "Multiple reviewed supports; projection labeled"
+      ],
+      "causal_depth_required": "2020 trigger → org transformation → erased destination",
+      "cover_worthy_when": "Destination is a recognizable league event years later",
+      "normally_supporting_when": "Evidence chain incomplete",
+      "lazy_versions_to_reject": [
+        "Invented alternate destinations stated as fact"
+      ],
+      "must_not_invent": [
+        "Exact alternate free-agent destinations as fact",
+        "Ring counts"
+      ]
+    },
+    {
+      "pattern_id": "copycat_league_strategy_changes",
+      "label": "Copycat league strategy changes",
+      "maps_to_candidate_class": "league_incentive_shift",
+      "evidence_required": [
+        "Documented strategic fad or copycat behavior",
+        "Link to the erased success/failure path"
+      ],
+      "causal_depth_required": "outcome visibility → league imitation incentives",
+      "cover_worthy_when": "The strategy became a league talking point",
+      "normally_supporting_when": "Incentive shift is diffuse",
+      "lazy_versions_to_reject": [
+        "Whole league copies one team overnight"
+      ],
+      "must_not_invent": [
+        "Fabricated league mandates"
+      ]
+    },
+    {
+      "pattern_id": "tanking_less_attractive",
+      "label": "Tanking becomes less attractive",
+      "maps_to_candidate_class": "league_incentive_shift",
+      "evidence_required": [
+        "Lottery/tanking incentive context",
+        "Class outcome that reshaped perceived value of tanking"
+      ],
+      "causal_depth_required": "class result → incentive perception",
+      "cover_worthy_when": "Board stacks complementary pieces and exposes rebuild risk",
+      "normally_supporting_when": "Quiet boards where incentive language is the best honest lead",
+      "lazy_versions_to_reject": [
+        "Tanking dies forever"
+      ],
+      "must_not_invent": [
+        "Lottery-rule inventions"
+      ]
+    },
+    {
+      "pattern_id": "draft_archetype_valuation_changes",
+      "label": "Draft archetype valuation changes",
+      "maps_to_candidate_class": "league_incentive_shift",
+      "evidence_required": [
+        "Archetype success/failure in class",
+        "Scouting conversation shift"
+      ],
+      "causal_depth_required": "visible outcome → valuation shift",
+      "cover_worthy_when": "Late-pick or complementary archetype revalues the market",
+      "normally_supporting_when": "Valuation note without franchise hinge",
+      "lazy_versions_to_reject": [
+        "One player rewrites all scouting forever"
+      ],
+      "must_not_invent": [
+        "Fake consensus boards"
+      ]
+    },
+    {
+      "pattern_id": "late_pick_success_changes_scouting",
+      "label": "Late-pick success changes scouting behavior",
+      "maps_to_candidate_class": "league_incentive_shift",
+      "evidence_required": [
+        "Late-first or second-round success path",
+        "Documented 'steal' narrative in hindsight"
+      ],
+      "causal_depth_required": "steal visibility → process humility / board risk",
+      "cover_worthy_when": "The steal becomes a league parable",
+      "normally_supporting_when": "Useful rabbit hole beneath a larger erasure",
+      "lazy_versions_to_reject": [
+        "Every team drafts stars late now"
+      ],
+      "must_not_invent": [
+        "Exact future steal identities"
+      ]
+    },
+    {
+      "pattern_id": "contract_market_shifts",
+      "label": "Contract market shifts",
+      "maps_to_candidate_class": "localized_roster_consequence",
+      "evidence_required": [
+        "Named extension/contract fact",
+        "Market-comp implication labeled as inference"
+      ],
+      "causal_depth_required": "player path → contract → market comps",
+      "cover_worthy_when": "Contract was a landmark comp for an archetype",
+      "normally_supporting_when": "Cap/contract is secondary to on-court hinge",
+      "lazy_versions_to_reject": [
+        "Cap apocalypse language",
+        "Fake precise APR numbers as simulation truth"
+      ],
+      "must_not_invent": [
+        "Exact alternate contract figures as fact"
+      ]
+    },
+    {
+      "pattern_id": "star_legacy_opportunity_disappears",
+      "label": "Star’s legacy opportunity disappears",
+      "maps_to_candidate_class": "organizational_identity_chain",
+      "evidence_required": [
+        "Dated destination or chase context",
+        "Legacy framing present in coverage",
+        "Projection labeled; no ring invention"
+      ],
+      "causal_depth_required": "foundation → destination → legacy chase stakes",
+      "cover_worthy_when": "Legacy chase is the public meaning of the destination",
+      "normally_supporting_when": "Legacy language outruns evidence",
+      "lazy_versions_to_reject": [
+        "They win a ring",
+        "Legacy ruined forever as fact"
+      ],
+      "must_not_invent": [
+        "Ring counts",
+        "Award tallies as counterfactual facts"
+      ]
+    },
+    {
+      "pattern_id": "conference_path_opens_or_tightens",
+      "label": "Conference path opens or tightens",
+      "maps_to_candidate_class": "whole_board_cascade",
+      "evidence_required": [
+        "Multiple franchise path changes in one conference",
+        "No invented series winners"
+      ],
+      "causal_depth_required": "cluster of erased paths → landscape pressure",
+      "cover_worthy_when": "Several real hinges move the same conference climate",
+      "normally_supporting_when": "Breadth without depth; deeper spine should lead",
+      "lazy_versions_to_reject": [
+        "Conference is totally rewritten from one role player"
+      ],
+      "must_not_invent": [
+        "Exact Finals matchups as fact"
+      ]
+    },
+    {
+      "pattern_id": "player_personality_changes_public_identity",
+      "label": "Player’s personality changes a team’s public identity",
+      "maps_to_candidate_class": "organizational_identity_chain",
+      "evidence_required": [
+        "Sourced public-identity characterizations",
+        "Time scope",
+        "No universal trait flag"
+      ],
+      "causal_depth_required": "player public role → franchise brand/identity",
+      "cover_worthy_when": "The personality was the franchise's public face",
+      "normally_supporting_when": "Personality note without organizational hinge",
+      "lazy_versions_to_reject": [
+        "Vibes-only headlines"
+      ],
+      "must_not_invent": [
+        "Universal personality facts"
+      ]
+    },
+    {
+      "pattern_id": "quiet_role_player_tactical_loss",
+      "label": "Quiet role-player loss creates a specific tactical problem",
+      "maps_to_candidate_class": "localized_roster_consequence",
+      "evidence_required": [
+        "Specific tactical role (spacing, weakside, switching, etc.)",
+        "Documented usage in a competitive window"
+      ],
+      "causal_depth_required": "role removed → specific team-building problem",
+      "cover_worthy_when": "Best honest answer on a quiet board",
+      "normally_supporting_when": "Always valuable as rabbit hole beneath louder hinges",
+      "lazy_versions_to_reject": [
+        "Barely matters",
+        "Generic depth loss"
+      ],
+      "must_not_invent": [
+        "Invented injuries or scheme overhauls as fact"
+      ]
+    }
+  ]
+}

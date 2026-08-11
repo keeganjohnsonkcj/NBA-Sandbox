@@ -187,6 +187,14 @@ def load_data_pack(data_root: Optional[Path] = None) -> DataPack:
         for row in (chains_doc.get("chains") or [])
         if isinstance(row, dict) and row.get("chain_id") and row.get("trigger_player_id")
     ]
+    from .editorial_brain import validate_editorial_event_chains
+
+    chain_errors = validate_editorial_event_chains(editorial_event_chains)
+    if chain_errors:
+        raise ValueError(
+            "editorial-event-chains failed chronology/public-copy validation:\n- "
+            + "\n- ".join(chain_errors[:20])
+        )
     editorial_event_chains_by_player: Dict[str, List[Dict[str, Any]]] = {}
     for row in editorial_event_chains:
         editorial_event_chains_by_player.setdefault(

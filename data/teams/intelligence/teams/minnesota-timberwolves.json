@@ -1,0 +1,641 @@
+{
+  "model_version": "team_intelligence_v1",
+  "identity": {
+    "team_id": "minnesota-timberwolves",
+    "team_name": "Minnesota Timberwolves",
+    "conference": "west",
+    "division": "Northwest",
+    "research_depth": "deep",
+    "coverage_status": "priority_a_round1",
+    "coverage_start": "2020-draft",
+    "coverage_end": "2026-offseason",
+    "competitive_phase_2020": "rebuilding",
+    "organizational_direction_2020": "Build a co-star creator beside Karl-Anthony Towns after years of lottery cycling and backcourt churn.",
+    "core_players_2020": [
+      "name:karl-anthony-towns",
+      "name:dangelo-russell"
+    ],
+    "coach_2020": "Ryan Saunders (entering 2020-21; Finch midseason later)",
+    "decision_makers_2020": [
+      "Gersson Rosas"
+    ],
+    "public_roster_priorities": [
+      {
+        "text": "Hunt a dynamic perimeter creator who can grow beside Towns.",
+        "claim_tier": "sourced_characterization",
+        "confidence": "Medium",
+        "source_ids": [
+          "nba-2020-draft-results",
+          "ti-edwards-realgm-prospect",
+          "ti-edwards-espn-accomplishments"
+        ]
+      }
+    ],
+    "draft_assets_and_constraints": "Owned 2020 No. 1 overall pick.",
+    "immediate_basketball_needs": [
+      "Primary on-ball creation",
+      "Shot creation pressure on the wing",
+      "Long-term co-star upside"
+    ],
+    "team_identity_style": {
+      "text": "Elite offensive big without a settled perimeter identity.",
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "source_ids": [
+        "ti-edwards-startribune-face",
+        "ti-edwards-espn-accomplishments"
+      ]
+    },
+    "locker_room_foundation": {
+      "text": "Towns remained the franchise pillar; cultural stability was still forming.",
+      "claim_tier": "strong_inference",
+      "confidence": "Low",
+      "source_ids": [
+        "ti-edwards-startribune-face"
+      ]
+    },
+    "starting_state_confidence": "Medium",
+    "major_gaps": [
+      "Rosas/Finch front-office tension needs more primary local sourcing",
+      "Fan-community reaction sampling still thin"
+    ]
+  },
+  "timeline_events": [
+    {
+      "event_id": "min-2020-draft-edwards-1",
+      "date": "2020-11-18",
+      "year": 2020,
+      "season_id": "2020-21",
+      "event_type": "draft_selection",
+      "teams": [
+        "minnesota-timberwolves"
+      ],
+      "players": [
+        "anthony-edwards"
+      ],
+      "description": "Minnesota selects Anthony Edwards No. 1 overall.",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "basketball-reference-2020-draft"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": null,
+      "downstream_event_ids": [
+        "min-finches-hired",
+        "min-edwards-becomes-face",
+        "min-towns-gobert-2022"
+      ],
+      "impact_domains": [
+        "draft_path",
+        "organizational_identity"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "min-finches-hired",
+      "date": "2021-02-22",
+      "year": 2021,
+      "season_id": "2020-21",
+      "event_type": "coaching_change",
+      "teams": [
+        "minnesota-timberwolves"
+      ],
+      "players": [],
+      "description": "Timberwolves hire Chris Finch as head coach during Edwards' rookie season.",
+      "source_ids": [
+        "ti-wolves-finches-hired"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "min-2020-draft-edwards-1",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "coaching",
+        "organizational_identity"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "min-edwards-becomes-face",
+      "date": "2024-05-01",
+      "year": 2024,
+      "season_id": "2023-24",
+      "event_type": "organizational_identity",
+      "teams": [
+        "minnesota-timberwolves"
+      ],
+      "players": [
+        "anthony-edwards"
+      ],
+      "description": "Edwards becomes Minnesota's explosive perimeter identity and homegrown face through the early contention climb.",
+      "source_ids": [
+        "ti-edwards-espn-accomplishments",
+        "ti-edwards-startribune-face"
+      ],
+      "claim_tier": "sourced_characterization",
+      "certainty": "strong_inference",
+      "required_prior_event_id": "min-finches-hired",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "organizational_identity",
+        "leadership"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false
+    },
+    {
+      "event_id": "min-towns-gobert-2022",
+      "date": "2022-07-06",
+      "year": 2022,
+      "season_id": "2022-23",
+      "event_type": "trade",
+      "teams": [
+        "minnesota-timberwolves",
+        "utah-jazz"
+      ],
+      "players": [
+        "name:rudy-gobert"
+      ],
+      "description": "Minnesota acquires Rudy Gobert, shifting toward a defense-first contention construction around Edwards and Towns.",
+      "source_ids": [
+        "ti-gobert-trade-nba",
+        "ti-gobert-trade-startribune"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "min-2020-draft-edwards-1",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "contender_window",
+        "team_building"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "strong_inference",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [
+        "ti-edwards-espn-accomplishments",
+        "ti-edwards-startribune-face"
+      ],
+      "dependency_note": "Trade interpreted as win-now move organizing around Edwards' ascending perimeter identity beside Towns."
+    },
+    {
+      "event_id": "min-playoffs-2022",
+      "date": "2022-04-15",
+      "year": 2022,
+      "season_id": "2021-22",
+      "event_type": "playoff_outcome",
+      "teams": [
+        "minnesota-timberwolves"
+      ],
+      "players": [
+        "anthony-edwards"
+      ],
+      "description": "Timberwolves return to playoffs in Edwards' second season.",
+      "source_ids": [
+        "ti-gobert-trade-nba",
+        "ti-edwards-espn-accomplishments"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "min-finches-hired",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "contender_window"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "min-edwards-all-star-2023",
+      "date": "2023-02-19",
+      "year": 2023,
+      "season_id": "2022-23",
+      "event_type": "award_identity",
+      "teams": [
+        "minnesota-timberwolves"
+      ],
+      "players": [
+        "anthony-edwards"
+      ],
+      "description": "Anthony Edwards selected as an NBA All-Star.",
+      "source_ids": [
+        "ti-edwards-espn-accomplishments",
+        "ti-edwards-startribune-face"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "min-playoffs-2022",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "organizational_identity"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    }
+  ],
+  "human_context": [
+    {
+      "context_id": "min-edwards-homegrown-face",
+      "subject": "anthony-edwards",
+      "start_season": "2021-22",
+      "end_season": "2025-26",
+      "impact_domains": [
+        "organizational_identity",
+        "emotional_tone",
+        "fan_connection"
+      ],
+      "source_said": "Coverage repeatedly frames Edwards as Minnesota's ascending star and public face of the climb.",
+      "multi_source_agreement": "National and local framing converge on Edwards as the franchise's offensive engine and brand centerpiece.",
+      "brain_inference": "Removing Edwards' draft path erases the homegrown identity that organized Minnesota's contention era narrative.",
+      "editorial_projection": "",
+      "cannot_safely_conclude": "Cannot conclude Minnesota fails to contend with a different No. 1 or invent Edwards' alternate destination.",
+      "source_ids": [
+        "ti-edwards-espn-accomplishments",
+        "ti-edwards-startribune-face",
+        "ti-edwards-realgm-prospect"
+      ],
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "universal_trait": false
+    },
+    {
+      "context_id": "min-gobert-win-now-calculus",
+      "subject": "golden-state-warriors",
+      "start_season": "2022-23",
+      "end_season": "2024-25",
+      "impact_domains": [
+        "front_office_confidence",
+        "team_building"
+      ],
+      "source_said": "Local and national reporting framed the Gobert trade as a bold win-now gamble beside Towns and a rising Edwards.",
+      "multi_source_agreement": "Coverage agreed Minnesota paid a premium for defensive identity without resolving fit questions immediately.",
+      "brain_inference": "The trade's meaning depends on Edwards remaining the organizing perimeter star — a different No. 1 pick rewrites the calculus.",
+      "editorial_projection": "",
+      "cannot_safely_conclude": "Cannot declare the trade succeeded or failed as universal fact.",
+      "source_ids": [
+        "ti-gobert-trade-startribune",
+        "ti-gobert-trade-nba"
+      ],
+      "claim_tier": "strong_inference",
+      "confidence": "Medium",
+      "universal_trait": false
+    },
+    {
+      "context_id": "min-finch-development-culture",
+      "subject": "anthony-edwards",
+      "start_season": "2020-21",
+      "end_season": "2022-23",
+      "impact_domains": [
+        "coaching",
+        "player_development"
+      ],
+      "source_said": "Finch's arrival coincided with Edwards' on-court maturation in national and local coverage.",
+      "multi_source_agreement": "Finch hire treated as stabilizing coaching change during rebuild.",
+      "brain_inference": "Coaching continuity is part of Edwards' development arc, not independent of draft path.",
+      "editorial_projection": "",
+      "cannot_safely_conclude": "Cannot attribute all Edwards growth to Finch alone.",
+      "source_ids": [
+        "ti-wolves-finches-hired",
+        "ti-edwards-espn-accomplishments"
+      ],
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "universal_trait": false
+    }
+  ],
+  "hinges": [
+    {
+      "hinge_id": "min-edwards-identity-hinge",
+      "required_prior_facts": [
+        "Edwards is drafted by Minnesota in 2020",
+        "Edwards remains the franchise's ascending perimeter engine"
+      ],
+      "causal_nodes": [
+        {
+          "event_id": "min-2020-draft-edwards-1",
+          "role": "trigger"
+        },
+        {
+          "event_id": "min-edwards-becomes-face",
+          "role": "identity"
+        },
+        {
+          "event_id": "min-towns-gobert-2022",
+          "role": "construction"
+        }
+      ],
+      "broken_path": "If Edwards never reaches Minnesota, the historical Edwards-era homegrown identity and the defense-first climb around that engine do not form in the same way.",
+      "teams_reached": [
+        "minnesota-timberwolves"
+      ],
+      "players_reached": [
+        "anthony-edwards",
+        "name:karl-anthony-towns"
+      ],
+      "immediate_team_impact": "No. 1 path and perimeter identity rewrite.",
+      "league_impact": "West contention landscape loses Minnesota's historical engine path.",
+      "long_range_consequence": "Franchise face, Gobert-era construction logic, and playoff identity all require a different organizing star.",
+      "human_organizational_consequence": "Homegrown swagger and fan attachment tied to Edwards' rise disappear.",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "ti-edwards-espn-accomplishments",
+        "ti-gobert-trade-nba"
+      ],
+      "terminal_claim_tier": "strong_inference",
+      "confidence": "Medium",
+      "cannot_safely_conclude": "Do not invent who Minnesota becomes instead, or declare titles erased as fact.",
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false
+    },
+    {
+      "hinge_id": "min-gobert-construction-hinge",
+      "required_prior_facts": [
+        "Gobert acquired by Minnesota in 2022"
+      ],
+      "causal_nodes": [
+        {
+          "event_id": "min-towns-gobert-2022",
+          "role": "trigger"
+        },
+        {
+          "event_id": "min-edwards-becomes-face",
+          "role": "organizer"
+        }
+      ],
+      "broken_path": "Without Edwards in Minnesota, the Gobert-era construction narrative loses its perimeter anchor.",
+      "teams_reached": [
+        "minnesota-timberwolves",
+        "utah-jazz"
+      ],
+      "players_reached": [
+        "anthony-edwards",
+        "name:rudy-gobert"
+      ],
+      "immediate_team_impact": "Twin-towers defensive identity loses its Edwards engine.",
+      "league_impact": "Utah rebuild and Minnesota contention arcs both diverge.",
+      "long_range_consequence": "2020s Wolves identity requires different star pairing logic.",
+      "human_organizational_consequence": "Fan expectations around homegrown star path reset.",
+      "source_ids": [
+        "ti-gobert-trade-nba",
+        "ti-gobert-trade-startribune",
+        "ti-edwards-startribune-face"
+      ],
+      "terminal_claim_tier": "strong_inference",
+      "confidence": "Medium",
+      "cannot_safely_conclude": "Do not invent alternate trade packages.",
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false
+    }
+  ],
+  "reactions": [
+    {
+      "reaction_id": "min-draft-night-edwards-scouting",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "ti-edwards-realgm-prospect",
+        "ti-edwards-espn-accomplishments"
+      ],
+      "author_or_person": "Draft scouting desks",
+      "outlet_or_platform": "RealGM / NBA.com draft record",
+      "publication_date": "2020-11-18",
+      "access_date": "2026-08-10",
+      "teams": [
+        "minnesota-timberwolves"
+      ],
+      "players": [
+        "anthony-edwards"
+      ],
+      "event_ids": [
+        "min-2020-draft-edwards-1"
+      ],
+      "audience_lane": "draft_scouting",
+      "reaction_timing": "draft_night",
+      "position_or_interpretation": "Edwards as the clearest athletic shot-creation upside at 1.",
+      "sentiment_direction": "positive_upside",
+      "confidence": "Medium",
+      "content_modes": [
+        "scouting",
+        "opinion"
+      ],
+      "consensus_label": "multi_source_agreement",
+      "paraphrase": "Draft night broadly treated Edwards as the high-upside scoring creator Minnesota needed beside Towns.",
+      "why_it_matters": "Sets the expected identity the counterfactual must replace.",
+      "usage_limitations": "Not proof of later stardom; scouting-era characterization."
+    },
+    {
+      "reaction_id": "min-hindsight-edwards-face",
+      "source_ids": [
+        "ti-edwards-espn-accomplishments",
+        "ti-edwards-startribune-face"
+      ],
+      "author_or_person": "Jim Souhan / ESPN retrospective",
+      "outlet_or_platform": "Star Tribune / ESPN",
+      "publication_date": "2024-06-01",
+      "access_date": "2026-08-10",
+      "teams": [
+        "minnesota-timberwolves"
+      ],
+      "players": [
+        "anthony-edwards"
+      ],
+      "event_ids": [
+        "min-edwards-becomes-face"
+      ],
+      "audience_lane": "hindsight_retrospective",
+      "reaction_timing": "multi_year_hindsight",
+      "position_or_interpretation": "Edwards became the franchise face faster than many draft-night skeptics expected.",
+      "sentiment_direction": "vindicated_upside",
+      "confidence": "Medium",
+      "content_modes": [
+        "retrospective",
+        "opinion"
+      ],
+      "consensus_label": "multi_source_agreement",
+      "paraphrase": "Hindsight reframes the pick less as raw tools and more as identity founding.",
+      "why_it_matters": "World-vs-nerds gap: athletic upside talk became franchise-era talk.",
+      "usage_limitations": "Hindsight bias risk; keep timed as retrospective."
+    },
+    {
+      "reaction_id": "min-gobert-trade-local",
+      "source_ids": [
+        "ti-gobert-trade-startribune",
+        "ti-gobert-trade-nba"
+      ],
+      "author_or_person": "Star Tribune beat",
+      "outlet_or_platform": "Star Tribune",
+      "publication_date": "2022-07-01",
+      "access_date": "2026-08-10",
+      "teams": [
+        "minnesota-timberwolves"
+      ],
+      "players": [
+        "name:rudy-gobert",
+        "anthony-edwards"
+      ],
+      "event_ids": [
+        "min-towns-gobert-2022"
+      ],
+      "audience_lane": "local_beat_reporting",
+      "reaction_timing": "immediate_aftermath",
+      "position_or_interpretation": "Bold win-now move pairing Gobert with Towns and Edwards.",
+      "sentiment_direction": "polarized",
+      "confidence": "Medium",
+      "content_modes": [
+        "reporting",
+        "opinion"
+      ],
+      "consensus_label": "contested",
+      "paraphrase": "Local market split between excitement and sticker-shock at the package cost.",
+      "why_it_matters": "Contemporary polarity on a major construction hinge.",
+      "usage_limitations": "Trade-night reaction ≠ long-term evaluation."
+    },
+    {
+      "reaction_id": "min-edwards-milestone-national",
+      "source_ids": [
+        "ti-edwards-espn-accomplishments"
+      ],
+      "author_or_person": "ESPN NBA staff",
+      "outlet_or_platform": "ESPN",
+      "publication_date": "2024-05-15",
+      "access_date": "2026-08-10",
+      "teams": [
+        "minnesota-timberwolves"
+      ],
+      "players": [
+        "anthony-edwards"
+      ],
+      "event_ids": [
+        "min-edwards-all-star-2023"
+      ],
+      "audience_lane": "national_analysis",
+      "reaction_timing": "multi_year_hindsight",
+      "position_or_interpretation": "Edwards' early-career milestones validate the No. 1 selection.",
+      "sentiment_direction": "affirming",
+      "confidence": "Medium",
+      "content_modes": [
+        "opinion",
+        "retrospective"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "National milestone piece treats Edwards as ascendant star, not raw project.",
+      "why_it_matters": "Supports franchise-face characterization with dated national framing.",
+      "usage_limitations": "Single-outlet milestone framing; not multi-community consensus."
+    },
+    {
+      "reaction_id": "min-edwards-film-creation-pre-draft",
+      "source_ids": [
+        "ti-edwards-realgm-prospect"
+      ],
+      "author_or_person": "RealGM prospect analysis",
+      "outlet_or_platform": "RealGM",
+      "publication_date": "2020-10-15",
+      "access_date": "2026-08-10",
+      "teams": [
+        "minnesota-timberwolves"
+      ],
+      "players": [
+        "anthony-edwards"
+      ],
+      "event_ids": [
+        "min-2020-draft-edwards-1"
+      ],
+      "audience_lane": "film_analytics_analysis",
+      "reaction_timing": "pre_draft",
+      "position_or_interpretation": "Film/scouting breakdown stressed isolation shot-making toolkit and creation upside, not only raw athleticism.",
+      "sentiment_direction": "analytical",
+      "confidence": "Medium",
+      "content_modes": [
+        "film_work",
+        "scouting"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Prospect film work framed Edwards as a separation creator with jumper volume questions — a creation lens beside athleticism headlines.",
+      "why_it_matters": "Supplies the nerd-lane half of world-vs-nerds for Edwards.",
+      "usage_limitations": "One prospect report; not a multi-scout survey."
+    }
+  ],
+  "story_seeds": [
+    {
+      "seed_id": "min-seed-homegrown-identity",
+      "pattern_id": "homegrown_identity_disappears",
+      "summary": "Pulling Edwards into another Top 3 slot erases Minnesota's homegrown face path.",
+      "teams": [
+        "minnesota-timberwolves"
+      ],
+      "players": [
+        "anthony-edwards"
+      ],
+      "hinge_ids": [
+        "min-edwards-identity-hinge"
+      ],
+      "claim_tier": "strong_inference",
+      "status": "inactive",
+      "may_lead": false,
+      "recommended_status": "ready_for_calibration",
+      "evidence_readiness": "high",
+      "cover_worthiness": "high_when_edwards_pulled"
+    },
+    {
+      "seed_id": "min-seed-gobert-calculus",
+      "pattern_id": "famous_trade_never_possible",
+      "summary": "Edwards removal rewrites whether Minnesota makes the Gobert win-now swing.",
+      "teams": [
+        "minnesota-timberwolves"
+      ],
+      "players": [
+        "anthony-edwards",
+        "name:rudy-gobert"
+      ],
+      "hinge_ids": [
+        "min-gobert-construction-hinge"
+      ],
+      "claim_tier": "strong_inference",
+      "status": "inactive",
+      "may_lead": false,
+      "recommended_status": "supporting_only",
+      "evidence_readiness": "medium",
+      "cover_worthiness": "supporting"
+    }
+  ],
+  "major_gaps": [
+    "Rosas/Finch front-office tension needs more primary local sourcing",
+    "Fan-community reaction sampling still thin"
+  ],
+  "activation_note": "Research corpus only. Story seeds and hinges remain inactive / may_lead=false until human calibration.",
+  "notes": "Round 1 deep pack — exact-article sourcing only for characterizations.",
+  "coverage_dimensions": {
+    "schema_completeness": "complete",
+    "factual_timeline_depth": "substantial",
+    "human_organizational_depth": "moderate",
+    "reaction_diversity": "substantial",
+    "source_specificity": "substantial",
+    "causal_hinge_readiness": "substantial",
+    "calibration_readiness": "ready_with_gaps"
+  }
+}

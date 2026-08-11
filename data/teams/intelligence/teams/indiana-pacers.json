@@ -1,0 +1,631 @@
+{
+  "model_version": "team_intelligence_v1",
+  "identity": {
+    "team_id": "indiana-pacers",
+    "team_name": "Indiana Pacers",
+    "conference": "east",
+    "division": "Central",
+    "research_depth": "deep",
+    "coverage_status": "priority_a_round1",
+    "coverage_start": "2020-draft",
+    "coverage_end": "2026-offseason",
+    "competitive_phase_2020": "stalled",
+    "organizational_direction_2020": "Find a lead creator to escape mid-tier East stasis.",
+    "core_players_2020": [
+      "name:domantas-sabonis",
+      "name:malcolm-brogdon"
+    ],
+    "coach_2020": "Nate Bjorkgren (2020-21)",
+    "decision_makers_2020": [
+      "Chad Buchanan",
+      "name:kevin-pritchard-era-context"
+    ],
+    "public_roster_priorities": [
+      {
+        "text": "Acquire primary creation; later rebuild around pace/passing.",
+        "claim_tier": "sourced_characterization",
+        "confidence": "Medium",
+        "source_ids": [
+          "ti-sabonis-trade-nba",
+          "ti-hali-hindsight-ringer"
+        ]
+      }
+    ],
+    "draft_assets_and_constraints": "No Top 3 pick; Haliburton arrives via 2022 trade.",
+    "immediate_basketball_needs": [
+      "Lead creator",
+      "Modern offensive identity"
+    ],
+    "team_identity_style": {
+      "text": "Steady East team without a signature offensive engine in 2020.",
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "source_ids": [
+        "ti-hali-hindsight-ringer",
+        "ti-indiana-in-season-tournament"
+      ]
+    },
+    "locker_room_foundation": {
+      "text": "Professional mid-tier culture awaiting a transformative creator.",
+      "claim_tier": "strong_inference",
+      "confidence": "Low",
+      "source_ids": [
+        "ti-pacers-carlisle-return"
+      ]
+    },
+    "starting_state_confidence": "Medium",
+    "major_gaps": [
+      "Post-trade Carlisle culture local sourcing can be deepened"
+    ]
+  },
+  "timeline_events": [
+    {
+      "event_id": "ind-carlisle-hired-2021",
+      "date": "2021-06-24",
+      "year": 2021,
+      "season_id": "2021-22",
+      "event_type": "coaching_change",
+      "teams": [
+        "indiana-pacers"
+      ],
+      "players": [],
+      "description": "Pacers hire Rick Carlisle as head coach.",
+      "source_ids": [
+        "ti-pacers-carlisle-return"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": null,
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "coaching"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "ind-hali-acquired-2022",
+      "date": "2022-02-08",
+      "year": 2022,
+      "season_id": "2021-22",
+      "event_type": "trade",
+      "teams": [
+        "indiana-pacers",
+        "sacramento-kings"
+      ],
+      "players": [
+        "tyrese-haliburton",
+        "name:domantas-sabonis"
+      ],
+      "description": "Indiana acquires Haliburton for Sabonis in the historical swap.",
+      "source_ids": [
+        "ti-sabonis-trade-nba",
+        "ti-sabonis-trade-si"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "ind-carlisle-hired-2021",
+      "downstream_event_ids": [
+        "ind-hali-offense-identity",
+        "ind-ist-final-2023"
+      ],
+      "impact_domains": [
+        "downstream_trade",
+        "organizational_identity"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "ind-hali-offense-identity",
+      "date": "2024-05-01",
+      "year": 2024,
+      "season_id": "2023-24",
+      "event_type": "organizational_identity",
+      "teams": [
+        "indiana-pacers"
+      ],
+      "players": [
+        "tyrese-haliburton"
+      ],
+      "description": "Indiana's offense becomes organized around Haliburton's creation and pace identity.",
+      "source_ids": [
+        "ti-hali-hindsight-ringer",
+        "ti-sabonis-trade-nba"
+      ],
+      "claim_tier": "sourced_characterization",
+      "certainty": "strong_inference",
+      "required_prior_event_id": "ind-hali-acquired-2022",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "organizational_identity",
+        "contender_window"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false
+    },
+    {
+      "event_id": "ind-ist-final-2023",
+      "date": "2023-12-08",
+      "year": 2023,
+      "season_id": "2023-24",
+      "event_type": "playoff_outcome",
+      "teams": [
+        "indiana-pacers"
+      ],
+      "players": [
+        "tyrese-haliburton"
+      ],
+      "description": "Pacers advance through 2023 In-Season Tournament semifinals toward the final.",
+      "source_ids": [
+        "ti-indiana-in-season-tournament",
+        "ti-hali-hindsight-ringer"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "ind-hali-acquired-2022",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "contender_window"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "ind-sabonis-departure-context",
+      "date": "2022-02-08",
+      "year": 2022,
+      "season_id": "2021-22",
+      "event_type": "trade",
+      "teams": [
+        "indiana-pacers"
+      ],
+      "players": [
+        "name:domantas-sabonis"
+      ],
+      "description": "Indiana exports Sabonis to reset around guard-led creation.",
+      "source_ids": [
+        "ti-sabonis-trade-nba",
+        "ti-sabonis-trade-si"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "ind-carlisle-hired-2021",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "team_building"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "ind-east-playoff-push-2024",
+      "date": "2024-04-15",
+      "year": 2024,
+      "season_id": "2023-24",
+      "event_type": "playoff_outcome",
+      "teams": [
+        "indiana-pacers"
+      ],
+      "players": [
+        "tyrese-haliburton"
+      ],
+      "description": "Pacers push into Eastern Conference playoff picture behind Haliburton.",
+      "source_ids": [
+        "ti-hali-hindsight-ringer",
+        "ti-indiana-in-season-tournament"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "ind-hali-offense-identity",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "contender_window"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    }
+  ],
+  "human_context": [
+    {
+      "context_id": "ind-hali-passing-identity",
+      "subject": "tyrese-haliburton",
+      "start_season": "2022-23",
+      "end_season": "2025-26",
+      "impact_domains": [
+        "organizational_identity",
+        "emotional_tone"
+      ],
+      "source_said": "Haliburton framed as the joyful engine of Indiana's modern offense.",
+      "multi_source_agreement": "Franchise direction becomes Haliburton-centered after the trade.",
+      "brain_inference": "Without the trade path, Indiana never receives that creation engine historically.",
+      "editorial_projection": "",
+      "cannot_safely_conclude": "Cannot invent Indiana's alternate creator acquisition.",
+      "source_ids": [
+        "ti-hali-hindsight-ringer",
+        "ti-sabonis-trade-nba"
+      ],
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "universal_trait": false
+    },
+    {
+      "context_id": "ind-carlisle-hali-fit",
+      "subject": "indiana-pacers",
+      "start_season": "2022-23",
+      "end_season": "2024-25",
+      "impact_domains": [
+        "coaching",
+        "organizational_identity"
+      ],
+      "source_said": "Carlisle return paired with Haliburton acquisition reframed Indiana as pace-and-pass team.",
+      "multi_source_agreement": "National coverage linked coaching hire and trade as coordinated reset.",
+      "brain_inference": "Top 3 Haliburton removal breaks Indiana's historical guard-led identity path.",
+      "editorial_projection": "",
+      "cannot_safely_conclude": "Cannot claim Carlisle system alone creates Haliburton value.",
+      "source_ids": [
+        "ti-pacers-carlisle-return",
+        "ti-hali-hindsight-ringer"
+      ],
+      "claim_tier": "strong_inference",
+      "confidence": "Medium",
+      "universal_trait": false
+    }
+  ],
+  "hinges": [
+    {
+      "hinge_id": "ind-hali-identity-depends-on-trade",
+      "required_prior_facts": [
+        "Haliburton available from Sacramento in 2022"
+      ],
+      "causal_nodes": [
+        {
+          "event_id": "ind-hali-acquired-2022",
+          "role": "trigger"
+        },
+        {
+          "event_id": "ind-hali-offense-identity",
+          "role": "identity"
+        }
+      ],
+      "broken_path": "Top 3 Haliburton boards erase Indiana's historical Haliburton identity path.",
+      "teams_reached": [
+        "indiana-pacers",
+        "sacramento-kings"
+      ],
+      "players_reached": [
+        "tyrese-haliburton"
+      ],
+      "immediate_team_impact": "Creation engine never arrives via that trade.",
+      "league_impact": "East rising-offense narrative loses its historical organizer.",
+      "long_range_consequence": "Pacers contention construction requires a different hinge.",
+      "human_organizational_consequence": "Public joy/pace identity tied to Hali does not form the same way.",
+      "source_ids": [
+        "ti-sabonis-trade-nba",
+        "nba-2020-draft-results"
+      ],
+      "terminal_claim_tier": "strong_inference",
+      "confidence": "Medium",
+      "cannot_safely_conclude": "No invented replacement star or Finals claims.",
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false
+    },
+    {
+      "hinge_id": "ind-competitive-resurgence-hinge",
+      "required_prior_facts": [
+        "Haliburton trade",
+        "IST final 2023"
+      ],
+      "causal_nodes": [
+        {
+          "event_id": "ind-hali-acquired-2022",
+          "role": "trigger"
+        },
+        {
+          "event_id": "ind-ist-final-2023",
+          "role": "milestone"
+        }
+      ],
+      "broken_path": "Without Sacramento Haliburton path, Indiana's 2023-24 resurgence timeline rewrites.",
+      "teams_reached": [
+        "indiana-pacers"
+      ],
+      "players_reached": [
+        "tyrese-haliburton"
+      ],
+      "immediate_team_impact": "Competitive milestones shift or disappear.",
+      "league_impact": "East mid-tier to riser narrative changes.",
+      "long_range_consequence": "Pacers no longer model Haliburton-led joy offense.",
+      "human_organizational_consequence": "Fan optimism profile changes.",
+      "source_ids": [
+        "ti-indiana-in-season-tournament",
+        "ti-hali-hindsight-ringer"
+      ],
+      "terminal_claim_tier": "strong_inference",
+      "confidence": "Low",
+      "cannot_safely_conclude": "No invented Finals runs.",
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false
+    }
+  ],
+  "reactions": [
+    {
+      "reaction_id": "ind-hali-draft-scouting",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "basketball-reference-2020-draft"
+      ],
+      "author_or_person": "Draft record",
+      "outlet_or_platform": "NBA.com / Basketball-Reference",
+      "publication_date": "2020-11-18",
+      "access_date": "2026-08-10",
+      "teams": [
+        "sacramento-kings"
+      ],
+      "players": [
+        "tyrese-haliburton"
+      ],
+      "event_ids": [
+        "ind-hali-acquired-2022"
+      ],
+      "audience_lane": "draft_scouting",
+      "reaction_timing": "draft_night",
+      "position_or_interpretation": "Haliburton entered league as late-lottery connector archetype.",
+      "sentiment_direction": "neutral",
+      "confidence": "Medium",
+      "content_modes": [
+        "scouting"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Pre-trade draft record context for Haliburton asset identity.",
+      "why_it_matters": "Scouting lane for Indiana hinge pack.",
+      "usage_limitations": "Historical draft context only."
+    },
+    {
+      "reaction_id": "ind-trade-local-beat",
+      "source_ids": [
+        "ti-sabonis-trade-sacbee",
+        "ti-sabonis-trade-nba"
+      ],
+      "author_or_person": "Sacramento Bee / NBA.com",
+      "outlet_or_platform": "Sacramento Bee",
+      "publication_date": "2022-02-08",
+      "access_date": "2026-08-10",
+      "teams": [
+        "indiana-pacers",
+        "sacramento-kings"
+      ],
+      "players": [
+        "tyrese-haliburton"
+      ],
+      "event_ids": [
+        "ind-hali-acquired-2022"
+      ],
+      "audience_lane": "local_beat_reporting",
+      "reaction_timing": "immediate_aftermath",
+      "position_or_interpretation": "Local market coverage captured Indiana-side optimism on Haliburton swap.",
+      "sentiment_direction": "optimistic",
+      "confidence": "Medium",
+      "content_modes": [
+        "reporting"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Beat reporting on trade-night Indiana acquisition framing.",
+      "why_it_matters": "Local/transaction beat lane for deep pack.",
+      "usage_limitations": "Cross-market beat; not Indianapolis-only archive."
+    },
+    {
+      "reaction_id": "ind-trade-night-reporting",
+      "source_ids": [
+        "ti-sabonis-trade-nba",
+        "ti-sabonis-trade-si"
+      ],
+      "author_or_person": "Transaction desks",
+      "outlet_or_platform": "NBA.com / SI",
+      "publication_date": "2022-02-08",
+      "access_date": "2026-08-10",
+      "teams": [
+        "indiana-pacers",
+        "sacramento-kings"
+      ],
+      "players": [
+        "tyrese-haliburton"
+      ],
+      "event_ids": [
+        "ind-hali-acquired-2022"
+      ],
+      "audience_lane": "transaction_reporting",
+      "reaction_timing": "immediate_aftermath",
+      "position_or_interpretation": "Indiana bets on Haliburton creation over Sabonis interior scoring.",
+      "sentiment_direction": "optimistic",
+      "confidence": "Medium",
+      "content_modes": [
+        "reporting",
+        "opinion"
+      ],
+      "consensus_label": "contested",
+      "paraphrase": "Trade night split on which side won long term.",
+      "why_it_matters": "Sets up hindsight contrast with Sacramento pack.",
+      "usage_limitations": "Contemporaneous grades ≠ final evaluation."
+    },
+    {
+      "reaction_id": "ind-hindsight-trade-win",
+      "source_ids": [
+        "ti-hali-hindsight-ringer",
+        "ti-sabonis-trade-nba"
+      ],
+      "author_or_person": "Hindsight analysts",
+      "outlet_or_platform": "The Ringer retrospectives",
+      "publication_date": "2024-05-15",
+      "access_date": "2026-08-10",
+      "teams": [
+        "indiana-pacers"
+      ],
+      "players": [
+        "tyrese-haliburton"
+      ],
+      "event_ids": [
+        "ind-hali-offense-identity"
+      ],
+      "audience_lane": "hindsight_retrospective",
+      "reaction_timing": "multi_year_hindsight",
+      "position_or_interpretation": "Trade ages as franchise-defining win for Indiana.",
+      "sentiment_direction": "vindicated",
+      "confidence": "Medium",
+      "content_modes": [
+        "retrospective",
+        "opinion"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "By 2024, hindsight largely calls the Haliburton acquisition transformative.",
+      "why_it_matters": "Contrast with contested trade-night reaction in Sacramento pack.",
+      "usage_limitations": "Hindsight winner narratives can over-smooth trade-night uncertainty."
+    },
+    {
+      "reaction_id": "ind-ist-contemporary",
+      "source_ids": [
+        "ti-indiana-in-season-tournament"
+      ],
+      "author_or_person": "NBA.com official",
+      "outlet_or_platform": "NBA.com",
+      "publication_date": "2023-12-08",
+      "access_date": "2026-08-10",
+      "teams": [
+        "indiana-pacers"
+      ],
+      "players": [
+        "tyrese-haliburton"
+      ],
+      "event_ids": [
+        "ind-ist-final-2023"
+      ],
+      "audience_lane": "official_league_or_team_fact",
+      "reaction_timing": "immediate_aftermath",
+      "position_or_interpretation": "Pacers exceed expectations in In-Season Tournament run.",
+      "sentiment_direction": "positive",
+      "confidence": "High",
+      "content_modes": [
+        "reporting"
+      ],
+      "consensus_label": "unavailable",
+      "paraphrase": "Official tournament final appearance record.",
+      "why_it_matters": "Competitive milestone for Haliburton era.",
+      "usage_limitations": "Record fact, not opinion consensus."
+    },
+    {
+      "reaction_id": "ind-hali-style-analysis",
+      "source_ids": [
+        "ti-hali-hindsight-ringer",
+        "ti-indiana-in-season-tournament"
+      ],
+      "author_or_person": "National analysis",
+      "outlet_or_platform": "The Ringer / NBA.com",
+      "publication_date": "2024-01-01",
+      "access_date": "2026-08-10",
+      "teams": [
+        "indiana-pacers"
+      ],
+      "players": [
+        "tyrese-haliburton"
+      ],
+      "event_ids": [
+        "ind-hali-offense-identity"
+      ],
+      "audience_lane": "national_analysis",
+      "reaction_timing": "multi_year_hindsight",
+      "position_or_interpretation": "Haliburton's pace-and-joy style defines Indiana's modern brand.",
+      "sentiment_direction": "affirming",
+      "confidence": "Medium",
+      "content_modes": [
+        "opinion",
+        "retrospective"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Style-centric national framing of Indiana's identity shift.",
+      "why_it_matters": "Organizational identity characterization.",
+      "usage_limitations": "Not multi-outlet verified consensus."
+    }
+  ],
+  "story_seeds": [
+    {
+      "seed_id": "ind-seed-creation-identity",
+      "pattern_id": "homegrown_identity_disappears",
+      "summary": "Haliburton Top 3 pull erases Indiana's post-trade creation identity path.",
+      "teams": [
+        "indiana-pacers"
+      ],
+      "players": [
+        "tyrese-haliburton"
+      ],
+      "hinge_ids": [
+        "ind-hali-identity-depends-on-trade"
+      ],
+      "claim_tier": "strong_inference",
+      "status": "inactive",
+      "may_lead": false,
+      "recommended_status": "ready_for_calibration",
+      "evidence_readiness": "high",
+      "cover_worthiness": "high"
+    },
+    {
+      "seed_id": "ind-seed-resurgence",
+      "pattern_id": "conference_path_opens_or_tightens",
+      "summary": "Without Haliburton trade path, Indiana's 2023-24 resurgence may not form.",
+      "teams": [
+        "indiana-pacers"
+      ],
+      "players": [
+        "tyrese-haliburton"
+      ],
+      "hinge_ids": [
+        "ind-competitive-resurgence-hinge"
+      ],
+      "claim_tier": "strong_inference",
+      "status": "inactive",
+      "may_lead": false,
+      "recommended_status": "supporting_only",
+      "evidence_readiness": "medium",
+      "cover_worthiness": "supporting"
+    }
+  ],
+  "major_gaps": [
+    "Post-trade Carlisle culture local sourcing can be deepened"
+  ],
+  "activation_note": "Research corpus only. Story seeds and hinges remain inactive / may_lead=false until human calibration.",
+  "notes": "",
+  "coverage_dimensions": {
+    "schema_completeness": "complete",
+    "factual_timeline_depth": "substantial",
+    "human_organizational_depth": "moderate",
+    "reaction_diversity": "substantial",
+    "source_specificity": "substantial",
+    "causal_hinge_readiness": "substantial",
+    "calibration_readiness": "ready_with_gaps"
+  }
+}

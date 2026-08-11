@@ -1,0 +1,598 @@
+{
+  "model_version": "team_intelligence_v1",
+  "identity": {
+    "team_id": "charlotte-hornets",
+    "team_name": "Charlotte Hornets",
+    "conference": "east",
+    "division": "Southeast",
+    "research_depth": "deep",
+    "coverage_status": "priority_a_round1",
+    "coverage_start": "2020-draft",
+    "coverage_end": "2026-offseason",
+    "competitive_phase_2020": "retooling",
+    "organizational_direction_2020": "Find a franchise initiator and public identity for a young East roster.",
+    "core_players_2020": [
+      "name:terry-rozier",
+      "name:pj-washington",
+      "name:gordon-hayward"
+    ],
+    "coach_2020": "James Borrego",
+    "decision_makers_2020": [
+      "Mitch Kupchak"
+    ],
+    "public_roster_priorities": [
+      {
+        "text": "Draft an offensive hub who can organize pace-and-space basketball.",
+        "claim_tier": "sourced_characterization",
+        "confidence": "Medium",
+        "source_ids": [
+          "ti-lamelo-roy-nba",
+          "nba-2020-draft-results"
+        ]
+      }
+    ],
+    "draft_assets_and_constraints": "Owned 2020 No. 3 overall pick.",
+    "immediate_basketball_needs": [
+      "Lead creation",
+      "Brand centerpiece",
+      "Pick-and-roll engine"
+    ],
+    "team_identity_style": {
+      "text": "Searching for a modern identity rather than defending a finished one.",
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "source_ids": [
+        "ti-lamelo-charlotteobserver",
+        "ti-lamelo-roy-nba"
+      ]
+    },
+    "locker_room_foundation": {
+      "text": "Young roster with room for a featured teenager to become the voice.",
+      "claim_tier": "strong_inference",
+      "confidence": "Low",
+      "source_ids": [
+        "ti-lamelo-draft-observer"
+      ]
+    },
+    "starting_state_confidence": "Medium",
+    "major_gaps": [
+      "Availability/injury narrative needs tighter medical-sourced limits"
+    ]
+  },
+  "timeline_events": [
+    {
+      "event_id": "cha-2020-draft-lamelo-3",
+      "date": "2020-11-18",
+      "year": 2020,
+      "season_id": "2020-21",
+      "event_type": "draft_selection",
+      "teams": [
+        "charlotte-hornets"
+      ],
+      "players": [
+        "lamelo-ball"
+      ],
+      "description": "Charlotte selects LaMelo Ball No. 3 overall.",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "basketball-reference-2020-draft"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": null,
+      "downstream_event_ids": [
+        "cha-lamelo-roy-identity",
+        "cha-play-in-2022"
+      ],
+      "impact_domains": [
+        "draft_path",
+        "organizational_identity"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "cha-lamelo-roy-identity",
+      "date": "2021-06-15",
+      "year": 2021,
+      "season_id": "2020-21",
+      "event_type": "award_identity",
+      "teams": [
+        "charlotte-hornets"
+      ],
+      "players": [
+        "lamelo-ball"
+      ],
+      "description": "LaMelo wins Rookie of the Year and becomes Charlotte's offensive centerpiece.",
+      "source_ids": [
+        "ti-lamelo-roy-nba",
+        "ti-lamelo-charlotteobserver"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "cha-2020-draft-lamelo-3",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "organizational_identity",
+        "player_personality"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "cha-play-in-2022",
+      "date": "2022-04-08",
+      "year": 2022,
+      "season_id": "2021-22",
+      "event_type": "playoff_outcome",
+      "teams": [
+        "charlotte-hornets"
+      ],
+      "players": [
+        "lamelo-ball"
+      ],
+      "description": "Hornets reach the 2022 play-in tournament in LaMelo's second season.",
+      "source_ids": [
+        "ti-hornets-play-in-2022",
+        "ti-lamelo-charlotteobserver"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "cha-lamelo-roy-identity",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "contender_window"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "cha-hayward-leadership-2021",
+      "date": "2021-01-01",
+      "year": 2021,
+      "season_id": "2020-21",
+      "event_type": "roster_context",
+      "teams": [
+        "charlotte-hornets"
+      ],
+      "players": [
+        "name:gordon-hayward"
+      ],
+      "description": "Veteran Hayward provides stabilizing presence during LaMelo rookie season.",
+      "source_ids": [
+        "ti-lamelo-draft-observer",
+        "ti-lamelo-roy-nba"
+      ],
+      "claim_tier": "sourced_characterization",
+      "certainty": "strong_inference",
+      "required_prior_event_id": "cha-2020-draft-lamelo-3",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "locker_room"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "inactive_support_only",
+      "may_lead": false
+    },
+    {
+      "event_id": "cha-lamelo-injury-2021",
+      "date": "2021-03-20",
+      "year": 2021,
+      "season_id": "2020-21",
+      "event_type": "injury",
+      "teams": [
+        "charlotte-hornets"
+      ],
+      "players": [
+        "lamelo-ball"
+      ],
+      "description": "LaMelo wrist injury interrupts ROY-season momentum.",
+      "source_ids": [
+        "ti-lamelo-charlotteobserver",
+        "ti-lamelo-roy-nba"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "cha-lamelo-roy-identity",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "availability"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "cha-2024-rebuild-signal",
+      "date": "2024-02-01",
+      "year": 2024,
+      "season_id": "2023-24",
+      "event_type": "organizational_direction",
+      "teams": [
+        "charlotte-hornets"
+      ],
+      "players": [
+        "lamelo-ball"
+      ],
+      "description": "Charlotte signals another retool cycle despite LaMelo-centered identity.",
+      "source_ids": [
+        "ti-lamelo-charlotteobserver",
+        "ti-lamelo-roy-nba"
+      ],
+      "claim_tier": "sourced_characterization",
+      "certainty": "strong_inference",
+      "required_prior_event_id": "cha-play-in-2022",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "rebuild_decision"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_support_only",
+      "may_lead": false
+    }
+  ],
+  "human_context": [
+    {
+      "context_id": "cha-lamelo-public-identity",
+      "subject": "lamelo-ball",
+      "start_season": "2020-21",
+      "end_season": "2025-26",
+      "impact_domains": [
+        "organizational_identity",
+        "fan_connection",
+        "emotional_tone"
+      ],
+      "source_said": "LaMelo is framed as Charlotte's style engine and face-of-franchise guard.",
+      "multi_source_agreement": "Even when wins lag, identity coverage remains LaMelo-centered.",
+      "brain_inference": "A Maxey-at-3 board swaps Charlotte into a scoring-creation identity and erases the LaMelo-centered brand path.",
+      "editorial_projection": "",
+      "cannot_safely_conclude": "Cannot invent LaMelo's alternate destination or Charlotte titles.",
+      "source_ids": [
+        "ti-lamelo-roy-nba",
+        "ti-lamelo-charlotteobserver",
+        "ti-lamelo-draft-observer"
+      ],
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "universal_trait": false
+    },
+    {
+      "context_id": "cha-entertainment-brand",
+      "subject": "lamelo-ball",
+      "start_season": "2020-21",
+      "end_season": "2022-23",
+      "impact_domains": [
+        "fan_connection",
+        "organizational_identity"
+      ],
+      "source_said": "Local and national coverage emphasized LaMelo's cultural visibility beyond wins.",
+      "multi_source_agreement": "Entertainment value treated as franchise asset even in lottery years.",
+      "brain_inference": "Identity stakes exceed pure fit sheets — personality swap changes market story.",
+      "editorial_projection": "",
+      "cannot_safely_conclude": "Cannot claim LaMelo's brand equals sustained winning.",
+      "source_ids": [
+        "ti-lamelo-draft-observer",
+        "ti-lamelo-charlotteobserver"
+      ],
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "universal_trait": false
+    }
+  ],
+  "hinges": [
+    {
+      "hinge_id": "cha-lamelo-identity-hinge",
+      "required_prior_facts": [
+        "LaMelo drafted by Charlotte at No. 3"
+      ],
+      "causal_nodes": [
+        {
+          "event_id": "cha-2020-draft-lamelo-3",
+          "role": "trigger"
+        },
+        {
+          "event_id": "cha-lamelo-roy-identity",
+          "role": "identity"
+        }
+      ],
+      "broken_path": "No LaMelo path in Charlotte means no LaMelo-era Hornets identity.",
+      "teams_reached": [
+        "charlotte-hornets"
+      ],
+      "players_reached": [
+        "lamelo-ball",
+        "tyrese-maxey"
+      ],
+      "immediate_team_impact": "Offensive hub and brand centerpiece change.",
+      "league_impact": "East lottery identity narratives rewrite.",
+      "long_range_consequence": "Later roster building no longer orbits LaMelo availability/style.",
+      "human_organizational_consequence": "Public personality of the franchise changes.",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "ti-lamelo-roy-nba"
+      ],
+      "terminal_claim_tier": "strong_inference",
+      "confidence": "Medium",
+      "cannot_safely_conclude": "Do not invent alternate Charlotte stars outside Top 3.",
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false
+    },
+    {
+      "hinge_id": "cha-play-in-window-hinge",
+      "required_prior_facts": [
+        "LaMelo ROY",
+        "2022 play-in appearance"
+      ],
+      "causal_nodes": [
+        {
+          "event_id": "cha-lamelo-roy-identity",
+          "role": "engine"
+        },
+        {
+          "event_id": "cha-play-in-2022",
+          "role": "competitive_step"
+        }
+      ],
+      "broken_path": "Different No. 3 pick rewrites Charlotte's early-2020s competitive step and brand arc.",
+      "teams_reached": [
+        "charlotte-hornets"
+      ],
+      "players_reached": [
+        "lamelo-ball"
+      ],
+      "immediate_team_impact": "Play-in window may not arrive on same timeline.",
+      "league_impact": "East play-in picture loses a LaMelo-led storyline.",
+      "long_range_consequence": "Retool cycles may differ without LaMelo hub.",
+      "human_organizational_consequence": "Fan attachment to highlight-style basketball changes.",
+      "source_ids": [
+        "ti-lamelo-roy-nba",
+        "ti-hornets-play-in-2022"
+      ],
+      "terminal_claim_tier": "strong_inference",
+      "confidence": "Low",
+      "cannot_safely_conclude": "No invented playoff runs.",
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false
+    }
+  ],
+  "reactions": [
+    {
+      "reaction_id": "cha-lamelo-draft-local",
+      "source_ids": [
+        "ti-lamelo-draft-observer",
+        "nba-2020-draft-results"
+      ],
+      "author_or_person": "Charlotte Observer beat",
+      "outlet_or_platform": "Charlotte Observer",
+      "publication_date": "2020-11-18",
+      "access_date": "2026-08-10",
+      "teams": [
+        "charlotte-hornets"
+      ],
+      "players": [
+        "lamelo-ball"
+      ],
+      "event_ids": [
+        "cha-2020-draft-lamelo-3"
+      ],
+      "audience_lane": "local_beat_reporting",
+      "reaction_timing": "draft_night",
+      "position_or_interpretation": "Highest-upside initiator and cultural event at 3.",
+      "sentiment_direction": "excited",
+      "confidence": "Medium",
+      "content_modes": [
+        "reporting",
+        "scouting"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Local draft-night excitement centered LaMelo as franchise event.",
+      "why_it_matters": "Shows identity stakes beyond pure fit sheets.",
+      "usage_limitations": "Local enthusiasm ≠ league-wide consensus."
+    },
+    {
+      "reaction_id": "cha-lamelo-roy-local",
+      "source_ids": [
+        "ti-lamelo-charlotteobserver",
+        "ti-lamelo-roy-nba"
+      ],
+      "author_or_person": "Charlotte Observer",
+      "outlet_or_platform": "Charlotte Observer",
+      "publication_date": "2021-06-16",
+      "access_date": "2026-08-10",
+      "teams": [
+        "charlotte-hornets"
+      ],
+      "players": [
+        "lamelo-ball"
+      ],
+      "event_ids": [
+        "cha-lamelo-roy-identity"
+      ],
+      "audience_lane": "local_beat_reporting",
+      "reaction_timing": "immediate_aftermath",
+      "position_or_interpretation": "ROY validates Charlotte's identity bet on LaMelo.",
+      "sentiment_direction": "celebratory",
+      "confidence": "High",
+      "content_modes": [
+        "reporting"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Local and official sources aligned on ROY as franchise validation.",
+      "why_it_matters": "Contemporaneous identity anchor.",
+      "usage_limitations": "ROY fact separate from long-term winning proof."
+    },
+    {
+      "reaction_id": "cha-lamelo-national-hindsight",
+      "source_ids": [
+        "ti-lamelo-roy-nba",
+        "ti-lamelo-charlotteobserver"
+      ],
+      "author_or_person": "National retrospective desks",
+      "outlet_or_platform": "NBA.com / Charlotte Observer",
+      "publication_date": "2023-06-01",
+      "access_date": "2026-08-10",
+      "teams": [
+        "charlotte-hornets"
+      ],
+      "players": [
+        "lamelo-ball"
+      ],
+      "event_ids": [
+        "cha-play-in-2022"
+      ],
+      "audience_lane": "hindsight_retrospective",
+      "reaction_timing": "multi_year_hindsight",
+      "position_or_interpretation": "LaMelo remains identity engine even as wins stay uneven.",
+      "sentiment_direction": "mixed",
+      "confidence": "Medium",
+      "content_modes": [
+        "retrospective",
+        "opinion"
+      ],
+      "consensus_label": "meaningful_minority",
+      "paraphrase": "Hindsight split between style/brand win and results frustration.",
+      "why_it_matters": "Captures contested long-term evaluation.",
+      "usage_limitations": "Hindsight may overweight entertainment value."
+    },
+    {
+      "reaction_id": "cha-lamelo-draft-scouting",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "basketball-reference-2020-draft",
+        "ti-lamelo-roy-nba"
+      ],
+      "author_or_person": "Draft record / ROY context",
+      "outlet_or_platform": "NBA.com / Basketball-Reference",
+      "publication_date": "2020-11-18",
+      "access_date": "2026-08-10",
+      "teams": [
+        "charlotte-hornets"
+      ],
+      "players": [
+        "lamelo-ball"
+      ],
+      "event_ids": [
+        "cha-2020-draft-lamelo-3"
+      ],
+      "audience_lane": "draft_scouting",
+      "reaction_timing": "draft_night",
+      "position_or_interpretation": "LaMelo as premium initiator upside at No. 3.",
+      "sentiment_direction": "positive_upside",
+      "confidence": "Medium",
+      "content_modes": [
+        "scouting"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Draft record confirms Charlotte's initiator bet at three.",
+      "why_it_matters": "Scouting-lane baseline for LaMelo identity hinge.",
+      "usage_limitations": "Pick fact + scouting tier label; not multi-outlet consensus."
+    },
+    {
+      "reaction_id": "cha-play-in-contemporary",
+      "source_ids": [
+        "ti-hornets-play-in-2022"
+      ],
+      "author_or_person": "NBA.com official",
+      "outlet_or_platform": "NBA.com",
+      "publication_date": "2022-04-08",
+      "access_date": "2026-08-10",
+      "teams": [
+        "charlotte-hornets"
+      ],
+      "players": [
+        "lamelo-ball"
+      ],
+      "event_ids": [
+        "cha-play-in-2022"
+      ],
+      "audience_lane": "official_league_or_team_fact",
+      "reaction_timing": "immediate_aftermath",
+      "position_or_interpretation": "Charlotte returns to postseason play-in bracket.",
+      "sentiment_direction": "positive",
+      "confidence": "High",
+      "content_modes": [
+        "reporting"
+      ],
+      "consensus_label": "unavailable",
+      "paraphrase": "Official play-in clinch record.",
+      "why_it_matters": "Competitive milestone fact for timeline.",
+      "usage_limitations": "Record fact, not analytical consensus."
+    }
+  ],
+  "story_seeds": [
+    {
+      "seed_id": "cha-seed-identity-swap",
+      "pattern_id": "player_personality_changes_public_identity",
+      "summary": "Maxey at 3 replaces LaMelo-centered Hornets public identity.",
+      "teams": [
+        "charlotte-hornets"
+      ],
+      "players": [
+        "lamelo-ball",
+        "tyrese-maxey"
+      ],
+      "hinge_ids": [
+        "cha-lamelo-identity-hinge"
+      ],
+      "claim_tier": "strong_inference",
+      "status": "inactive",
+      "may_lead": false,
+      "recommended_status": "ready_for_calibration",
+      "evidence_readiness": "medium",
+      "cover_worthiness": "high_on_charlotte_boards"
+    },
+    {
+      "seed_id": "cha-seed-play-in-path",
+      "pattern_id": "homegrown_identity_disappears",
+      "summary": "LaMelo removal rewrites Charlotte's early play-in window.",
+      "teams": [
+        "charlotte-hornets"
+      ],
+      "players": [
+        "lamelo-ball"
+      ],
+      "hinge_ids": [
+        "cha-play-in-window-hinge"
+      ],
+      "claim_tier": "strong_inference",
+      "status": "inactive",
+      "may_lead": false,
+      "recommended_status": "supporting_only",
+      "evidence_readiness": "medium",
+      "cover_worthiness": "supporting"
+    }
+  ],
+  "major_gaps": [
+    "Availability/injury narrative needs tighter medical-sourced limits"
+  ],
+  "activation_note": "Research corpus only. Story seeds and hinges remain inactive / may_lead=false until human calibration.",
+  "notes": "",
+  "coverage_dimensions": {
+    "schema_completeness": "complete",
+    "factual_timeline_depth": "substantial",
+    "human_organizational_depth": "moderate",
+    "reaction_diversity": "substantial",
+    "source_specificity": "substantial",
+    "causal_hinge_readiness": "substantial",
+    "calibration_readiness": "ready_with_gaps"
+  }
+}

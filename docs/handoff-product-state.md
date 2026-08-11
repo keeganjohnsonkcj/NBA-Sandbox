@@ -42,6 +42,16 @@ Recent completed passes:
     - Terminal claim tier is explicit (`Lead claim: editorial projection`) and distinct from historical dependency certainty
     - Quiet boards use `localized_roster_consequence` with affirmative team-building language (no belittling “barely matters” / “roles more than history” framing)
     - Lead-distribution / board-calibration audits are built by `tools/build_lead_audits.py` (not by unit tests)
+14. **Team Intelligence Pack v1.1 — research depth / evidence honesty**
+    - Companion all-30 franchise intelligence under `data/teams/intelligence/` (not stuffed into impact-model)
+    - Depth honesty: 7 Round 1 `deep` pathway teams; 12 `scaffold`; 11 Priority B `skeleton`
+    - Exact-article `intelligence_sources` (no nba.com/news hub masquerades); derived reaction independence
+    - World-vs-nerds findings require paired opposing source lanes (`meta/world-versus-nerds.json`)
+    - Fact events separate `dependency_claim_tier` from event `claim_tier`
+    - New story seeds remain `inactive` / `may_lead=false` — no lead-weight retune, Gold A unchanged
+    - Coverage audit: `tools/build_team_intelligence_audit.py`
+    - Human packet: `docs/reports/human-calibration-packet-team-intelligence-v1.1.md`
+    - Opportunity report: `docs/reports/team-intelligence-opportunity-report-v1.1.md`
 
 Current results page order:
 
@@ -107,7 +117,8 @@ Avoid:
 - Export: `app/export/build_demo_html.py`, `app/export/redraft-lab-2020-demo.html`
 - Logic: `logic/redraft2020/`
 - Data: `data/` especially `data/sources/verification-notes.json`
-- Generated: `data/generated/redraft2020/top3-scenario-cache.json`, `scenario-landscape.json`
+- Team intelligence: `data/teams/intelligence/`, `docs/team-intelligence-schema.md`
+- Generated: `data/generated/redraft2020/top3-scenario-cache.json`, `scenario-landscape.json`, `team-intelligence-coverage-audit.json`
 - Gate: `python3 tools/quality_gate.py`
 
 ## Verification

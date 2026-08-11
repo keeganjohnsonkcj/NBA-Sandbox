@@ -351,12 +351,60 @@ def score_candidate(
 
     if candidate.get("source") == "editorial_event_chain":
         bonus = 6.0
-        if int(candidate.get("supported_temporal_distance") or 0) >= 5:
+        # Supported multi-year spines earn the temporal nudge from year 4 onward
+        # (do not invent a later endpoint solely to clear a 5-year gate).
+        if int(candidate.get("supported_temporal_distance") or 0) >= 4:
             bonus += 3.0
         if candidate.get("allows_editorial_projection_lead"):
             bonus += 2.0
         total += bonus
         bonuses.append({"code": "dated_organizational_spine", "amount": bonus})
+
+        # Light, inspectable package-signal influence (all six fields).
+        signals = candidate.get("package_signals") or {}
+        coherence = float(signals.get("causal_coherence") or 0)
+        hinge = float(signals.get("shared_hinge_strength") or 0)
+        downstream = float(signals.get("downstream_connectivity") or 0)
+        complexity = float(signals.get("bundle_complexity") or 0)
+        collision = float(signals.get("independent_hero_collision") or 0)
+        load = float(signals.get("reader_cognitive_load") or 0)
+        arch = str(candidate.get("package_architecture") or "")
+        signal_delta = 0.0
+        if coherence >= 8:
+            signal_delta += 1.5
+        if hinge >= 8 and arch == "causal_braid":
+            signal_delta += 1.0
+        if downstream >= 8:
+            signal_delta += 0.8
+        if complexity >= 7 and coherence < 8:
+            signal_delta -= 1.5
+        if collision >= 6:
+            signal_delta -= 1.2
+        if load >= 7:
+            signal_delta -= 1.0
+        if signal_delta:
+            total += signal_delta
+            bonuses.append(
+                {
+                    "code": "package_selection_signals",
+                    "amount": round(signal_delta, 3),
+                }
+            )
+
+    # Calibration: a singular franchise-face identity may lead when that player
+    # is visibly reassigned inside the Top 3 (not merely omitted). Transparent,
+    # architecture-gated rule — not a player-ID override.
+    arch = str(candidate.get("package_architecture") or "")
+    if (
+        arch.startswith("singular_")
+        and candidate.get("trigger_reassigned_in_top3")
+        and int(candidate.get("fan_relevance_rating") or candidate.get("fan_relevance") or 0)
+        >= 10
+        and int(candidate.get("significance") or 0) >= 10
+    ):
+        bonus = 14.0
+        total += bonus
+        bonuses.append({"code": "singular_franchise_face_dominance", "amount": bonus})
 
     if candidate.get("candidate_class") == "league_incentive_shift":
         bonus = 11.0 if candidate.get("allows_editorial_projection_lead") else 5.0
@@ -542,6 +590,13 @@ def _select_lead(
     lead = dict(lead)
     lead["invariant_applied"] = invariant_applied
     lead["selection_notes"] = selection_notes
+    # Human pairwise preferences: reorder named collisions without changing scores.
+    from .pairwise_calibration import apply_pairwise_preferences
+
+    lead, pairwise_notes = apply_pairwise_preferences(lead, pool)
+    for note in pairwise_notes:
+        if note not in lead["selection_notes"]:
+            lead["selection_notes"].append(note)
     lead["why_selected"] = _why_selected(lead, invariant_applied)
     lead["drafting_team_ids"] = sorted(drafting_team_ids)
     return lead
@@ -1999,6 +2054,16 @@ def _candidate_from_ripple(
         "trigger_player_id": event.get("player_id"),
         "lead_eligible": True,
         "cluster_key": f"event:{event.get('event_id')}",
+        "claim_tier": event.get("claim_tier")
+        or (
+            "fact"
+            if (event.get("erasure_certainty") or "") == "certain"
+            else "strong_inference"
+        ),
+        "source_ids": list(event.get("source_ids") or []),
+        "verified_path_fact": bool(event.get("verified_path_fact")),
+        "research_gated": bool(event.get("research_gated")),
+        "public_eligible": event.get("public_eligible"),
     }
 
 
@@ -2057,6 +2122,21 @@ def _candidate_from_inference(
         "trigger_player_id": event.get("player_id"),
         "lead_eligible": lead_eligible,
         "cluster_key": f"event:{event.get('event_id')}",
+        "claim_tier": inference.get("claim_tier")
+        or (
+            "strong_inference"
+            if certainty == "strong_inference"
+            else "editorial_projection"
+            if certainty == "speculative"
+            else "sourced_characterization"
+        ),
+        "source_ids": list(
+            inference.get("source_ids") or event.get("source_ids") or []
+        ),
+        "research_gated": bool(
+            inference.get("research_gated") or event.get("research_gated")
+        ),
+        "public_eligible": inference.get("public_eligible", event.get("public_eligible")),
     }
 
 

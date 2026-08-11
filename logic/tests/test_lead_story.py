@@ -479,7 +479,12 @@ class BoardAssignmentRegressionTest(unittest.TestCase):
         blob = (lead.get("headline") or "").lower()
         self.assertIn("edwards", blob)
         self.assertTrue("golden state" in blob or "warriors" in blob)
-        self.assertIn("wiseman", blob)
+        # Wiseman displacement remains represented among candidates even when
+        # the Edwards franchise-face identity owns the cover.
+        cand_blob = " ".join(
+            f"{c.get('headline')} {c.get('summary')}" for c in story["candidates"]
+        ).lower()
+        self.assertIn("wiseman", cand_blob)
 
     def test_gaps_exclude_players_still_in_alternate_top3(self) -> None:
         _, _, _, _, story, _ = _sections(self.EDWARDS_TO_GSW)

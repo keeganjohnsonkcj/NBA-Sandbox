@@ -101,7 +101,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     print(f"Wrote {result['distribution_path']}")
     print(
         f"  - scenarios: {dist['scenario_count']}; "
-        f"maxey={dist['maxey_leads']}; bane={dist['bane_leads']}"
+        f"maxey={dist.get('maxey_projection_leads', dist.get('maxey_leads'))}; "
+        f"hali_braid={dist.get('haliburton_identity_braid_leads')}; "
+        f"edwards={dist.get('edwards_identity_leads')}; "
+        f"gsw_bane={dist.get('gsw_bane_bridge_leads')}; "
+        f"bane_rivalry={dist.get('bane_rivalry_leads')}"
     )
     print(f"Wrote {result['calibration_path']}")
     print(f"  - calibration rows: {len(result['calibration'])}")
