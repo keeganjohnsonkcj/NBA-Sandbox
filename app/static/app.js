@@ -484,6 +484,7 @@ function renderReport(report, boundSelections) {
   }
 
   // Verdict first — rewrite cards are evidence, not the answer.
+  // Results Brain v2: suppress redundant landscape callout when a hero package leads.
   $("reportRoot").innerHTML = `
     ${renderDossierNav(report)}
     ${renderDossierHeader(report)}
@@ -561,14 +562,89 @@ function bindDossierNav() {
   });
 }
 
+function heroPackageFromReport(report) {
+  const lf = report.league_fallout || {};
+  const lead = ((lf.lead_story || {}).lead) || {};
+  const hero = lead.hero_package;
+  if (hero && typeof hero === "object" && (hero.declaration || hero.kicker)) {
+    return hero;
+  }
+  return null;
+}
+
+function renderHeroReceipts(receipts) {
+  const rows = Array.isArray(receipts) ? receipts.slice(0, 4) : [];
+  if (!rows.length) return "";
+  return `
+    <div class="hero-receipts" aria-label="Causal receipts">
+      <p class="hero-subkicker">How this was earned</p>
+      <ol class="hero-receipt-list">
+        ${rows
+          .map((row) => {
+            const tier = String(row.tier || "strong_inference").replace(/_/g, " ");
+            const year = row.year != null ? String(row.year) : "";
+            const label = row.label ? String(row.label) : "";
+            const meta = [year, label, tier].filter(Boolean).join(" · ");
+            return `<li class="hero-receipt tier-${escapeHtml(
+              String(row.tier || "strong_inference")
+            )}">
+              <span class="hero-receipt-meta">${escapeHtml(meta)}</span>
+              <span class="hero-receipt-text">${escapeHtml(row.text || "")}</span>
+            </li>`;
+          })
+          .join("")}
+      </ol>
+    </div>`;
+}
+
+function renderHeroRabbitHoles(holes) {
+  const rows = Array.isArray(holes) ? holes.slice(0, 3) : [];
+  if (!rows.length) return "";
+  return `
+    <div class="hero-rabbit-holes" aria-label="Supporting rabbit holes">
+      <p class="hero-subkicker">Keep going</p>
+      <div class="hero-rabbit-grid">
+        ${rows
+          .map((row) => {
+            const domain = String(row.impact_domain || "supporting").replace(/_/g, " ");
+            const certainty = String(row.certainty || "").replace(/_/g, " ");
+            const meta = [domain, certainty].filter(Boolean).join(" · ");
+            return `<article class="hero-rabbit-card">
+              <p class="hero-rabbit-meta">${escapeHtml(meta)}</p>
+              <h4>${escapeHtml(row.title || "Supporting path")}</h4>
+              <p>${escapeHtml(row.summary || "")}</p>
+            </article>`;
+          })
+          .join("")}
+      </div>
+    </div>`;
+}
+
 function renderDossierHeader(report) {
   const lf = report.league_fallout || {};
   const kind = lf.result_kind === "baseline" ? "flat" : "live";
   const lead = ((lf.lead_story || {}).lead) || {};
+  const hero = heroPackageFromReport(report);
   const hist = lead.certainty;
   const falloutConf = lf.confidence || "Low";
   const chips = [];
-  if (hist && ["certain", "strong_inference"].includes(String(hist))) {
+  const terminalTier =
+    (hero && (hero.terminal_claim_tier || hero.declaration_claim_tier)) || null;
+  if (terminalTier) {
+    chips.push(
+      `<span class="trust-pill claim">${escapeHtml(
+        `Lead claim: ${String(terminalTier).replace(/_/g, " ")}`
+      )}</span>`
+    );
+  }
+  if (hero && hero.confidence) {
+    chips.push(
+      `<span class="trust-pill hist">${escapeHtml(
+        `Hero confidence: ${hero.confidence}`
+      )}</span>`
+    );
+  }
+  if (hist && ["certain", "strong_inference", "speculative"].includes(String(hist))) {
     chips.push(
       `<span class="trust-pill hist">${escapeHtml(
         `Historical dependency: ${String(hist).replace(/_/g, " ")}`
@@ -588,6 +664,31 @@ function renderDossierHeader(report) {
       )}</span>`
     );
   }
+
+  if (hero) {
+    const timeLabel =
+      (hero.time_span && hero.time_span.label) || hero.kicker || "Quick verdict";
+    const declaration = hero.declaration || lf.headline || "No timeline shift to report";
+    const impact = hero.impact_summary || lf.result_line || report.summary || "";
+    const bow = hero.closing_bow
+      ? `<p class="hero-bow">${escapeHtml(hero.closing_bow)}</p>`
+      : "";
+    return `
+    <section id="dossier-verdict" class="fallout-headline dossier-header dossier-anchor hero-package ${kind}">
+      <div class="dossier-header-top">
+        <p class="hero-kicker">${escapeHtml(timeLabel)}</p>
+        <div class="trust-pill-row">${chips.join("")}</div>
+      </div>
+      <h3>${escapeHtml(declaration)}</h3>
+      <p class="headline-result hero-impact">${escapeHtml(impact)}</p>
+      ${bow}
+      ${renderHeroReceipts(hero.causal_receipts)}
+      ${renderHeroRabbitHoles(hero.rabbit_holes)}
+      ${renderTakeStrip(lf)}
+    </section>`;
+  }
+
+  // Graceful fallback for older cached reports without hero_package.
   return `
     <section id="dossier-verdict" class="fallout-headline dossier-header dossier-anchor ${kind}">
       <div class="dossier-header-top">
@@ -625,6 +726,17 @@ function landscapeInsightForReport(report) {
 function mostFascinatingScenario(report) {
   const lf = report.league_fallout || {};
   if (lf.result_kind === "baseline") return null;
+
+  // Results Brain v2: when Python already owns a strong hero package, do not
+  // place a competing "Most Fascinating Scenario" card on the results page.
+  // Landing Interesting Scenarios accordion behavior is unchanged.
+  const hero = heroPackageFromReport(report);
+  if (hero && hero.declaration && (hero.rabbit_holes || []).length) {
+    return null;
+  }
+  if (hero && hero.declaration && lf.result_kind === "material") {
+    return null;
+  }
 
   // Suppress the redundant winner/loser fallback — take-strip already covers that.
   const matched = landscapeInsightForReport(report);

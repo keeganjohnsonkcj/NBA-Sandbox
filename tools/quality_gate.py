@@ -7,8 +7,9 @@ Runs the boring, dependable pre-publish checks in order and fails fast:
     1. unit tests
     2. scenario cache freshness
     3. scenario landscape freshness
-    4. export audit
-    5. release build
+    4. lead audit freshness (distribution + board calibration)
+    5. export audit
+    6. release build
 
 Uses the existing scripts rather than duplicating their logic.
 
@@ -58,6 +59,10 @@ def main(argv: List[str] | None = None) -> int:
         (
             "scenario landscape freshness",
             [python, "tools/build_scenario_landscape.py", "--check", "--quiet"],
+        ),
+        (
+            "lead audit freshness",
+            [python, "tools/build_lead_audits.py", "--check"],
         ),
         (
             "export audit",

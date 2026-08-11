@@ -261,7 +261,7 @@ class RankingInvariantTest(unittest.TestCase):
         self.assertTrue(story["lead"]["headline"])
         self.assertTrue(fallout["headline"])
         lead = story["lead"]
-        # Low-tier Hayes path must not outrank an honest low-impact framing.
+        # Low-tier Hayes path must not outrank localized roster / structural framing.
         self.assertFalse(lead.get("invariant_applied"))
         self.assertNotIn("sabonis", (lead.get("headline") or "").lower())
         self.assertNotRegex(

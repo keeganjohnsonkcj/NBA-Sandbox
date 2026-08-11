@@ -1,5 +1,5 @@
 {
-  "accessed_date": "2026-07-30",
+  "accessed_date": "2026-08-10",
   "knowledge_layer_pass": {
     "id": "v1",
     "reviewed_date": "2026-08-04",
@@ -9,6 +9,11 @@
     "id": "v1",
     "reviewed_date": "2026-08-04",
     "summary": "Structured player archetypes and team environments feed a deterministic fit explanation layer. Role profiles remain internal model assumptions; team environments are mixed fact+assumption. No new win math."
+  },
+  "results_brain_pass": {
+    "id": "v2",
+    "reviewed_date": "2026-08-10",
+    "summary": "Results Brain v2 adds reviewed offline sources for Maxey organizational impact and Philadelphia's 2026 roster sequence, plus time-scoped editorial-context and dated event-chain records. Numerical standings fallout remains locked through 2024-25; editorial/historical consequence context may reference dated real events through the 2026 offseason. Editorial projections stay labeled and inspectable."
   },
   "verification_policy": {
     "verified_true_means": "A reviewed static input whose listed verified_fields are historical or otherwise source-backed facts, with a clear source trail in this registry. It does not certify alternate-timeline claims.",
@@ -168,6 +173,178 @@
         "Low-stakes cross-check of pick order and draft date"
       ],
       "usage": "Cross-check only. Never sole authority for important model inputs or verified factual rows."
+    },
+    {
+      "id": "nba-maxey-effect-community-assist",
+      "name": "Philadelphia 76ers — The Maxey Effect / NBA Cares Community Assist",
+      "url": "https://www.nba.com/sixers/news/tyrese-maxey-earns-first-nba-cares-community-assist-award",
+      "source_type": "official",
+      "accessed_date": "2026-08-10",
+      "confirms": [
+        "Maxey's public leadership and community voice in Philadelphia",
+        "Team-framed organizational and relationship-building role"
+      ],
+      "usage": "Paraphrased sourced characterization only. Not an objective universal trait and not alternate-timeline proof."
+    },
+    {
+      "id": "nba-athletic-maxey-heart-and-soul",
+      "name": "NBA.com / The Athletic — Maxey as heart and soul in Philly",
+      "url": "https://www.nba.com/news/the-athletic-tyrese-maxey-has-taken-over-in-philly-hes-the-heart-and-soul-of-this-team",
+      "source_type": "editorial",
+      "accessed_date": "2026-08-10",
+      "confirms": [
+        "Reviewed characterization of Maxey as Philadelphia's competitive and emotional center",
+        "Leadership / locker-room framing around the Embiid-era Sixers"
+      ],
+      "usage": "Paraphrased sourced characterization. Keep separate from facts and from house editorial projection."
+    },
+    {
+      "id": "nba-mvp-ladder-jan-2026",
+      "name": "NBA.com Kia MVP Ladder — January 23, 2026",
+      "url": "https://www.nba.com/news/kia-mvp-ladder-jan-23-2026",
+      "source_type": "official",
+      "accessed_date": "2026-08-10",
+      "confirms": [
+        "Maxey's 2025-26 centrality and elevation in Philadelphia coverage"
+      ],
+      "usage": "Context for sourced centrality/characterization. Not a prediction input and not title-odds evidence."
+    },
+    {
+      "id": "nba-jaylen-brown-trade-sixers",
+      "name": "NBA.com — Jaylen Brown trade to Philadelphia",
+      "url": "https://www.nba.com/news/reports-sixers-to-acquire-jaylen-brown-from-celtics",
+      "source_type": "official",
+      "accessed_date": "2026-08-10",
+      "confirms": [
+        "Historical Brown-to-Philadelphia transaction identity"
+      ],
+      "usage": "Source-backed historical fact for the 2026 Philadelphia roster sequence. The claim that the sequence fails without Maxey is editorial counterfactual, not a sourced fact."
+    },
+    {
+      "id": "nba-lebron-sixers-fit",
+      "name": "NBA.com — LeBron James fit with the 76ers after Brown move",
+      "url": "https://www.nba.com/news/lebron-james-fit-with-76ers",
+      "source_type": "official",
+      "accessed_date": "2026-08-10",
+      "confirms": [
+        "Public fit discussion of a Maxey–Brown–Embiid Philadelphia destination",
+        "Roster-context framing used in LeBron free-agency coverage"
+      ],
+      "usage": "Historical roster-context fact/characterization. Counterfactual destination failure remains editorial projection."
+    },
+    {
+      "id": "nba-lebron-sixers-signing",
+      "name": "NBA.com — LeBron James free agency signing with the Sixers (2026)",
+      "url": "https://www.nba.com/news/lebron-james-free-agency-sixers-2026",
+      "source_type": "official",
+      "accessed_date": "2026-08-10",
+      "confirms": [
+        "Historical fact that LeBron subsequently joined Philadelphia"
+      ],
+      "usage": "Source-backed historical endpoint for the real 2026 sequence. Alternate destinations/retirement are editorial projection only."
+    },
+    {
+      "id": "nba-lebron-free-agency-decision-2026",
+      "name": "NBA.com — LeBron's fourth free-agency decision / Philadelphia",
+      "url": "https://www.nba.com/news/lebron-james-fourth-free-agency-decision-philadelphia-sixers",
+      "source_type": "official",
+      "accessed_date": "2026-08-10",
+      "confirms": [
+        "Coverage of LeBron's decision process and alternative destinations"
+      ],
+      "usage": "Supports that the real destination was contested. Does not prove any alternate destination as fact."
+    },
+    {
+      "id": "nba-klay-thompson-dallas-2024",
+      "name": "NBA.com — Klay Thompson 2024 free agency / Dallas sign-and-trade",
+      "url": "https://www.nba.com/news/klay-thompson-2024-free-agency",
+      "source_type": "official",
+      "accessed_date": "2026-08-10",
+      "confirms": [
+        "Historical Klay Thompson departure path from Golden State to Dallas"
+      ],
+      "usage": "Historical roster-calculus context only. Do not assert Klay definitely stays in a counterfactual."
+    },
+    {
+      "id": "nba-warriors-roster-history",
+      "name": "NBA.com Stats — Golden State Warriors team page / roster history",
+      "url": "https://www.nba.com/stats/team/1610612744",
+      "source_type": "official",
+      "accessed_date": "2026-08-10",
+      "confirms": [
+        "Jimmy Butler 2025 arrival and Kristaps Porziņģis 2026 arrival as historical roster facts"
+      ],
+      "usage": "Historical rescue-chain context. Counterfactual branches remain modeled/editorial; do not invent exact replacement trades."
+    },
+    {
+      "id": "nba-bane-most-improved",
+      "name": "NBA.com — Desmond Bane is one of the NBA's most improved",
+      "url": "https://www.nba.com/news/desmond-bane-is-one-nbas-most-improved",
+      "source_type": "official",
+      "accessed_date": "2026-08-10",
+      "confirms": [
+        "Bane's shooting leap and most-improved trajectory in Memphis",
+        "Secondary offensive value beyond pure catch-and-shoot"
+      ],
+      "usage": "Paraphrased sourced characterization for Bane's Memphis role. Not alternate-timeline proof."
+    },
+    {
+      "id": "nba-bane-growth-grizzlies-co-star",
+      "name": "NBA.com — Desmond Bane's growth as a Grizzlies co-star",
+      "url": "https://www.nba.com/news/desmond-banes-growth-grizzlies-co-star",
+      "source_type": "official",
+      "accessed_date": "2026-08-10",
+      "confirms": [
+        "Bane's co-star growth beside Memphis's young competitive core",
+        "Secondary creation and personality contribution"
+      ],
+      "usage": "Paraphrased sourced characterization. Keep separate from rivalry-path editorial inference."
+    },
+    {
+      "id": "nba-2022-west-semifinal-2",
+      "name": "NBA.com — 2022 Western Conference Semifinals (Warriors vs Grizzlies)",
+      "url": "https://www.nba.com/playoffs/2022/west-semifinal-2",
+      "source_type": "official",
+      "accessed_date": "2026-08-10",
+      "confirms": [
+        "The recognized 2022 Warriors–Grizzlies Western Conference semifinal series",
+        "Series identity used for rivalry-path historical dependency"
+      ],
+      "usage": "Source-backed historical series identity. Counterfactual series erasure remains modeled/editorial."
+    },
+    {
+      "id": "nba-grizzlies-warriors-game5-takeaways-2022",
+      "name": "NBA.com — Five takeaways from Grizzlies blowout win vs Warriors in Game 5",
+      "url": "https://www.nba.com/news/5-takeaways-from-grizzlies-blowout-win-vs-warriors-in-game-5",
+      "source_type": "official",
+      "accessed_date": "2026-08-10",
+      "confirms": [
+        "Material participation and series-context coverage for Memphis vs Golden State in 2022",
+        "Game-level evidence that the rivalry was contested and recognized"
+      ],
+      "usage": "Historical rivalry/series context. Do not invent alternate series winners or Exact Finals outcomes."
+    },
+    {
+      "id": "nba-warriors-2021-draft-profile",
+      "name": "NBA.com — Golden State Warriors 2021 draft team profile",
+      "url": "https://www.nba.com/draft/2021/team-profiles/golden-state-warriors",
+      "source_type": "official",
+      "accessed_date": "2026-08-10",
+      "confirms": [
+        "Golden State's 2021 draft profile and Kuminga/Moody selection context"
+      ],
+      "usage": "Historical draft-strategy context for altered-question rabbit holes only."
+    },
+    {
+      "id": "nba-bob-myers-step-down",
+      "name": "NBA.com — Bob Myers steps down as Warriors GM",
+      "url": "https://www.nba.com/news/bob-myers-step-down-warriors-gm",
+      "source_type": "official",
+      "accessed_date": "2026-08-10",
+      "confirms": [
+        "Historical fact of Myers's 2023 departure"
+      ],
+      "usage": "Optional low-confidence branch only. Workload/family/contract/personal factors make 'Myers stays' too weakly supported for the first slice; omit from lead claims."
     }
   ],
   "datasets": {
@@ -421,6 +598,79 @@
         "basketball-reference-2020-draft"
       ],
       "note": "Lead-driving historical dependencies. Exact trade/path identities can be source-backed; significance, certainty framing, and franchise-path inferences are internal model assumptions. Powers definitive leads when a required prior disappears."
+    },
+    "data/players/2020/editorial-context.json": {
+      "input_kind": "mixed_fact_and_assumption",
+      "verified": false,
+      "verified_fields": [
+        "context_id",
+        "subject_type",
+        "subject_id",
+        "teams",
+        "start_season",
+        "end_season",
+        "source_ids"
+      ],
+      "model_fields": [
+        "impact_domains",
+        "characterization",
+        "confidence",
+        "review_status"
+      ],
+      "source_ids": [
+        "nba-maxey-effect-community-assist",
+        "nba-athletic-maxey-heart-and-soul",
+        "nba-mvp-ladder-jan-2026",
+        "nba-lebron-sixers-fit",
+        "nba-bane-most-improved",
+        "nba-bane-growth-grizzlies-co-star",
+        "nba-2022-west-semifinal-2",
+        "nba-grizzlies-warriors-game5-takeaways-2022"
+      ],
+      "note": "Results Brain v2 time-scoped human/organizational characterizations. Sourced characterizations are paraphrased and reviewed; strong-inference organizational-direction claims stay labeled separately from sourced leadership/centrality characterizations."
+    },
+    "data/players/2020/editorial-event-chains.json": {
+      "input_kind": "mixed_fact_and_assumption",
+      "verified": false,
+      "verified_fields": [
+        "chain_id",
+        "trigger_player_id",
+        "required_prior",
+        "nodes.year",
+        "nodes.teams",
+        "nodes.players",
+        "nodes.source_ids"
+      ],
+      "model_fields": [
+        "significance",
+        "fan_relevance",
+        "declaration_template",
+        "impact_summary_template",
+        "closing_bow",
+        "nodes.claim",
+        "nodes.claim_tier",
+        "nodes.certainty_tier",
+        "may_lead"
+      ],
+      "source_ids": [
+        "nba-2020-draft-results",
+        "basketball-reference-2020-draft",
+        "nba-maxey-effect-community-assist",
+        "nba-athletic-maxey-heart-and-soul",
+        "nba-mvp-ladder-jan-2026",
+        "nba-jaylen-brown-trade-sixers",
+        "nba-lebron-sixers-fit",
+        "nba-lebron-sixers-signing",
+        "nba-lebron-free-agency-decision-2026",
+        "nba-klay-thompson-dallas-2024",
+        "nba-warriors-roster-history",
+        "nba-warriors-2021-draft-profile",
+        "nba-bane-most-improved",
+        "nba-bane-growth-grizzlies-co-star",
+        "nba-2022-west-semifinal-2",
+        "nba-grizzlies-warriors-game5-takeaways-2022"
+      ],
+      "note": "Dated causal chains for Results Brain v2. Lead-eligible editorial projections require a factual dependency, registry-resolving specific sources, valid required-prior sequence, and an explicitly marked terminal projection. Generic hubs alone cannot qualify a projection lead."
     },
     "data/teams/2020/top3-context.json": {
       "input_kind": "internal_model_assumption",

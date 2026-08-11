@@ -423,8 +423,10 @@ def _validate_lead_story(value: Any, result_kind: Any, errors: List[str]) -> Non
     if not isinstance(value, dict):
         errors.append("league_fallout.lead_story must be an object or null")
         return
-    if value.get("model") not in {None, "lead_story_v1"}:
-        errors.append("league_fallout.lead_story.model must be lead_story_v1")
+    if value.get("model") not in {None, "lead_story_v1", "lead_story_v2"}:
+        errors.append(
+            "league_fallout.lead_story.model must be lead_story_v1 or lead_story_v2"
+        )
     lead = value.get("lead")
     if not isinstance(lead, dict):
         errors.append("league_fallout.lead_story.lead must be an object")
@@ -437,6 +439,71 @@ def _validate_lead_story(value: Any, result_kind: Any, errors: List[str]) -> Non
             "league_fallout.lead_story.lead.certainty must be "
             "certain|strong_inference|speculative"
         )
+    hero = lead.get("hero_package")
+    if hero is not None:
+        if not isinstance(hero, dict):
+            errors.append("league_fallout.lead_story.lead.hero_package must be an object")
+        else:
+            for field in ("kicker", "declaration", "impact_summary"):
+                if not str(hero.get(field) or "").strip():
+                    errors.append(
+                        f"league_fallout.lead_story.lead.hero_package missing {field}"
+                    )
+            if hero.get("confidence") not in {None, "Medium", "Low"}:
+                errors.append(
+                    "league_fallout.lead_story.lead.hero_package.confidence "
+                    "must be Medium|Low"
+                )
+            terminal = hero.get("terminal_claim_tier") or hero.get(
+                "declaration_claim_tier"
+            )
+            if terminal is not None and terminal not in {
+                "fact",
+                "sourced_characterization",
+                "strong_inference",
+                "editorial_projection",
+            }:
+                errors.append(
+                    "league_fallout.lead_story.lead.hero_package.terminal_claim_tier "
+                    "must be fact|sourced_characterization|strong_inference|"
+                    "editorial_projection"
+                )
+            receipts = hero.get("causal_receipts")
+            if receipts is not None and not isinstance(receipts, list):
+                errors.append(
+                    "league_fallout.lead_story.lead.hero_package.causal_receipts "
+                    "must be a list"
+                )
+            elif isinstance(receipts, list):
+                if len(receipts) > 4:
+                    errors.append(
+                        "league_fallout.lead_story.lead.hero_package.causal_receipts "
+                        "max 4"
+                    )
+                for i, row in enumerate(receipts):
+                    if not isinstance(row, dict):
+                        continue
+                    tier = row.get("tier")
+                    if tier is not None and tier not in {
+                        "fact",
+                        "sourced_characterization",
+                        "strong_inference",
+                        "editorial_projection",
+                    }:
+                        errors.append(
+                            "league_fallout.lead_story.lead.hero_package."
+                            f"causal_receipts[{i}].tier invalid"
+                        )
+            holes = hero.get("rabbit_holes")
+            if holes is not None and not isinstance(holes, list):
+                errors.append(
+                    "league_fallout.lead_story.lead.hero_package.rabbit_holes "
+                    "must be a list"
+                )
+            elif isinstance(holes, list) and len(holes) > 3:
+                errors.append(
+                    "league_fallout.lead_story.lead.hero_package.rabbit_holes max 3"
+                )
     candidates = value.get("candidates")
     if not isinstance(candidates, list):
         errors.append("league_fallout.lead_story.candidates must be a list")

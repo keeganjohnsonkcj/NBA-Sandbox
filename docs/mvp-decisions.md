@@ -39,14 +39,17 @@ No undrafted players, no other draft years, no names outside this list.
 
 ## 2. Timeline horizon
 
-Two locked horizons:
+Three locked horizons (numerical vs editorial stay distinct):
 
 | Layer | Horizon |
 |-------|---------|
 | Core dossier / stay-with-drafter prose | Through end of **2022–23** |
 | Standings / **2025 League Fallout Dashboard** | Five seasons **2020–21 … 2024–25** (default view **2024–25**) |
+| Editorial / historical consequence context (Results Brain v2) | **2020 draft through the 2026 offseason** |
 
 The fallout layer is a **directional heuristic overlay** (win deltas + re-sort), not a true season simulator. Do not invent possession- or game-level certainty.
+
+**Narrow reopen (Results Brain v2):** source-backed historical comparison and editorial-consequence prose may reference dated real events through the **2026 offseason**. This does **not** extend standings, win deltas, games, injuries, rotations, title odds, or a sixth simulated season. Keep `horizon` (standings/dossier) and `editorial_consequence_horizon` as separate metadata.
 
 ---
 
@@ -108,7 +111,7 @@ Use a **structured report schema from day one** (`docs/report-schema.md`).
 | Editable picks | 1–3 |
 | Player pool | Curated board above (15 names) |
 | Context picks | 4–14 read-only reality |
-| Horizon | Dossier through 2022–23; five-year fallout through 2024–25 |
+| Horizon | Dossier through 2022–23; five-year fallout through 2024–25; editorial consequence context through 2026 offseason (no 2025–26 standings math) |
 | Movement | Stay with drafting team; **zero exceptions** |
 | Cap / trades UI | Not modeled |
 | Analysis stack | Scenario → diff → assumptions → deterministic mock report + heuristic fallout |

@@ -41,6 +41,14 @@ def get_assumption_manifesto() -> Dict[str, Any]:
             ),
         },
         {
+            "id": "horizon_editorial_consequence",
+            "statement": (
+                "Editorial and historical-consequence context may reference dated "
+                "real events through the 2026 offseason. This does not add 2025-26 "
+                "win deltas, standings, injuries, rotations, or title odds."
+            ),
+        },
+        {
             "id": "stay_with_drafter",
             "statement": "Any player placed via the rewrite remains with that drafting team through the standings horizon — no exceptions in this model.",
         },

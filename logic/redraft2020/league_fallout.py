@@ -89,7 +89,7 @@ def build_league_fallout(
     fallback = (
         spotlights["lead"]["headline"]
         if spotlights.get("lead")
-        else "The board changes, the standings barely do"
+        else "The rewrite reshapes roster incentives more than the title board"
     )
     headline = lead_headline_from_story(lead_story, fallback)
 
@@ -164,6 +164,60 @@ def _baseline_payload(sd: Dict[str, Any], disp: Dict[str, Any]) -> Dict[str, Any
     }
 
 
+def _public_hero_package(raw: Any) -> Optional[Dict[str, Any]]:
+    if not isinstance(raw, dict):
+        return None
+    receipts = []
+    for row in list(raw.get("causal_receipts") or [])[:4]:
+        if not isinstance(row, dict):
+            continue
+        receipts.append(
+            {
+                "year": row.get("year"),
+                "label": row.get("label"),
+                "text": row.get("text"),
+                "tier": row.get("tier"),
+                # Keep source ids for inspectability; export sanitization strips URLs.
+                "source_ids": list(row.get("source_ids") or [])[:6],
+            }
+        )
+    rabbit_holes = []
+    for row in list(raw.get("rabbit_holes") or [])[:3]:
+        if not isinstance(row, dict):
+            continue
+        rabbit_holes.append(
+            {
+                "title": row.get("title"),
+                "summary": row.get("summary"),
+                "years": list(row.get("years") or [])[:4],
+                "teams": list(row.get("teams") or [])[:4],
+                "players": list(row.get("players") or [])[:4],
+                "certainty": row.get("certainty"),
+                "impact_domain": row.get("impact_domain"),
+                "candidate_id": row.get("candidate_id"),
+            }
+        )
+    time_span = raw.get("time_span") if isinstance(raw.get("time_span"), dict) else {}
+    terminal = raw.get("terminal_claim_tier") or raw.get("declaration_claim_tier")
+    return {
+        "kicker": raw.get("kicker"),
+        "declaration": raw.get("declaration"),
+        "impact_summary": raw.get("impact_summary"),
+        "closing_bow": raw.get("closing_bow"),
+        "time_span": {
+            "start_year": time_span.get("start_year"),
+            "end_year": time_span.get("end_year"),
+            "label": time_span.get("label"),
+        },
+        "impact_domains": list(raw.get("impact_domains") or [])[:8],
+        "causal_receipts": receipts,
+        "rabbit_holes": rabbit_holes,
+        "confidence": raw.get("confidence"),
+        "terminal_claim_tier": terminal,
+        "declaration_claim_tier": terminal,
+    }
+
+
 def _public_lead_story(lead_story: Dict[str, Any]) -> Dict[str, Any]:
     """Trim candidate payloads for the report while keeping ranking inspectable."""
     lead = dict((lead_story or {}).get("lead") or {})
@@ -175,6 +229,7 @@ def _public_lead_story(lead_story: Dict[str, Any]) -> Dict[str, Any]:
                 "headline": raw.get("headline"),
                 "summary": raw.get("summary"),
                 "category": raw.get("category"),
+                "candidate_class": raw.get("candidate_class"),
                 "scope": raw.get("scope"),
                 "certainty": raw.get("certainty"),
                 "total_score": raw.get("total_score"),
@@ -191,14 +246,19 @@ def _public_lead_story(lead_story: Dict[str, Any]) -> Dict[str, Any]:
                 "significance": raw.get("significance"),
             }
         )
+    hero = _public_hero_package(lead.get("hero_package"))
     return {
         "model": (lead_story or {}).get("model"),
+        "editorial_consequence_horizon": dict(
+            (lead_story or {}).get("editorial_consequence_horizon") or {}
+        ),
         "lead": {
             "candidate_id": lead.get("candidate_id"),
             "headline": lead.get("headline"),
             "summary": lead.get("summary"),
             "causal_path": lead.get("causal_path"),
             "category": lead.get("category"),
+            "candidate_class": lead.get("candidate_class"),
             "scope": lead.get("scope"),
             "certainty": lead.get("certainty"),
             "total_score": lead.get("total_score"),
@@ -213,6 +273,7 @@ def _public_lead_story(lead_story: Dict[str, Any]) -> Dict[str, Any]:
             "named_event": bool(lead.get("named_event")),
             "teams": list(lead.get("teams") or []),
             "players": list(lead.get("players") or []),
+            "hero_package": hero,
         },
         "candidates": candidates,
         "selection_notes": list((lead_story or {}).get("selection_notes") or []),
@@ -587,9 +648,17 @@ def _result_line(
     parts: List[str] = []
 
     lead = (lead_story or {}).get("lead") or {}
-    cascade_lead = (
+    hero = lead.get("hero_package") if isinstance(lead.get("hero_package"), dict) else {}
+    surface_lead = (
         lead.get("candidate_class") == "whole_board_cascade"
         or lead.get("board_role") == "whole_board_cascade"
+        or lead.get("candidate_class")
+        in {
+            "organizational_identity_chain",
+            "dated_editorial_projection",
+            "league_incentive_shift",
+        }
+        or bool(hero.get("declaration"))
         or str(lead.get("headline") or "").startswith(
             ("Three picks erase", "This Top 3 erases")
         )
@@ -603,9 +672,9 @@ def _result_line(
             # Distinguish historical-dependency strength from modeled fallout confidence.
             parts.append(f"Historical dependency: {certainty.replace('_', ' ')}.")
 
-    # Whole-board cascade Quick verdict stays on the multi-team surface.
+    # Editorial/cascade Quick verdict stays on the consequence surface.
     # Drafting-team win spikes remain in biggest_winner / biggest_loser.
-    if not cascade_lead:
+    if not surface_lead:
         if winner:
             seed_bit = (
                 f" and finish {winner['final_actual_seed']}→{winner['final_seed']} "

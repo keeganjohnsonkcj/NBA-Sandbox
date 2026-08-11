@@ -34,19 +34,25 @@ Recent completed passes:
 12. **Interesting Scenarios accordion + Most Fascinating Scenario**
     - Landing focus: picks 1–3 + Run timeline
     - Collapsed-by-default **Interesting Scenarios** accordion (Famous forks + landscape Top 3 cards)
-    - Results include a compact **Most Fascinating Scenario** callout (landscape match preferred; else strongest fallout spotlight; presentation only)
+    - Results-page landscape callout is suppressed when a strong hero package already carries the story (landing accordion unchanged)
+13. **Results Brain v2 — outcome-first hero package**
+    - Quick Verdict renders a Python-owned `hero_package` (kicker, declaration, impact, bow, receipts, rabbit holes)
+    - Editorial/historical consequence context may reach the **2026 offseason**; standings math stays through **2024–25**
+    - Bold editorial projections may lead when evidence-gated; facts / characterizations / inferences / projections stay labeled
+    - Terminal claim tier is explicit (`Lead claim: editorial projection`) and distinct from historical dependency certainty
+    - Quiet boards use `localized_roster_consequence` with affirmative team-building language (no belittling “barely matters” / “roles more than history” framing)
+    - Lead-distribution / board-calibration audits are built by `tools/build_lead_audits.py` (not by unit tests)
 
 Current results page order:
 
-1. Your Rewrite (Top 3)
-2. Quick Verdict
-3. Most Fascinating Scenario (compact implication callout)
-4. 5-Year Timeline (from existing season_path win deltas)
-5. Team Fallout
-6. Why It Happened (Basketball Brain)
-7. Conference board (detail)
-8. Ripple effects (detail)
-9. Trust / Method
+1. Quick Verdict (hero package: kicker → declaration → impact → bow → receipts → rabbit holes)
+2. Your Rewrite (Top 3)
+3. 5-Year Timeline (from existing season_path win deltas)
+4. Team Fallout
+5. Why It Happened (Basketball Brain)
+6. Conference board (detail)
+7. Ripple effects (detail)
+8. Trust / Method
 
 ## Hard constraints
 
@@ -58,9 +64,10 @@ Current results page order:
 - No salary-cap engine
 - No fake-precise full-season simulator (game-by-game / injuries / rotations / box scores)
 - Plausible simulated timelines / alternate 5-year arcs are in scope as product framing
+- Editorial consequence context through 2026 offseason is in scope; 2025–26 standings/win deltas are not
 - No other draft years
 - No broad UI redesign for its own sake
-- Do not change model math unless a clear bug is found
+- Do not change win-delta math unless a clear bug is found
 - Do not move analysis/ranking/model logic into JavaScript
 - Keep Python authoritative
 - Preserve Interesting Scenarios accordion contents and card-click behavior (Famous forks + landscape cards)

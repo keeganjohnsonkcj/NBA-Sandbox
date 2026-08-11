@@ -1,0 +1,39 @@
+{
+  "scenario_count": 2730,
+  "lead_class_counts": {
+    "franchise_era_or_identity_disappears": 715,
+    "dated_editorial_projection": 546,
+    "downstream_trade_erased": 469,
+    "organizational_identity_chain": 444,
+    "explicit_top3_reassignment": 432,
+    "franchise_loses_drafted_star": 112,
+    "league_incentive_shift": 6,
+    "localized_roster_consequence": 4,
+    "unknown": 1,
+    "bad_draft_or_extension_avoided": 1
+  },
+  "lead_id_counts": {
+    "board-multi-era:anthony-edwards-lamelo-ball": 714,
+    "editorial-chain:maxey-philadelphia-lebron-2026": 546,
+    "editorial-chain:bane-warriors-grizzlies-rivalry-personality": 444,
+    "ripple:haliburton-sabonis-trade-2022": 398,
+    "board-swap:golden-state-warriors:minnesota-timberwolves:anthony-edwards": 110,
+    "board-swap:charlotte-hornets:minnesota-timberwolves:anthony-edwards": 110,
+    "board-swap:charlotte-hornets:golden-state-warriors:lamelo-ball": 100,
+    "board-swap:charlotte-hornets:minnesota-timberwolves:lamelo-ball": 90,
+    "board-loss:charlotte-hornets:lamelo-ball": 56,
+    "board-loss:minnesota-timberwolves:anthony-edwards": 56,
+    "ripple:nesmith-celtics-to-pacers-trade": 35,
+    "ripple:avdija-wizards-to-portland-trade": 18,
+    "displacement:deni-avdija": 17,
+    "board-ripple:charlotte-hornets:desmond-bane": 11,
+    "board-ripple:minnesota-timberwolves:desmond-bane": 11,
+    "editorial:league-incentive-shift:complementary-top3": 6,
+    "baseline-reality": 1,
+    "ripple:williams-bulls-extension-2020s": 1,
+    "displacement:isaac-okoro": 1,
+    "displacement:onyeka-okongwu": 1
+  },
+  "maxey_leads": 546,
+  "bane_leads": 444
+}
