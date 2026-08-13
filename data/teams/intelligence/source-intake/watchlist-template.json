@@ -1,0 +1,21 @@
+{
+  "model_version": "team_intelligence_source_intake_v1",
+  "description": "Template for Keegan-supplied source watchlist rows. All fields optional except a unique intake_id when present. Missing fields must not block intake.",
+  "example_row": {
+    "intake_id": "example-local-beat-wolves",
+    "person_or_outlet": "Example beat writer / outlet",
+    "link": "https://example.com/article",
+    "teams": ["minnesota-timberwolves"],
+    "players": ["anthony-edwards"],
+    "time_period": "2020 draft through 2024",
+    "why_valued_or_distrusted": "Best local FO sourcing; sometimes overrates homegrown optimism.",
+    "audience_type": "local_beat",
+    "known_viewpoint_or_bias": "Team-adjacent optimism",
+    "useful_for": ["facts", "culture", "fan_reaction"],
+    "specific_takes_to_preserve": [
+      "Draft-night framing of Edwards as the Towns co-star hunt."
+    ],
+    "unreliable_or_clickbait": false,
+    "notes": "Optional freeform."
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "model_version": "team_intelligence_calibration_normalized_v1",
+  "packet_version": "v1.1.1",
+  "description": "Normalized Keegan calibration judgments. Raw words live in human-responses-v1.1.1-raw.md. Invalid boards cannot produce engine-weight labels.",
+  "historical_top3": [
+    {
+      "pick_number": 1,
+      "drafting_team_id": "minnesota-timberwolves",
+      "historical_player_id": "anthony-edwards"
+    },
+    {
+      "pick_number": 2,
+      "drafting_team_id": "golden-state-warriors",
+      "historical_player_id": "james-wiseman"
+    },
+    {
+      "pick_number": 3,
+      "drafting_team_id": "charlotte-hornets",
+      "historical_player_id": "lamelo-ball"
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "ti-calib-v111-s1",
+      "status": "valid",
+      "fixture_eligible": true,
+      "package_architecture": "causal_braid",
+      "board": [
+        {
+          "pick_number": 1,
+          "drafting_team_id": "minnesota-timberwolves",
+          "alternate_player_id": "tyrese-haliburton",
+          "historical_player_id": "anthony-edwards",
+          "changed": true
+        },
+        {
+          "pick_number": 2,
+          "drafting_team_id": "golden-state-warriors",
+          "alternate_player_id": "james-wiseman",
+          "historical_player_id": "james-wiseman",
+          "changed": false
+        },
+        {
+          "pick_number": 3,
+          "drafting_team_id": "charlotte-hornets",
+          "alternate_player_id": "lamelo-ball",
+          "historical_player_id": "lamelo-ball",
+          "changed": false
+        }
+      ],
+      "ranking": ["D", "A", "B", "C"],
+      "option_labels": {
+        "A": "Supporting",
+        "B": "Hero",
+        "C": "Reject",
+        "D": "Hero"
+      },
+      "hero_architecture": "Haliburton-for-Sabonis trade erasure plus Indiana identity transformation as one causal spine",
+      "notes": [
+        "Certain transaction hinge establishes how the alternate timeline begins.",
+        "Indiana pace/passing/culture/roster/identity explain why it matters.",
+        "Sacramento localized consequence does not receive equal cover prominence.",
+        "Research extensions: contracts, cap, ownership spending, Indiana fiscal decisions, Sacramento roster flexibility."
+      ],
+      "raw_contamination": false
+    },
+    {
+      "scenario_id": "ti-calib-v111-s2",
+      "status": "invalid_prompt_qualitative_only",
+      "fixture_eligible": false,
+      "package_architecture": null,
+      "invalid_reason": "Minnesota still selects Edwards; option A falsely claims Minnesota never begins the Edwards era.",
+      "board": [
+        {
+          "pick_number": 1,
+          "drafting_team_id": "minnesota-timberwolves",
+          "alternate_player_id": "anthony-edwards",
+          "historical_player_id": "anthony-edwards",
+          "changed": false
+        },
+        {
+          "pick_number": 2,
+          "drafting_team_id": "golden-state-warriors",
+          "alternate_player_id": "onyeka-okongwu",
+          "historical_player_id": "james-wiseman",
+          "changed": true
+        },
+        {
+          "pick_number": 3,
+          "drafting_team_id": "charlotte-hornets",
+          "alternate_player_id": "devin-vassell",
+          "historical_player_id": "lamelo-ball",
+          "changed": true
+        }
+      ],
+      "ranking": null,
+      "qualitative_doctrine": [
+        "An Anthony Edwards-level player can clear the singular-hero threshold.",
+        "Franchise identity, personality, ambition, leadership, cultural pull, and organizational gravity may matter more than combining several smaller consequences.",
+        "A defining franchise centerpiece should not be forced to share the declaration merely to increase result coverage.",
+        "Explore displaced-player landing paths only when the simulated board or an explicitly modeled extended draft supports them."
+      ],
+      "raw_contamination": false
+    },
+    {
+      "scenario_id": "ti-calib-v111-s3",
+      "status": "valid",
+      "fixture_eligible": true,
+      "package_architecture": "singular_hero_with_rabbit_holes",
+      "prompt_note": "Original prompt underspecified team/pick mapping; resolved via fixed draft order.",
+      "board": [
+        {
+          "pick_number": 1,
+          "drafting_team_id": "minnesota-timberwolves",
+          "alternate_player_id": "james-wiseman",
+          "historical_player_id": "anthony-edwards",
+          "changed": true
+        },
+        {
+          "pick_number": 2,
+          "drafting_team_id": "golden-state-warriors",
+          "alternate_player_id": "desmond-bane",
+          "historical_player_id": "james-wiseman",
+          "changed": true
+        },
+        {
+          "pick_number": 3,
+          "drafting_team_id": "charlotte-hornets",
+          "alternate_player_id": "deni-avdija",
+          "historical_player_id": "lamelo-ball",
+          "changed": true
+        }
+      ],
+      "ranking": ["A", "D", "B", "C"],
+      "hero_architecture": "Golden State replacing the failed Wiseman bridge with Bane owns the cover; Memphis/rivalry/Orlando as rabbit holes",
+      "notes": [
+        "Era significance of Golden State outweighs localized Memphis aftershock as cover.",
+        "Rivalry change is NBA-history rabbit hole.",
+        "Bane later move to Orlando must be examined as displaced historical chain research.",
+        "Prefer singular GSW hero with rabbit holes over equal-weight synthesis."
+      ],
+      "raw_contamination": false
+    },
+    {
+      "scenario_id": "ti-calib-v111-s4",
+      "status": "valid",
+      "fixture_eligible": true,
+      "package_architecture": "identity_hero_with_transaction_scaffolding",
+      "board": [
+        {
+          "pick_number": 1,
+          "drafting_team_id": "minnesota-timberwolves",
+          "alternate_player_id": "tyrese-haliburton",
+          "historical_player_id": "anthony-edwards",
+          "changed": true
+        },
+        {
+          "pick_number": 2,
+          "drafting_team_id": "golden-state-warriors",
+          "alternate_player_id": "lamelo-ball",
+          "historical_player_id": "james-wiseman",
+          "changed": true
+        },
+        {
+          "pick_number": 3,
+          "drafting_team_id": "charlotte-hornets",
+          "alternate_player_id": "onyeka-okongwu",
+          "historical_player_id": "lamelo-ball",
+          "changed": true
+        }
+      ],
+      "ranking": ["D", "A", "C", "B"],
+      "hero_architecture": "Indiana Haliburton-era identity is the hero; trade erasure is essential causal scaffolding",
+      "notes": [
+        "Charlotte LaMelo identity loss is meaningful but secondary.",
+        "Transaction fact alone is less powerful than the organizational transformation it produced.",
+        "Research extension: earlier Eastern Conference pathways (e.g. New York) — not automatic facts."
+      ],
+      "raw_contamination": false
+    },
+    {
+      "scenario_id": "ti-calib-v111-s5",
+      "status": "valid",
+      "fixture_eligible": true,
+      "package_architecture": "singular_gsw_hero_with_memphis_support",
+      "board": [
+        {
+          "pick_number": 1,
+          "drafting_team_id": "minnesota-timberwolves",
+          "alternate_player_id": "anthony-edwards",
+          "historical_player_id": "anthony-edwards",
+          "changed": false
+        },
+        {
+          "pick_number": 2,
+          "drafting_team_id": "golden-state-warriors",
+          "alternate_player_id": "desmond-bane",
+          "historical_player_id": "james-wiseman",
+          "changed": true
+        },
+        {
+          "pick_number": 3,
+          "drafting_team_id": "charlotte-hornets",
+          "alternate_player_id": "james-wiseman",
+          "historical_player_id": "lamelo-ball",
+          "changed": true
+        }
+      ],
+      "ranking": ["D", "C", "A", "B"],
+      "hero_architecture": "Golden State repaired two-era bridge owns the cover; Memphis loss is substantive Supporting; rivalry is rabbit hole",
+      "notes": [
+        "Do not minimize Memphis construction or later Orlando transaction research.",
+        "Rivalry/history belongs as rabbit hole unless reach/duration clear a higher threshold."
+      ],
+      "raw_contamination": false
+    },
+    {
+      "scenario_id": "ti-calib-v111-s6",
+      "status": "valid",
+      "fixture_eligible": true,
+      "package_architecture": "singular_edwards_identity_hero_with_broad_support",
+      "board": [
+        {
+          "pick_number": 1,
+          "drafting_team_id": "minnesota-timberwolves",
+          "alternate_player_id": "tyrese-haliburton",
+          "historical_player_id": "anthony-edwards",
+          "changed": true
+        },
+        {
+          "pick_number": 2,
+          "drafting_team_id": "golden-state-warriors",
+          "alternate_player_id": "anthony-edwards",
+          "historical_player_id": "james-wiseman",
+          "changed": true
+        },
+        {
+          "pick_number": 3,
+          "drafting_team_id": "charlotte-hornets",
+          "alternate_player_id": "desmond-bane",
+          "historical_player_id": "lamelo-ball",
+          "changed": true
+        }
+      ],
+      "ranking": ["B", "D", "A", "C"],
+      "hero_architecture": "Minnesota losing Anthony Edwards owns the cover; broader package is excellent Supporting structure",
+      "notes": [
+        "Do not displace the strongest consequence merely because a package includes more teams.",
+        "Haliburton removal erases Sacramento→Indiana transaction chain — conditional research questions follow.",
+        "Doctrine: do not write the declaration first; build consequence graph, tier evidence, select architecture, then render."
+      ],
+      "raw_note": "Raw Scenario #6 text in the packet appears contaminated by Scenario 4 paste; normalized ranking follows clarified final judgment B>D>A>C.",
+      "raw_contamination": true
+    },
+    {
+      "scenario_id": "ti-calib-v111-s7",
+      "status": "valid",
+      "fixture_eligible": true,
+      "research_gated": true,
+      "package_architecture": "avdija_downstream_afterlife_hero",
+      "board": [
+        {
+          "pick_number": 1,
+          "drafting_team_id": "minnesota-timberwolves",
+          "alternate_player_id": "onyeka-okongwu",
+          "historical_player_id": "anthony-edwards",
+          "changed": true
+        },
+        {
+          "pick_number": 2,
+          "drafting_team_id": "golden-state-warriors",
+          "alternate_player_id": "devin-vassell",
+          "historical_player_id": "james-wiseman",
+          "changed": true
+        },
+        {
+          "pick_number": 3,
+          "drafting_team_id": "charlotte-hornets",
+          "alternate_player_id": "deni-avdija",
+          "historical_player_id": "lamelo-ball",
+          "changed": true
+        }
+      ],
+      "ranking": null,
+      "hero_option": "D",
+      "hero_architecture": "Avdija Washington→Portland afterlife creates the largest later historical break; option D as written was too narrow",
+      "notes": [
+        "Do not fabricate a complete lower-order ranking Keegan did not provide.",
+        "Quiet-board analysis should compare entire eventual transaction/development path.",
+        "Deni/Portland conclusion requires exact sourcing; remains research priority until evidence gate passes."
+      ],
+      "raw_contamination": true
+    },
+    {
+      "scenario_id": "ti-calib-v111-s8",
+      "status": "invalid_prompt_qualitative_only",
+      "fixture_eligible": false,
+      "package_architecture": null,
+      "invalid_reason": "Golden State still selects Wiseman and Charlotte still selects Ball; those unchanged baselines were incorrectly offered as competing alternate cover stories.",
+      "board": [
+        {
+          "pick_number": 1,
+          "drafting_team_id": "minnesota-timberwolves",
+          "alternate_player_id": "tyrese-maxey",
+          "historical_player_id": "anthony-edwards",
+          "changed": true
+        },
+        {
+          "pick_number": 2,
+          "drafting_team_id": "golden-state-warriors",
+          "alternate_player_id": "james-wiseman",
+          "historical_player_id": "james-wiseman",
+          "changed": false
+        },
+        {
+          "pick_number": 3,
+          "drafting_team_id": "charlotte-hornets",
+          "alternate_player_id": "lamelo-ball",
+          "historical_player_id": "lamelo-ball",
+          "changed": false
+        }
+      ],
+      "ranking": null,
+      "qualitative_doctrine": [
+        "The Maxey→Philadelphia→2026 LeBron consequence remains independently Hero-worthy.",
+        "Golden State’s failed bridge can be independently Hero-worthy on a board that actually changes it.",
+        "LaMelo identity framing, as presented, did not create sufficient tell-me-more pull.",
+        "Combining several independently large stories can produce an exhausting, incoherent package.",
+        "Breadth alone does not justify synthesis."
+      ],
+      "raw_contamination": false
+    }
+  ],
+  "direct_comparisons": [
+    {
+      "comparison_id": "maxey-edwards-bane-collision-v1",
+      "status": "valid",
+      "fixture_eligible": true,
+      "package_architecture": "maxey_projection_hero_with_edwards_supporting",
+      "pairwise_preference_id": "maxey-lebron-over-edwards-reassignment-v1",
+      "board": [
+        {
+          "pick_number": 1,
+          "drafting_team_id": "minnesota-timberwolves",
+          "alternate_player_id": "tyrese-maxey",
+          "historical_player_id": "anthony-edwards",
+          "changed": true
+        },
+        {
+          "pick_number": 2,
+          "drafting_team_id": "golden-state-warriors",
+          "alternate_player_id": "anthony-edwards",
+          "historical_player_id": "james-wiseman",
+          "changed": true
+        },
+        {
+          "pick_number": 3,
+          "drafting_team_id": "charlotte-hornets",
+          "alternate_player_id": "desmond-bane",
+          "historical_player_id": "lamelo-ball",
+          "changed": true
+        }
+      ],
+      "ranking": ["Maxey_hero", "Edwards_primary_supporting"],
+      "hero_candidate_id": "editorial-chain:maxey-philadelphia-lebron-2026",
+      "primary_supporting_candidate_id": "editorial-chain:edwards-minnesota-franchise-identity",
+      "rationale": [
+        "Maxey’s chain reaches the sharper terminal consequence.",
+        "LeBron joining Philadelphia in 2026 is the whole pie.",
+        "Edwards to Golden State is enormous Supporting material that deepens the result without replacing the cover.",
+        "Late-Curry fifth-ring chase vs LeBron’s four is a speculative legacy stake — not a guaranteed championship."
+      ],
+      "raw_contamination": false
+    }
+  ]
+}

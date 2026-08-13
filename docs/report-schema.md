@@ -13,6 +13,8 @@ TimelineReport
   scenario_id: string
   title_context: "Redraft Lab: 2020"
   horizon: "dossier through 2022-23; standings fallout through 2024-25 (2020-21…2024-25)"
+  # Numerical/standings horizon stays above. Editorial consequence context is
+  # carried on lead_story.editorial_consequence_horizon (through 2026 offseason).
   material_change: boolean
   confidence: "Medium" | "Low"
   confidence_rationale: string[]          # max 3
@@ -76,13 +78,16 @@ DisplacementEntry
 Static input: `data/players/2020/displacement.json`.
 Python owns generation (`logic/redraft2020/displacement.py`). JS only renders.
 
-## Lead Story Selector (v1)
+## Lead Story Selector (v2) — Results Brain
 
 `league_fallout.headline` is chosen by deterministic Lead Story Selector, not by max `impact_score`.
 
 ```txt
 league_fallout.lead_story
-  model: "lead_story_v1"
+  model: "lead_story_v2"
+  editorial_consequence_horizon: {
+    label, start_year, end_year, note
+  }
   lead: LeadCandidate
   candidates: LeadCandidate[]            # inspectable ranking
   invariant_applied: boolean
@@ -93,11 +98,34 @@ LeadCandidate
   category, certainty: certain|strong_inference|speculative
   scope: drafting_team|league
   total_score, dimensions{}, bonuses[], penalties[]
+  hero_package?: HeroPackage             # present on the selected lead
+
+HeroPackage                              # Python-owned; JS renders only
+  kicker: string
+  declaration: string                    # outcome-first; mirrors headline
+  impact_summary: string
+  closing_bow: string|null
+  time_span: {start_year, end_year, label}
+  impact_domains: string[]
+  causal_receipts: Receipt[]             # max 4
+    year, label, text
+    tier: fact|sourced_characterization|strong_inference|editorial_projection
+    source_ids: string[]
+  rabbit_holes: RabbitHole[]             # max 3; distinct causal clusters
+    title, summary, years[], teams[], players[]
+    certainty, impact_domain, candidate_id
+  confidence: Medium|Low
+  terminal_claim_tier / declaration_claim_tier
+    fact|sourced_characterization|strong_inference|editorial_projection
+    # Lead claim trust pill; distinct from lead.certainty (historical dependency)
 ```
 
-Static input: `data/players/2020/historical-ripples.json`.
+
+Static inputs: `data/players/2020/historical-ripples.json`,
+`data/players/2020/editorial-context.json`,
+`data/players/2020/editorial-event-chains.json`.
 Python owns generation (`logic/redraft2020/lead_story.py`). Winner/loser spotlights remain drafting-team fallout.
-Governing questions: (1) which individual consequence has the highest score, and (2) does the complete rewrite create a larger connected whole-board cascade that is more important than any single consequence? Categories compete; none is automatic. Cascade is an internal candidate class (`whole_board_cascade`) that still uses an existing public category when present.
+Governing questions: (1) which individual consequence has the highest score, (2) does a deeper dated organizational spine outrank a broader restatement, and (3) does the complete rewrite create a larger connected whole-board cascade that is more important than any single consequence? Categories compete; none is automatic. Cascade remains available as supporting context when a deeper spine leads.
 
 ## RealityVsRewrite (v1)
 

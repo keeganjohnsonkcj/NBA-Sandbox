@@ -146,7 +146,7 @@ class TestReportShape(unittest.TestCase):
         self.assertGreaterEqual(len(report["methodology"]), 4)
         source_status = report["source_status"]
         self.assertIn("cannot be source-verified", source_status["model_disclaimer"])
-        self.assertEqual(source_status["accessed_date"], "2026-07-30")
+        self.assertEqual(source_status["accessed_date"], "2026-08-10")
         self.assertTrue(any(row["verified"] for row in source_status["datasets"]))
         self.assertTrue(any(not row["verified"] for row in source_status["datasets"]))
 

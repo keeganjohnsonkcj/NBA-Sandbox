@@ -117,7 +117,9 @@ BODY = """
         <div id="editorError" class="error" hidden></div>
         <div id="editablePicks" class="picks"></div>
         <div class="actions">
-          <button type="button" id="resetBtn">Reset</button>
+          <button type="button" id="resetBtn" aria-label="Reset to the real 2020 Top 3">Reset</button>
+          <button type="button" id="chaosBtn" title="Show me a wild NBA butterfly effect" aria-describedby="chaosHint">Chaos</button>
+          <span id="chaosHint" class="visually-hidden">Show me a wild NBA butterfly effect</span>
           <button type="button" id="generateBtn" class="primary">Run timeline</button>
         </div>
       </div>
@@ -172,10 +174,14 @@ BODY = """
       <div class="report-header">
         <div>
           <p class="eyebrow">Alternate timeline</p>
-          <h2>Your 2020–25 rewrite</h2>
+          <h2 id="reportHeading" tabindex="-1">Your 2020–25 rewrite</h2>
         </div>
         <div class="report-header-actions">
           <p id="materialBadge" class="badge"></p>
+          <div class="share-control">
+            <button type="button" id="shareBtn" class="ghost-btn" hidden aria-label="Share this scenario link">Share</button>
+            <p id="shareStatus" class="share-status" role="status" aria-live="polite"></p>
+          </div>
           <button type="button" id="editPicksBtn" class="ghost-btn">Edit picks</button>
         </div>
       </div>
@@ -218,7 +224,9 @@ def main() -> int:
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Redraft Lab: 2020 — Internal concept demo</title>
+  <meta name="description" content="Rewrite the 2020 NBA Top 3 and read a plausible five-year alternate timeline. Not a prediction engine." />
+  <meta name="theme-color" content="#090b0f" />
+  <title>Redraft Lab: 2020</title>
   <style>
 {css}
 {DEMO_BANNER_CSS}

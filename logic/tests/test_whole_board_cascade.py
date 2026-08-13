@@ -137,12 +137,19 @@ class CascadeTriggerTest(unittest.TestCase):
 
 
 class CascadeGoldAndContrastTest(unittest.TestCase):
-    def test_bane_hali_maxey_cascade_wins_with_gold_shape(self) -> None:
+    def test_bane_hali_maxey_cascade_emitted_but_deeper_spine_can_lead(self) -> None:
+        """Results Brain v2: dated Maxey→Philly→LeBron spine outranks cascade restatement.
+
+        Cascade remains generated with the Gold shape and may appear as a rabbit hole.
+        Replaces the older assertion that cascade must own the hero whenever breadth ≥ 3.
+        """
         _, _, _, _, story = _story(BANE_HALI_MAXEY)
         lead = story["lead"]
-        self.assertEqual(lead.get("candidate_class"), "whole_board_cascade")
-        headline = (lead.get("headline") or "").lower()
-        summary = (lead.get("summary") or "").lower()
+        cascades = _cascades(story)
+        self.assertEqual(len(cascades), 1)
+        cascade = cascades[0]
+        headline = (cascade.get("headline") or "").lower()
+        summary = (cascade.get("summary") or "").lower()
         # All three picks changed → "Three picks erase…"
         self.assertTrue(headline.startswith("three picks erase"))
         # ≤3 recognizable anchors: Edwards/Minnesota, Haliburton–Sabonis, Maxey/Philly
@@ -167,6 +174,12 @@ class CascadeGoldAndContrastTest(unittest.TestCase):
         self.assertNotIn("everything changes", summary)
         self.assertNotIn("completely different", summary)
         self.assertNotIn("picks 4", summary)
+        # Deeper organizational spine owns the hero when Maxey is pulled.
+        self.assertEqual(
+            lead.get("candidate_id"),
+            "editorial-chain:maxey-philadelphia-lebron-2026",
+        )
+        self.assertNotEqual(lead.get("candidate_class"), "whole_board_cascade")
 
     def test_partial_board_change_uses_this_top_3_opener(self) -> None:
         # Edwards stays #1; only #2/#3 rewrite — opener must not claim three picks.
@@ -223,8 +236,11 @@ class CascadeGoldAndContrastTest(unittest.TestCase):
     def test_haliburton_standalone_still_wins(self) -> None:
         _, _, _, _, story = _story(HALIBURTON_TO_GSW)
         lead = story["lead"]
-        self.assertEqual(lead.get("candidate_class"), "downstream_trade_erased")
-        self.assertIn("sabonis", (lead.get("headline") or "").lower())
+        # Calibration: trade erasure + Indiana identity braid owns over bare ripple.
+        self.assertEqual(lead.get("candidate_class"), "organizational_identity_chain")
+        blob = (lead.get("headline") or "").lower()
+        self.assertIn("sabonis", blob)
+        self.assertTrue("indiana" in blob or "haliburton" in blob)
 
     def test_williams_charlotte_star_loss_still_wins(self) -> None:
         _, _, _, _, story = _story(WILLIAMS_TO_CHA)
@@ -331,9 +347,23 @@ class CascadeGuardrailTest(unittest.TestCase):
         envelope = build_timeline_report_from_scenario(BANE_HALI_MAXEY)
         self.assertTrue(envelope["ok"], envelope["validation"]["errors"])
         lead = envelope["report"]["league_fallout"]["lead_story"]["lead"]
+        # Results Brain v2: Maxey organizational spine owns the hero; cascade remains
+        # in candidates / rabbit holes with the Gold cascade shape.
+        self.assertIn("2026", lead.get("headline") or "")
+        self.assertIn("Maxey", lead.get("headline") or "")
+        self.assertTrue(lead.get("hero_package"))
+        cascade = next(
+            (
+                c
+                for c in envelope["report"]["league_fallout"]["lead_story"]["candidates"]
+                if str(c.get("candidate_id") or "").startswith("board-cascade:")
+            ),
+            None,
+        )
+        self.assertIsNotNone(cascade)
         self.assertTrue(
-            (lead.get("headline") or "").startswith("Three picks erase"),
-            msg=lead.get("headline"),
+            (cascade.get("headline") or "").startswith("Three picks erase"),
+            msg=cascade.get("headline"),
         )
 
 

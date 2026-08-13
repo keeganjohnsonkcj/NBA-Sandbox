@@ -261,7 +261,7 @@ class RankingInvariantTest(unittest.TestCase):
         self.assertTrue(story["lead"]["headline"])
         self.assertTrue(fallout["headline"])
         lead = story["lead"]
-        # Low-tier Hayes path must not outrank an honest low-impact framing.
+        # Low-tier Hayes path must not outrank localized roster / structural framing.
         self.assertFalse(lead.get("invariant_applied"))
         self.assertNotIn("sabonis", (lead.get("headline") or "").lower())
         self.assertNotRegex(
@@ -479,7 +479,12 @@ class BoardAssignmentRegressionTest(unittest.TestCase):
         blob = (lead.get("headline") or "").lower()
         self.assertIn("edwards", blob)
         self.assertTrue("golden state" in blob or "warriors" in blob)
-        self.assertIn("wiseman", blob)
+        # Wiseman displacement remains represented among candidates even when
+        # the Edwards franchise-face identity owns the cover.
+        cand_blob = " ".join(
+            f"{c.get('headline')} {c.get('summary')}" for c in story["candidates"]
+        ).lower()
+        self.assertIn("wiseman", cand_blob)
 
     def test_gaps_exclude_players_still_in_alternate_top3(self) -> None:
         _, _, _, _, story, _ = _sections(self.EDWARDS_TO_GSW)

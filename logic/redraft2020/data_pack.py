@@ -40,6 +40,22 @@ class DataPack:
     historical_ripples_by_player: Dict[str, List[Dict[str, Any]]] = field(
         default_factory=dict
     )
+    # Results Brain v2 — time-scoped characterizations + dated editorial chains.
+    editorial_context: List[Dict[str, Any]] = field(default_factory=list)
+    editorial_context_by_player: Dict[str, List[Dict[str, Any]]] = field(
+        default_factory=dict
+    )
+    editorial_context_by_team: Dict[str, List[Dict[str, Any]]] = field(
+        default_factory=dict
+    )
+    editorial_context_by_domain: Dict[str, List[Dict[str, Any]]] = field(
+        default_factory=dict
+    )
+    editorial_event_chains: List[Dict[str, Any]] = field(default_factory=list)
+    editorial_event_chains_by_player: Dict[str, List[Dict[str, Any]]] = field(
+        default_factory=dict
+    )
+    editorial_consequence_horizon: Dict[str, Any] = field(default_factory=dict)
 
     @property
     def curated_player_ids(self) -> set:
@@ -141,6 +157,50 @@ def load_data_pack(data_root: Optional[Path] = None) -> DataPack:
     for row in historical_ripples:
         historical_ripples_by_player.setdefault(str(row["player_id"]), []).append(row)
 
+    context_doc = _read_optional(root / "players" / "2020" / "editorial-context.json") or {}
+    editorial_context = [
+        row
+        for row in (context_doc.get("records") or [])
+        if isinstance(row, dict) and row.get("context_id")
+    ]
+    editorial_context_by_player: Dict[str, List[Dict[str, Any]]] = {}
+    editorial_context_by_team: Dict[str, List[Dict[str, Any]]] = {}
+    editorial_context_by_domain: Dict[str, List[Dict[str, Any]]] = {}
+    for row in editorial_context:
+        subject_type = str(row.get("subject_type") or "")
+        subject_id = str(row.get("subject_id") or "")
+        if subject_type == "player" and subject_id:
+            editorial_context_by_player.setdefault(subject_id, []).append(row)
+        for team_id in row.get("teams") or []:
+            if team_id:
+                editorial_context_by_team.setdefault(str(team_id), []).append(row)
+        for domain in row.get("impact_domains") or []:
+            if domain:
+                editorial_context_by_domain.setdefault(str(domain), []).append(row)
+
+    chains_doc = (
+        _read_optional(root / "players" / "2020" / "editorial-event-chains.json") or {}
+    )
+    editorial_consequence_horizon = dict(chains_doc.get("editorial_horizon") or {})
+    editorial_event_chains = [
+        row
+        for row in (chains_doc.get("chains") or [])
+        if isinstance(row, dict) and row.get("chain_id") and row.get("trigger_player_id")
+    ]
+    from .editorial_brain import validate_editorial_event_chains
+
+    chain_errors = validate_editorial_event_chains(editorial_event_chains)
+    if chain_errors:
+        raise ValueError(
+            "editorial-event-chains failed chronology/public-copy validation:\n- "
+            + "\n- ".join(chain_errors[:20])
+        )
+    editorial_event_chains_by_player: Dict[str, List[Dict[str, Any]]] = {}
+    for row in editorial_event_chains:
+        editorial_event_chains_by_player.setdefault(
+            str(row["trigger_player_id"]), []
+        ).append(row)
+
     thresholds_doc = _read_optional(root / "standings" / "thresholds.json") or {}
     if thresholds_doc:
         thresholds_doc = dict(thresholds_doc)
@@ -171,4 +231,11 @@ def load_data_pack(data_root: Optional[Path] = None) -> DataPack:
         team_environments=_index_by(environments_doc.get("teams"), "team_id"),
         historical_ripples=historical_ripples,
         historical_ripples_by_player=historical_ripples_by_player,
+        editorial_context=editorial_context,
+        editorial_context_by_player=editorial_context_by_player,
+        editorial_context_by_team=editorial_context_by_team,
+        editorial_context_by_domain=editorial_context_by_domain,
+        editorial_event_chains=editorial_event_chains,
+        editorial_event_chains_by_player=editorial_event_chains_by_player,
+        editorial_consequence_horizon=editorial_consequence_horizon,
     )

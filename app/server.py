@@ -32,8 +32,14 @@ from logic.redraft2020.scenario_landscape import (  # noqa: E402
 )
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
+CHAOS_POOL_PATH = Path(__file__).resolve().parent / "chaos_pool.json"
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8765
+
+
+def load_chaos_pool() -> Dict[str, Any]:
+    """Hand-curated Chaos button pool. Inspectable JSON; not a ranking engine."""
+    return json.loads(CHAOS_POOL_PATH.read_text(encoding="utf-8"))
 
 
 def _scenario_landscape_payload() -> Dict[str, Any]:
@@ -167,6 +173,7 @@ def bootstrap_payload() -> Dict[str, Any]:
         "curated_board": board,
         "presets": presets,
         "featured_forks": presets,
+        "chaos_pool": load_chaos_pool(),
         "assumptions": get_assumption_manifesto()["statements"],
         "pack_verification_status": pack.pack_meta.get(
             "verification_status",

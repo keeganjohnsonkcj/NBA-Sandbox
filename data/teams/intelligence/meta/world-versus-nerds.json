@@ -1,0 +1,136 @@
+{
+  "model_version": "team_intelligence_world_versus_nerds_v1_1_1",
+  "description": "Source-paired contrasts between mainstream/world framing and film/analytics/scouting/process framing. Rows marked finding require disjoint opposing source lanes, a qualifying expert-side evidence lane, and meaningfully different evaluations. Time-shift comparisons must be labeled as time_shift rather than clean simultaneous disagreement.",
+  "rows": [
+    {
+      "contrast_id": "wvn-wiseman-dynasty-fit-vs-readiness",
+      "status": "finding",
+      "contrast_kind": "contemporaneous_disagreement",
+      "teams": ["golden-state-warriors"],
+      "players": ["james-wiseman"],
+      "comparable_time_period": "Nov 2020 draft cycle",
+      "mainstream_source_ids": ["ti-wiseman-ringer-dynasty"],
+      "film_analytics_or_scouting_source_ids": [
+        "ti-wiseman-sfchronicle-fit",
+        "ti-wiseman-athletic-draft"
+      ],
+      "mainstream_argued": "Wiseman as the toolsy center who could prolong the Warriors dynasty inside Kerr's system with simplified rim-run/protect tasks.",
+      "nerd_argued": "Limited college sample, decision-making, and creation readiness were material risks even if the physical upside was real.",
+      "disagreement_type": "true_emphasis_split_with_partial_disagreement",
+      "hindsight_change": "Later tenure failure strengthened the readiness critique without proving dynasty-fit was irrational at draft time.",
+      "confidence": "Medium",
+      "remaining_gaps": "Need more contemporaneous Bay Area fan-community sampling; Myers process internals unavailable."
+    },
+    {
+      "contrast_id": "wvn-edwards-athlete-vs-creation-identity",
+      "status": "finding",
+      "contrast_kind": "time_shift",
+      "teams": ["minnesota-timberwolves"],
+      "players": ["anthony-edwards"],
+      "comparable_time_period": "2020 pre-draft vs 2024 hindsight",
+      "mainstream_source_ids": ["ti-edwards-startribune-face", "ti-edwards-espn-accomplishments"],
+      "film_analytics_or_scouting_source_ids": ["ti-edwards-realgm-prospect"],
+      "mainstream_argued": "Later mainstream/local framing cast Edwards as franchise face and generational athlete/leader.",
+      "nerd_argued": "Pre-draft film/scouting already stressed isolation creation toolkit and shot-selection risk, not pure athleticism.",
+      "disagreement_type": "time_shifted_emphasis_not_pure_contradiction",
+      "hindsight_change": "World lane moved from tools talk to identity/leadership talk; nerd lane's creation framing aged better than pure athlete shorthand. This is a pre-draft-versus-hindsight time-shift, not a clean same-week disagreement.",
+      "confidence": "Medium",
+      "remaining_gaps": "Need a contemporaneous 2020 national mainstream athlete-only piece paired in the same week as the RealGM report for cleaner same-time contrast."
+    },
+    {
+      "contrast_id": "wvn-hali-sabonis-trade-night-vs-system-fit",
+      "status": "finding",
+      "contrast_kind": "contemporaneous_with_hindsight_reweight",
+      "teams": ["sacramento-kings", "indiana-pacers"],
+      "players": ["tyrese-haliburton", "name:domantas-sabonis"],
+      "comparable_time_period": "Feb 8–9 2022 trade window vs later Pacers offense identity",
+      "mainstream_source_ids": [
+        "ti-sabonis-trade-si",
+        "ti-sabonis-trade-sacbee"
+      ],
+      "film_analytics_or_scouting_source_ids": [
+        "ti-sabonis-trade-athletic"
+      ],
+      "mainstream_argued": "Trade-night shock grades/local reaction: Kings punted a young creation cornerstone for a win-now Sabonis swing; Pacers 'stole' Haliburton.",
+      "nerd_argued": "Process/fit critique (Vecenie) asked why Sacramento would trade rookie-scale creation while still mediocre — a construction logic dispute, not the same grade theater.",
+      "disagreement_type": "contested_contemporaneous_with_hindsight_reweight",
+      "hindsight_change": "Later Pacers identity features (separate from trade-night grades) reweighted Indiana's side; Sacramento's short-term logic remains contested rather than universally rewritten.",
+      "confidence": "Medium",
+      "remaining_gaps": "Need a dedicated Pacers-side 2023–24 film piece that is not trade-night adjacent; ti-hali-hindsight-ringer supports identity hindsight but is not required for the expert lane."
+    },
+    {
+      "contrast_id": "wvn-bane-quiet-shooter-vs-secondary-creation",
+      "status": "finding",
+      "contrast_kind": "contemporaneous_disagreement",
+      "teams": ["memphis-grizzlies"],
+      "players": ["desmond-bane"],
+      "comparable_time_period": "2021–22 ascent through 2022 WCSF",
+      "mainstream_source_ids": ["nba-bane-most-improved", "nba-bane-growth-grizzlies-co-star"],
+      "film_analytics_or_scouting_source_ids": [
+        "ti-bane-sportingnews-space",
+        "ti-bane-analyst-allstar"
+      ],
+      "mainstream_argued": "Bane as most-improved shooter / co-star growth story beside Memphis's young core.",
+      "nerd_argued": "Film/data pieces stressed space creation, footwork, and secondary on-ball creation — not catch-and-shoot trivia.",
+      "disagreement_type": "emphasis_difference_more_than_contradiction",
+      "hindsight_change": "Both lanes converge that Bane was material; film lane was earlier and sharper on creation mechanics.",
+      "confidence": "Medium",
+      "remaining_gaps": "Local Memphis beat film notes still thin in-pack."
+    },
+    {
+      "contrast_id": "wvn-maxey-scorer-steal-vs-organizational-foundation",
+      "status": "research_hypothesis",
+      "contrast_kind": "insufficient_independent_contrast",
+      "teams": ["philadelphia-76ers"],
+      "players": ["tyrese-maxey"],
+      "comparable_time_period": "2020 draft steal framing vs 2024–26 organizational coverage",
+      "mainstream_source_ids": [
+        "nba-athletic-maxey-heart-and-soul",
+        "nba-maxey-effect-community-assist",
+        "nba-mvp-ladder-jan-2026"
+      ],
+      "film_analytics_or_scouting_source_ids": [],
+      "mainstream_argued": "Later coverage treats Maxey as heart-and-soul / leadership foundation, not merely a scoring steal.",
+      "nerd_argued": "A clean independent film/analytics counterpiece that evaluates Maxey without leadership framing is still missing; the same Athletic cluster previously appeared on both sides.",
+      "disagreement_type": "incomplete_pairing_same_source_cluster",
+      "hindsight_change": "The organizational claim that powers Gold A remains strong; this row is not yet a completed world-versus-nerds finding.",
+      "confidence": "Low",
+      "remaining_gaps": "Need a distinct film/analytics piece that evaluates Maxey without leadership framing before restoring finding status."
+    },
+    {
+      "contrast_id": "wvn-lamelo-entertainment-vs-initiator",
+      "status": "finding",
+      "contrast_kind": "contemporaneous_disagreement",
+      "teams": ["charlotte-hornets"],
+      "players": ["lamelo-ball"],
+      "comparable_time_period": "2019–21 draft through ROY season",
+      "mainstream_source_ids": [
+        "ti-lamelo-roy-nba",
+        "ti-lamelo-charlotteobserver"
+      ],
+      "film_analytics_or_scouting_source_ids": ["ti-lamelo-ringer-prospect"],
+      "mainstream_argued": "LaMelo as viral passer / entertainment engine and ROY face of Charlotte.",
+      "nerd_argued": "Independent pre-draft scouting stressed initiation, advantage creation, and playmaking craft — with shooting-efficiency risk — not vibes alone.",
+      "disagreement_type": "emphasis_difference",
+      "hindsight_change": "Availability later complicated the wins narrative; initiator framing remains the more durable basketball claim.",
+      "confidence": "Medium",
+      "remaining_gaps": "A 2021 in-season film breakdown separate from ROY voting coverage would still strengthen the pair."
+    },
+    {
+      "contrast_id": "wvn-okc-tanking-meme-vs-asset-ev",
+      "status": "common_narrative_needs_verification",
+      "contrast_kind": "unverified_pack_narrative",
+      "teams": ["oklahoma-city-thunder"],
+      "players": ["name:shai-gilgeous-alexander"],
+      "comparable_time_period": "2020–24",
+      "mainstream_source_ids": [],
+      "film_analytics_or_scouting_source_ids": [],
+      "mainstream_argued": "Popular narrative: OKC tanking meme flipped into conventional wisdom success.",
+      "nerd_argued": "Asset-EV process masterpiece narrative.",
+      "disagreement_type": "unverified_pack_narrative",
+      "hindsight_change": "Widely told, not yet source-paired in this pack.",
+      "confidence": "Low",
+      "remaining_gaps": "Round 1 did not deep-research OKC; do not treat as finding."
+    }
+  ]
+}

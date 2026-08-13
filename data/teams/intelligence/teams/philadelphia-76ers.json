@@ -1,0 +1,633 @@
+{
+  "model_version": "team_intelligence_v1",
+  "identity": {
+    "team_id": "philadelphia-76ers",
+    "team_name": "Philadelphia 76ers",
+    "conference": "east",
+    "division": "Atlantic",
+    "research_depth": "deep",
+    "coverage_status": "priority_a_round1",
+    "coverage_start": "2020-draft",
+    "coverage_end": "2026-offseason",
+    "competitive_phase_2020": "contending",
+    "organizational_direction_2020": "Surround Joel Embiid with creation and sustain an all-in East contender window.",
+    "core_players_2020": [
+      "name:joel-embiid",
+      "name:ben-simmons"
+    ],
+    "coach_2020": "Doc Rivers (2020-21)",
+    "decision_makers_2020": [
+      "Daryl Morey",
+      "name:elton-brand-era-context"
+    ],
+    "public_roster_priorities": [
+      {
+        "text": "Add guard creation and maintain star-window aggression.",
+        "claim_tier": "sourced_characterization",
+        "confidence": "Medium",
+        "source_ids": [
+          "nba-athletic-maxey-heart-and-soul",
+          "nba-2020-draft-results"
+        ]
+      }
+    ],
+    "draft_assets_and_constraints": "Owned 2020 No. 21 pick (Maxey historical path).",
+    "immediate_basketball_needs": [
+      "Guard creation",
+      "Shooting",
+      "Halfcourt pressure"
+    ],
+    "team_identity_style": {
+      "text": "Star-led Process aftermath still hunting a stable complementary engine.",
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "source_ids": [
+        "nba-athletic-maxey-heart-and-soul",
+        "nba-maxey-effect-community-assist"
+      ]
+    },
+    "locker_room_foundation": {
+      "text": "Embiid-centered; later Maxey becomes emotional/competitive bridge in coverage.",
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "source_ids": [
+        "nba-athletic-maxey-heart-and-soul",
+        "nba-maxey-effect-community-assist"
+      ]
+    },
+    "starting_state_confidence": "High",
+    "major_gaps": [
+      "Morey/Brown negotiation texture still mostly national",
+      "Philly fan reaction diversity incomplete"
+    ]
+  },
+  "timeline_events": [
+    {
+      "event_id": "phi-2020-draft-maxey-21",
+      "date": "2020-11-18",
+      "year": 2020,
+      "season_id": "2020-21",
+      "event_type": "draft_selection",
+      "teams": [
+        "philadelphia-76ers"
+      ],
+      "players": [
+        "tyrese-maxey"
+      ],
+      "description": "Philadelphia selects Tyrese Maxey at No. 21.",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "basketball-reference-2020-draft",
+        "ti-maxey-sixers-draft"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": null,
+      "downstream_event_ids": [
+        "phi-maxey-becomes-foundation",
+        "phi-harden-trade-2022",
+        "phi-jaylen-brown-2026",
+        "phi-lebron-2026"
+      ],
+      "impact_domains": [
+        "draft_path"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "phi-harden-trade-2022",
+      "date": "2022-02-10",
+      "year": 2022,
+      "season_id": "2021-22",
+      "event_type": "trade",
+      "teams": [
+        "philadelphia-76ers",
+        "brooklyn-nets"
+      ],
+      "players": [
+        "name:james-harden"
+      ],
+      "description": "Philadelphia acquires James Harden in all-in roster move.",
+      "source_ids": [
+        "ti-sixers-harden-trade"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "phi-2020-draft-maxey-21",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "all_in"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "phi-maxey-becomes-foundation",
+      "date": "2025-01-15",
+      "year": 2025,
+      "season_id": "2024-25",
+      "event_type": "organizational_identity",
+      "teams": [
+        "philadelphia-76ers"
+      ],
+      "players": [
+        "tyrese-maxey",
+        "name:joel-embiid"
+      ],
+      "description": "Maxey is characterized as Philadelphia's competitive and emotional foundation beside Embiid.",
+      "source_ids": [
+        "nba-athletic-maxey-heart-and-soul",
+        "nba-maxey-effect-community-assist",
+        "nba-mvp-ladder-jan-2026"
+      ],
+      "claim_tier": "sourced_characterization",
+      "certainty": "strong_inference",
+      "required_prior_event_id": "phi-harden-trade-2022",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "leadership",
+        "organizational_identity",
+        "recruitment_attractiveness"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false
+    },
+    {
+      "event_id": "phi-jaylen-brown-2026",
+      "date": "2026-02-01",
+      "year": 2026,
+      "season_id": "2025-26",
+      "event_type": "trade",
+      "teams": [
+        "philadelphia-76ers",
+        "boston-celtics"
+      ],
+      "players": [
+        "name:jaylen-brown"
+      ],
+      "description": "Philadelphia acquires Jaylen Brown in a historical 2026 all-in step.",
+      "source_ids": [
+        "nba-jaylen-brown-trade-sixers"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "phi-maxey-becomes-foundation",
+      "downstream_event_ids": [
+        "phi-lebron-2026"
+      ],
+      "impact_domains": [
+        "all_in",
+        "front_office_direction"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "phi-lebron-2026",
+      "date": "2026-07-01",
+      "year": 2026,
+      "season_id": "2025-26",
+      "event_type": "star_arrival",
+      "teams": [
+        "philadelphia-76ers",
+        "los-angeles-lakers"
+      ],
+      "players": [
+        "name:lebron-james",
+        "tyrese-maxey",
+        "name:jaylen-brown",
+        "name:joel-embiid"
+      ],
+      "description": "LeBron James joins Philadelphia in the 2026 offseason on the Maxey–Brown–Embiid destination form.",
+      "source_ids": [
+        "nba-lebron-sixers-signing",
+        "nba-lebron-sixers-fit",
+        "nba-lebron-free-agency-decision-2026"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "phi-jaylen-brown-2026",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "legacy",
+        "recruitment_attractiveness"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false,
+      "dependency_claim_tier": "strong_inference",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [
+        "nba-athletic-maxey-heart-and-soul",
+        "nba-maxey-effect-community-assist"
+      ],
+      "dependency_note": "LeBron destination spine in coverage depends on Maxey foundation characterization."
+    },
+    {
+      "event_id": "phi-maxey-community-2024",
+      "date": "2024-04-01",
+      "year": 2024,
+      "season_id": "2023-24",
+      "event_type": "award_identity",
+      "teams": [
+        "philadelphia-76ers"
+      ],
+      "players": [
+        "tyrese-maxey"
+      ],
+      "description": "Maxey earns NBA Cares Community Assist award, reinforcing leadership framing.",
+      "source_ids": [
+        "nba-maxey-effect-community-assist",
+        "nba-athletic-maxey-heart-and-soul"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "phi-harden-trade-2022",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "leadership"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    }
+  ],
+  "human_context": [
+    {
+      "context_id": "phi-maxey-heart-soul",
+      "subject": "tyrese-maxey",
+      "start_season": "2022-23",
+      "end_season": "2025-26",
+      "impact_domains": [
+        "leadership",
+        "locker_room",
+        "relationship_building",
+        "recruitment_attractiveness"
+      ],
+      "source_said": "Reviewed coverage calls Maxey the heart-and-soul / energetic leader elevating Philadelphia beside Embiid.",
+      "multi_source_agreement": "Official and national characterizations agree Maxey is organizationally central, not merely a scorer.",
+      "brain_inference": "Without Maxey, Philadelphia is less likely to sustain the same all-in credibility that produced the Brown step and LeBron destination.",
+      "editorial_projection": "LeBron never joins Philadelphia in 2026 in boards that pull Maxey.",
+      "cannot_safely_conclude": "Cannot invent alternate LeBron destinations or declare titles.",
+      "source_ids": [
+        "nba-athletic-maxey-heart-and-soul",
+        "nba-maxey-effect-community-assist",
+        "nba-mvp-ladder-jan-2026",
+        "nba-lebron-sixers-fit"
+      ],
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "universal_trait": false
+    },
+    {
+      "context_id": "phi-all-in-culture",
+      "subject": "philadelphia-76ers",
+      "start_season": "2022-23",
+      "end_season": "2026-offseason",
+      "impact_domains": [
+        "front_office_confidence",
+        "recruitment_attractiveness"
+      ],
+      "source_said": "Morey-era coverage frames Philadelphia as perpetually one move away from superteam completion.",
+      "multi_source_agreement": "Harden, Brown, and LeBron moves treated as escalating all-in steps.",
+      "brain_inference": "Maxey homegrown credibility underwrites later star recruitment in editorial chains.",
+      "editorial_projection": "",
+      "cannot_safely_conclude": "Cannot claim any single move guarantees a title.",
+      "source_ids": [
+        "ti-sixers-harden-trade",
+        "nba-jaylen-brown-trade-sixers",
+        "nba-lebron-sixers-signing"
+      ],
+      "claim_tier": "strong_inference",
+      "confidence": "Medium",
+      "universal_trait": false
+    },
+    {
+      "context_id": "phi-maxey-draft-steal",
+      "subject": "tyrese-maxey",
+      "start_season": "2020-21",
+      "end_season": "2021-22",
+      "impact_domains": [
+        "player_development",
+        "draft_path"
+      ],
+      "source_said": "Late-first Maxey quickly outplayed draft position in early coverage.",
+      "multi_source_agreement": "Draft-night value pick narrative emerged within first seasons.",
+      "brain_inference": "Steal framing amplifies loss when Maxey is pulled into Top 3 counterfactuals.",
+      "editorial_projection": "",
+      "cannot_safely_conclude": "Cannot claim Maxey was universally expected to become this central.",
+      "source_ids": [
+        "ti-maxey-sixers-draft",
+        "nba-athletic-maxey-heart-and-soul"
+      ],
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "universal_trait": false
+    }
+  ],
+  "hinges": [
+    {
+      "hinge_id": "phi-maxey-lebron-destination-hinge",
+      "required_prior_facts": [
+        "Maxey remains Philadelphia's draft path",
+        "Maxey becomes organizational foundation",
+        "Brown move and LeBron signing occur historically in 2026 sequence"
+      ],
+      "causal_nodes": [
+        {
+          "event_id": "phi-2020-draft-maxey-21",
+          "role": "trigger"
+        },
+        {
+          "event_id": "phi-maxey-becomes-foundation",
+          "role": "culture"
+        },
+        {
+          "event_id": "phi-jaylen-brown-2026",
+          "role": "all_in"
+        },
+        {
+          "event_id": "phi-lebron-2026",
+          "role": "destination"
+        }
+      ],
+      "broken_path": "Pulling Maxey into the Top 3 erases the historical Sixers destination spine that ends with LeBron in 2026.",
+      "teams_reached": [
+        "philadelphia-76ers",
+        "los-angeles-lakers",
+        "boston-celtics"
+      ],
+      "players_reached": [
+        "tyrese-maxey",
+        "name:lebron-james",
+        "name:jaylen-brown"
+      ],
+      "immediate_team_impact": "Late-first steal and cultural foundation removed.",
+      "league_impact": "Legacy destination and East superteam construction rewrite.",
+      "long_range_consequence": "2026 LeBron-to-Philly endpoint never exists in historical form.",
+      "human_organizational_consequence": "Process-era credibility and recruitment attractiveness change.",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "nba-athletic-maxey-heart-and-soul",
+        "nba-maxey-effect-community-assist",
+        "nba-jaylen-brown-trade-sixers",
+        "nba-lebron-sixers-signing",
+        "nba-lebron-sixers-fit"
+      ],
+      "terminal_claim_tier": "editorial_projection",
+      "confidence": "Medium",
+      "cannot_safely_conclude": "Projection may lead only after calibration; no invented alternate destination or rings.",
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false
+    },
+    {
+      "hinge_id": "phi-maxey-foundation-hinge",
+      "required_prior_facts": [
+        "Maxey drafted 21st by Philadelphia"
+      ],
+      "causal_nodes": [
+        {
+          "event_id": "phi-2020-draft-maxey-21",
+          "role": "trigger"
+        },
+        {
+          "event_id": "phi-maxey-becomes-foundation",
+          "role": "identity"
+        }
+      ],
+      "broken_path": "Top 3 Maxey removal breaks homegrown foundation that national coverage treats as organizational center.",
+      "teams_reached": [
+        "philadelphia-76ers"
+      ],
+      "players_reached": [
+        "tyrese-maxey"
+      ],
+      "immediate_team_impact": "Embiid-era lacks the guard culture carrier Maxey became.",
+      "league_impact": "East contender personality changes.",
+      "long_range_consequence": "All-in sequence loses its emotional anchor.",
+      "human_organizational_consequence": "Locker-room leadership profile rewrites.",
+      "source_ids": [
+        "nba-athletic-maxey-heart-and-soul",
+        "nba-maxey-effect-community-assist",
+        "nba-mvp-ladder-jan-2026"
+      ],
+      "terminal_claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "cannot_safely_conclude": "Do not treat characterization as universal trait.",
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false
+    }
+  ],
+  "reactions": [
+    {
+      "reaction_id": "phi-maxey-heart-soul-coverage",
+      "source_ids": [
+        "nba-athletic-maxey-heart-and-soul",
+        "nba-maxey-effect-community-assist",
+        "nba-mvp-ladder-jan-2026"
+      ],
+      "author_or_person": "NBA.com / The Athletic feature framing",
+      "outlet_or_platform": "NBA.com",
+      "publication_date": "2025-01-01",
+      "access_date": "2026-08-10",
+      "teams": [
+        "philadelphia-76ers"
+      ],
+      "players": [
+        "tyrese-maxey"
+      ],
+      "event_ids": [
+        "phi-maxey-becomes-foundation"
+      ],
+      "audience_lane": "national_analysis",
+      "reaction_timing": "multi_year_hindsight",
+      "position_or_interpretation": "Maxey as heart-and-soul foundation, not just box-score star.",
+      "sentiment_direction": "affirming",
+      "confidence": "Medium",
+      "content_modes": [
+        "opinion",
+        "reporting"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "By mid-decade, coverage treats Maxey as Philadelphia's emotional and competitive stabilizer.",
+      "why_it_matters": "Human layer that statistics miss; key Gold A evidence.",
+      "usage_limitations": "Characterization ≠ universal trait; keep time-scoped."
+    },
+    {
+      "reaction_id": "phi-maxey-community-firsthand",
+      "source_ids": [
+        "nba-maxey-effect-community-assist"
+      ],
+      "author_or_person": "Philadelphia 76ers / Maxey",
+      "outlet_or_platform": "NBA.com Sixers",
+      "publication_date": "2024-04-01",
+      "access_date": "2026-08-10",
+      "teams": [
+        "philadelphia-76ers"
+      ],
+      "players": [
+        "tyrese-maxey"
+      ],
+      "event_ids": [
+        "phi-maxey-community-2024"
+      ],
+      "audience_lane": "player_or_coach_firsthand",
+      "reaction_timing": "one_season_reassessment",
+      "position_or_interpretation": "Team-framed leadership and community voice award.",
+      "sentiment_direction": "affirming",
+      "confidence": "Medium",
+      "content_modes": [
+        "reporting"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Official team channel highlights Maxey's off-court leadership.",
+      "why_it_matters": "Firsthand organizational voice supporting culture claims.",
+      "usage_limitations": "Team-produced framing; not independent beat verification."
+    },
+    {
+      "reaction_id": "phi-lebron-destination-coverage",
+      "source_ids": [
+        "nba-lebron-sixers-signing",
+        "nba-lebron-free-agency-decision-2026",
+        "nba-lebron-sixers-fit"
+      ],
+      "author_or_person": "National free-agency desks",
+      "outlet_or_platform": "NBA.com",
+      "publication_date": "2026-07-01",
+      "access_date": "2026-08-10",
+      "teams": [
+        "philadelphia-76ers"
+      ],
+      "players": [
+        "name:lebron-james"
+      ],
+      "event_ids": [
+        "phi-lebron-2026"
+      ],
+      "audience_lane": "national_analysis",
+      "reaction_timing": "immediate_aftermath",
+      "position_or_interpretation": "LeBron chooses Philadelphia as fourth destination in star superteam form.",
+      "sentiment_direction": "shocked",
+      "confidence": "Medium",
+      "content_modes": [
+        "reporting",
+        "opinion"
+      ],
+      "consensus_label": "contested",
+      "paraphrase": "Destination shocked league observers who tracked alternative suitors.",
+      "why_it_matters": "Endpoint of Maxey foundation chain.",
+      "usage_limitations": "Contemporaneous shock ≠ long-term evaluation."
+    },
+    {
+      "reaction_id": "phi-maxey-draft-night",
+      "source_ids": [
+        "ti-maxey-sixers-draft",
+        "nba-2020-draft-results"
+      ],
+      "author_or_person": "Sixers draft desk",
+      "outlet_or_platform": "Philadelphia 76ers",
+      "publication_date": "2020-11-18",
+      "access_date": "2026-08-10",
+      "teams": [
+        "philadelphia-76ers"
+      ],
+      "players": [
+        "tyrese-maxey"
+      ],
+      "event_ids": [
+        "phi-2020-draft-maxey-21"
+      ],
+      "audience_lane": "draft_scouting",
+      "reaction_timing": "draft_night",
+      "position_or_interpretation": "Late-first guard with scoring pop and competitive edge.",
+      "sentiment_direction": "positive",
+      "confidence": "Medium",
+      "content_modes": [
+        "scouting"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Team draft announcement framed Maxey as high-energy scoring guard.",
+      "why_it_matters": "Baseline draft-night expectation before steal narrative.",
+      "usage_limitations": "Team draft content; not independent scouting consensus."
+    }
+  ],
+  "story_seeds": [
+    {
+      "seed_id": "phi-seed-lebron-destination",
+      "pattern_id": "future_destination_loses_foundation",
+      "summary": "Maxey removal breaks Philly's 2026 LeBron destination foundation.",
+      "teams": [
+        "philadelphia-76ers"
+      ],
+      "players": [
+        "tyrese-maxey",
+        "name:lebron-james"
+      ],
+      "hinge_ids": [
+        "phi-maxey-lebron-destination-hinge"
+      ],
+      "claim_tier": "editorial_projection",
+      "status": "inactive",
+      "may_lead": false,
+      "recommended_status": "supporting_only",
+      "evidence_readiness": "high_already_live_in_v2",
+      "cover_worthiness": "already_gold_a"
+    },
+    {
+      "seed_id": "phi-seed-foundation-loss",
+      "pattern_id": "homegrown_identity_disappears",
+      "summary": "Maxey Top 3 pull removes Embiid-era homegrown culture carrier.",
+      "teams": [
+        "philadelphia-76ers"
+      ],
+      "players": [
+        "tyrese-maxey"
+      ],
+      "hinge_ids": [
+        "phi-maxey-foundation-hinge"
+      ],
+      "claim_tier": "sourced_characterization",
+      "status": "inactive",
+      "may_lead": false,
+      "recommended_status": "ready_for_calibration",
+      "evidence_readiness": "high",
+      "cover_worthiness": "high"
+    }
+  ],
+  "major_gaps": [
+    "Morey/Brown negotiation texture still mostly national",
+    "Philly fan reaction diversity incomplete"
+  ],
+  "activation_note": "Research corpus only. Story seeds and hinges remain inactive / may_lead=false until human calibration.",
+  "notes": "Aligns with live Results Brain v2 Maxey chain; new seeds stay inactive.",
+  "coverage_dimensions": {
+    "schema_completeness": "complete",
+    "factual_timeline_depth": "substantial",
+    "human_organizational_depth": "moderate",
+    "reaction_diversity": "substantial",
+    "source_specificity": "substantial",
+    "causal_hinge_readiness": "substantial",
+    "calibration_readiness": "ready_with_gaps"
+  }
+}

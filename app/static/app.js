@@ -42,6 +42,11 @@ let reportStale = false;
 let falloutSeason = DEFAULT_SEASON;
 let expandedConferences = false;
 let reportRequestSeq = 0;
+let lastChaosKey = "";
+let shareStatusTimer = 0;
+const SCENARIO_QUERY_PARAM = "s";
+const INVALID_SCENARIO_LINK_MESSAGE =
+  "That link isn’t a valid 2020 Top 3 scenario. Pick three players to start.";
 
 const $ = (id) => document.getElementById(id);
 
@@ -81,8 +86,16 @@ async function init() {
 
   $("resetBtn").addEventListener("click", onReset);
   $("generateBtn").addEventListener("click", onGenerate);
+  const chaosBtn = $("chaosBtn");
+  if (chaosBtn) chaosBtn.addEventListener("click", onChaos);
+  const shareBtn = $("shareBtn");
+  if (shareBtn) shareBtn.addEventListener("click", onShare);
   const editPicksBtn = $("editPicksBtn");
   if (editPicksBtn) editPicksBtn.addEventListener("click", onEditPicks);
+  if (window.addEventListener) {
+    window.addEventListener("popstate", onPopState);
+  }
+  await hydrateFromLocation({ replaceInvalid: true });
 }
 
 function featuredForkList() {
@@ -294,7 +307,10 @@ function syncReportStaleState() {
 function onEditPicks() {
   const stage = document.querySelector(".draft-stage");
   if (stage && typeof stage.scrollIntoView === "function") {
-    stage.scrollIntoView({ behavior: "smooth", block: "start" });
+    stage.scrollIntoView({
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      block: "start",
+    });
   }
   const first = $("pick-1");
   if (first && typeof first.focus === "function") first.focus();
@@ -331,7 +347,7 @@ function clientDuplicateCheck(selections) {
   return null;
 }
 
-async function onGenerate() {
+async function onGenerate(options) {
   $("editorError").hidden = true;
   const selections = currentSelections();
   const dup = clientDuplicateCheck(selections);
@@ -343,15 +359,14 @@ async function onGenerate() {
     return;
   }
 
+  const writeUrl = !(options && options.writeUrl === false);
   const requestId = ++reportRequestSeq;
   const requestSelections = selections.map((row) => ({ ...row }));
   // Drop any prior dossier before this request owns the current picks.
   // Prevents Reset/Run from leaving an old alternate timeline on screen
   // while a new request is in flight — or after it fails.
   clearReport();
-  $("generateBtn").disabled = true;
-  const resetBtn = $("resetBtn");
-  if (resetBtn) resetBtn.disabled = true;
+  setActionButtonsEnabled(false);
   setPickControlsEnabled(false);
   try {
     const envelope = await adapter.requestReport(requestSelections);
@@ -370,6 +385,9 @@ async function onGenerate() {
       return;
     }
     renderReport(envelope.report, requestSelections);
+    if (writeUrl) {
+      writeScenarioUrl(requestSelections, { push: true });
+    }
   } catch (err) {
     if (requestId !== reportRequestSeq) return;
     clearReport();
@@ -377,8 +395,7 @@ async function onGenerate() {
     $("editorError").textContent = err.message || String(err);
   } finally {
     if (requestId === reportRequestSeq) {
-      $("generateBtn").disabled = false;
-      if (resetBtn) resetBtn.disabled = false;
+      setActionButtonsEnabled(true);
       setPickControlsEnabled(true);
     }
   }
@@ -388,6 +405,28 @@ async function onReset() {
   // Same canonical path as famous forks: restore baseline picks, then generate.
   // onGenerate clears any prior report before the new request starts.
   renderEditor(true);
+  $("editorError").hidden = true;
+  await onGenerate({ writeUrl: false });
+  writeScenarioUrl(null, { push: true });
+}
+
+async function onChaos() {
+  const keys = chaosPoolKeys();
+  if (!keys.length) {
+    $("editorError").hidden = false;
+    $("editorError").textContent = "Chaos pool is empty.";
+    return;
+  }
+  const currentKey = scenarioKeyFromSelections(currentSelections());
+  const chosen = chooseChaosScenarioKey(keys, lastChaosKey, currentKey);
+  const playerIds = playerIdsFromScenarioKey(chosen);
+  if (!chosen || !playerIds || !isPlayableTriplet(playerIds)) {
+    $("editorError").hidden = false;
+    $("editorError").textContent = "Chaos could not load a valid scenario.";
+    return;
+  }
+  lastChaosKey = chosen;
+  applyPlayerIdsToEditor(playerIds);
   $("editorError").hidden = true;
   await onGenerate();
 }
@@ -416,6 +455,7 @@ function clearReport() {
   activeReport = null;
   activeReportSelections = null;
   reportStale = false;
+  syncShareControl(false);
 }
 
 /* ---------------------------------------------------------------- dashboard
@@ -484,6 +524,7 @@ function renderReport(report, boundSelections) {
   }
 
   // Verdict first — rewrite cards are evidence, not the answer.
+  // Results Brain v2: suppress redundant landscape callout when a hero package leads.
   $("reportRoot").innerHTML = `
     ${renderDossierNav(report)}
     ${renderDossierHeader(report)}
@@ -498,7 +539,9 @@ function renderReport(report, boundSelections) {
   `;
   bindFalloutControls();
   bindDossierNav();
-  $("reportPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  syncShareControl(true);
+  scrollReportIntoView();
+  focusReportHeading();
 }
 
 function dossierNavItems(report) {
@@ -553,22 +596,98 @@ function bindDossierNav() {
       const target = document.getElementById(href.slice(1));
       if (!target) return;
       event.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-      if (history && history.replaceState) {
-        history.replaceState(null, "", href);
-      }
+      target.scrollIntoView({
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+        block: "start",
+      });
+      replaceLocationHash(href.slice(1));
     });
   });
+}
+
+function heroPackageFromReport(report) {
+  const lf = report.league_fallout || {};
+  const lead = ((lf.lead_story || {}).lead) || {};
+  const hero = lead.hero_package;
+  if (hero && typeof hero === "object" && (hero.declaration || hero.kicker)) {
+    return hero;
+  }
+  return null;
+}
+
+function renderHeroReceipts(receipts) {
+  const rows = Array.isArray(receipts) ? receipts.slice(0, 4) : [];
+  if (!rows.length) return "";
+  return `
+    <div class="hero-receipts" aria-label="Causal receipts">
+      <p class="hero-subkicker">How this was earned</p>
+      <ol class="hero-receipt-list">
+        ${rows
+          .map((row) => {
+            const tier = String(row.tier || "strong_inference").replace(/_/g, " ");
+            const year = row.year != null ? String(row.year) : "";
+            const label = row.label ? String(row.label) : "";
+            const meta = [year, label, tier].filter(Boolean).join(" · ");
+            return `<li class="hero-receipt tier-${escapeHtml(
+              String(row.tier || "strong_inference")
+            )}">
+              <span class="hero-receipt-meta">${escapeHtml(meta)}</span>
+              <span class="hero-receipt-text">${escapeHtml(row.text || "")}</span>
+            </li>`;
+          })
+          .join("")}
+      </ol>
+    </div>`;
+}
+
+function renderHeroRabbitHoles(holes) {
+  const rows = Array.isArray(holes) ? holes.slice(0, 3) : [];
+  if (!rows.length) return "";
+  return `
+    <div class="hero-rabbit-holes" aria-label="Supporting rabbit holes">
+      <p class="hero-subkicker">Keep going</p>
+      <div class="hero-rabbit-grid">
+        ${rows
+          .map((row) => {
+            const domain = String(row.impact_domain || "supporting").replace(/_/g, " ");
+            const certainty = String(row.certainty || "").replace(/_/g, " ");
+            const meta = [domain, certainty].filter(Boolean).join(" · ");
+            return `<article class="hero-rabbit-card">
+              <p class="hero-rabbit-meta">${escapeHtml(meta)}</p>
+              <h4>${escapeHtml(row.title || "Supporting path")}</h4>
+              <p>${escapeHtml(row.summary || "")}</p>
+            </article>`;
+          })
+          .join("")}
+      </div>
+    </div>`;
 }
 
 function renderDossierHeader(report) {
   const lf = report.league_fallout || {};
   const kind = lf.result_kind === "baseline" ? "flat" : "live";
   const lead = ((lf.lead_story || {}).lead) || {};
+  const hero = heroPackageFromReport(report);
   const hist = lead.certainty;
   const falloutConf = lf.confidence || "Low";
   const chips = [];
-  if (hist && ["certain", "strong_inference"].includes(String(hist))) {
+  const terminalTier =
+    (hero && (hero.terminal_claim_tier || hero.declaration_claim_tier)) || null;
+  if (terminalTier) {
+    chips.push(
+      `<span class="trust-pill claim">${escapeHtml(
+        `Lead claim: ${String(terminalTier).replace(/_/g, " ")}`
+      )}</span>`
+    );
+  }
+  if (hero && hero.confidence) {
+    chips.push(
+      `<span class="trust-pill hist">${escapeHtml(
+        `Hero confidence: ${hero.confidence}`
+      )}</span>`
+    );
+  }
+  if (hist && ["certain", "strong_inference", "speculative"].includes(String(hist))) {
     chips.push(
       `<span class="trust-pill hist">${escapeHtml(
         `Historical dependency: ${String(hist).replace(/_/g, " ")}`
@@ -588,6 +707,31 @@ function renderDossierHeader(report) {
       )}</span>`
     );
   }
+
+  if (hero) {
+    const timeLabel =
+      (hero.time_span && hero.time_span.label) || hero.kicker || "Quick verdict";
+    const declaration = hero.declaration || lf.headline || "No timeline shift to report";
+    const impact = hero.impact_summary || lf.result_line || report.summary || "";
+    const bow = hero.closing_bow
+      ? `<p class="hero-bow">${escapeHtml(hero.closing_bow)}</p>`
+      : "";
+    return `
+    <section id="dossier-verdict" class="fallout-headline dossier-header dossier-anchor hero-package ${kind}">
+      <div class="dossier-header-top">
+        <p class="hero-kicker">${escapeHtml(timeLabel)}</p>
+        <div class="trust-pill-row">${chips.join("")}</div>
+      </div>
+      <h3>${escapeHtml(declaration)}</h3>
+      <p class="headline-result hero-impact">${escapeHtml(impact)}</p>
+      ${bow}
+      ${renderHeroReceipts(hero.causal_receipts)}
+      ${renderHeroRabbitHoles(hero.rabbit_holes)}
+      ${renderTakeStrip(lf)}
+    </section>`;
+  }
+
+  // Graceful fallback for older cached reports without hero_package.
   return `
     <section id="dossier-verdict" class="fallout-headline dossier-header dossier-anchor ${kind}">
       <div class="dossier-header-top">
@@ -609,6 +753,311 @@ function scenarioKeyFromSelections(selections) {
   return `p1=${byPick[1]}|p2=${byPick[2]}|p3=${byPick[3]}`;
 }
 
+function playerIdsFromSelections(selections) {
+  const byPick = {};
+  for (const sel of selections || []) {
+    byPick[sel.pick_number] = sel.player_id;
+  }
+  if (!byPick[1] || !byPick[2] || !byPick[3]) return null;
+  return [byPick[1], byPick[2], byPick[3]];
+}
+
+function compactTokenFromPlayerIds(playerIds) {
+  const ids = (playerIds || []).map((id) => String(id || "").trim());
+  if (ids.length !== 3) return "";
+  const valid = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  if (ids.some((id) => !valid.test(id))) return "";
+  if (new Set(ids).size !== 3) return "";
+  return ids.join(".");
+}
+
+function playerIdsFromCompactToken(token) {
+  const raw = String(token || "").trim();
+  if (!raw) return null;
+  const ids = raw.split(".");
+  if (ids.length !== 3) return null;
+  const valid = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  if (ids.some((id) => !valid.test(id))) return null;
+  if (new Set(ids).size !== 3) return null;
+  return ids;
+}
+
+function playerIdsFromScenarioKey(key) {
+  const parts = String(key || "").split("|");
+  if (parts.length !== 3) return null;
+  const ids = [];
+  for (let i = 0; i < 3; i += 1) {
+    const prefix = `p${i + 1}=`;
+    if (parts[i].indexOf(prefix) !== 0) return null;
+    const id = parts[i].slice(prefix.length);
+    if (!id) return null;
+    ids.push(id);
+  }
+  if (new Set(ids).size !== 3) return null;
+  return ids;
+}
+
+function boardIdSet() {
+  return new Set((bootstrap.curated_board || []).map((row) => row.player_id));
+}
+
+function isPlayableTriplet(playerIds) {
+  if (!playerIds || playerIds.length !== 3) return false;
+  const board = boardIdSet();
+  return playerIds.every((id) => board.has(id)) && new Set(playerIds).size === 3;
+}
+
+function applyPlayerIdsToEditor(playerIds) {
+  (playerIds || []).forEach((id, index) => {
+    const el = $(`pick-${index + 1}`);
+    if (el) el.value = id;
+  });
+}
+
+function setActionButtonsEnabled(enabled) {
+  ["generateBtn", "resetBtn", "chaosBtn"].forEach((id) => {
+    const el = $(id);
+    if (el) el.disabled = !enabled;
+  });
+}
+
+function prefersReducedMotion() {
+  return Boolean(
+    window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+function scrollReportIntoView() {
+  const panel = $("reportPanel");
+  if (!panel || typeof panel.scrollIntoView !== "function") return;
+  panel.scrollIntoView({
+    behavior: prefersReducedMotion() ? "auto" : "smooth",
+    block: "start",
+  });
+}
+
+function focusReportHeading() {
+  const heading = $("reportHeading");
+  if (heading && typeof heading.focus === "function") {
+    heading.focus({ preventScroll: true });
+  }
+}
+
+function currentUrl() {
+  try {
+    if (!window.location || !window.location.href) return null;
+    return new URL(window.location.href);
+  } catch (err) {
+    return null;
+  }
+}
+
+function locationSearchParams() {
+  const url = currentUrl();
+  if (url) return url.searchParams;
+  try {
+    const search = (window.location && window.location.search) || "";
+    return new URLSearchParams(search);
+  } catch (err) {
+    return new URLSearchParams();
+  }
+}
+
+function readScenarioTokenFromLocation() {
+  const params = locationSearchParams();
+  const all = params.getAll ? params.getAll(SCENARIO_QUERY_PARAM) : [];
+  if (all.length > 1) return { status: "invalid", token: "" };
+  const token = params.get(SCENARIO_QUERY_PARAM);
+  if (token == null || token === "") return { status: "empty", token: "" };
+  return { status: "present", token };
+}
+
+function scenarioPathForToken(token) {
+  const url = currentUrl();
+  if (!url) {
+    const path = (window.location && window.location.pathname) || "";
+    return token ? `${path}?${SCENARIO_QUERY_PARAM}=${encodeURIComponent(token)}` : path;
+  }
+  if (token) url.searchParams.set(SCENARIO_QUERY_PARAM, token);
+  else url.searchParams.delete(SCENARIO_QUERY_PARAM);
+  url.hash = "";
+  return url.pathname + url.search;
+}
+
+function writeScenarioUrl(selectionsOrNull, options) {
+  const hist = window.history;
+  if (!hist || (typeof hist.pushState !== "function" && typeof hist.replaceState !== "function")) {
+    return;
+  }
+  const push = !(options && options.push === false);
+  const playerIds = selectionsOrNull ? playerIdsFromSelections(selectionsOrNull) : null;
+  const token = playerIds ? compactTokenFromPlayerIds(playerIds) : "";
+  const next = scenarioPathForToken(token || "");
+  const loc = window.location || {};
+  const current = `${loc.pathname || ""}${loc.search || ""}`;
+  if (next === current) return;
+  const state = { scenario: token || null };
+  if (push && typeof hist.pushState === "function") {
+    hist.pushState(state, "", next);
+  } else if (typeof hist.replaceState === "function") {
+    hist.replaceState(state, "", next);
+  }
+}
+
+function replaceLocationHash(fragment) {
+  const hist = window.history;
+  if (!hist || typeof hist.replaceState !== "function") return;
+  const url = currentUrl();
+  const hash = fragment ? `#${fragment}` : "";
+  const loc = window.location || {};
+  const next = url
+    ? `${url.pathname}${url.search}${hash}`
+    : `${loc.pathname || ""}${loc.search || ""}${hash}`;
+  hist.replaceState(hist.state || null, "", next);
+}
+
+function shareableScenarioHref(selections) {
+  const playerIds = playerIdsFromSelections(selections);
+  const token = compactTokenFromPlayerIds(playerIds || []);
+  if (!token) return "";
+  const relative = scenarioPathForToken(token);
+  try {
+    return new URL(relative, window.location.href).href;
+  } catch (err) {
+    return relative;
+  }
+}
+
+async function hydrateFromLocation(options) {
+  const replaceInvalid = !(options && options.replaceInvalid === false);
+  const read = readScenarioTokenFromLocation();
+  if (read.status === "empty") return;
+  const playerIds = playerIdsFromCompactToken(read.token);
+  if (read.status === "invalid" || !playerIds || !isPlayableTriplet(playerIds)) {
+    renderEditor(true);
+    clearReport();
+    $("editorError").hidden = false;
+    $("editorError").textContent = INVALID_SCENARIO_LINK_MESSAGE;
+    if (replaceInvalid) writeScenarioUrl(null, { push: false });
+    const err = $("editorError");
+    if (err && typeof err.focus === "function") {
+      err.setAttribute("tabindex", "-1");
+      err.focus({ preventScroll: true });
+    }
+    return;
+  }
+  applyPlayerIdsToEditor(playerIds);
+  $("editorError").hidden = true;
+  await onGenerate({ writeUrl: false });
+}
+
+async function onPopState() {
+  const read = readScenarioTokenFromLocation();
+  if (read.status === "empty") {
+    renderEditor(true);
+    $("editorError").hidden = true;
+    clearReport();
+    return;
+  }
+  await hydrateFromLocation({ replaceInvalid: true });
+}
+
+function chaosPoolKeys() {
+  const pool = (bootstrap && bootstrap.chaos_pool) || {};
+  const keys = pool.scenario_keys;
+  return Array.isArray(keys) ? keys.filter(Boolean) : [];
+}
+
+function chooseChaosScenarioKey(pool, lastKey, currentKey, rand) {
+  const keys = (pool || []).filter(Boolean);
+  if (!keys.length) return "";
+  const avoid = {};
+  if (lastKey) avoid[lastKey] = true;
+  if (currentKey) avoid[currentKey] = true;
+  let choices = keys.filter((key) => !avoid[key]);
+  if (!choices.length) choices = keys.filter((key) => key !== lastKey);
+  if (!choices.length) choices = keys;
+  const roll = typeof rand === "function" ? rand() : Math.random();
+  const index = Math.floor(roll * choices.length);
+  return choices[Math.min(Math.max(index, 0), choices.length - 1)];
+}
+
+function syncShareControl(visible) {
+  const btn = $("shareBtn");
+  const status = $("shareStatus");
+  if (btn) btn.hidden = !visible;
+  if (status && !visible) status.textContent = "";
+}
+
+function setShareStatus(message) {
+  const status = $("shareStatus");
+  if (!status) return;
+  status.textContent = message || "";
+  if (shareStatusTimer) clearTimeout(shareStatusTimer);
+  if (message) {
+    shareStatusTimer = setTimeout(() => {
+      if (status.textContent === message) status.textContent = "";
+    }, 2400);
+  }
+}
+
+function fallbackCopyText(text) {
+  try {
+    if (!document.body || typeof document.createElement !== "function") return false;
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "readonly");
+    field.style.position = "fixed";
+    field.style.left = "-9999px";
+    document.body.appendChild(field);
+    field.select();
+    const ok = typeof document.execCommand === "function" && document.execCommand("copy");
+    document.body.removeChild(field);
+    return Boolean(ok);
+  } catch (err) {
+    return false;
+  }
+}
+
+async function onShare() {
+  const href = shareableScenarioHref(activeReportSelections);
+  if (!href) {
+    setShareStatus("Nothing to share yet.");
+    return;
+  }
+  const payload = {
+    title: document.title || "Redraft Lab: 2020",
+    text: "Alternate 2020 Top 3 timeline",
+    url: href,
+  };
+  const nav = window.navigator || {};
+  if (nav.share) {
+    try {
+      if (!nav.canShare || nav.canShare(payload)) {
+        await nav.share(payload);
+        return;
+      }
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+  }
+  try {
+    if (nav.clipboard && typeof nav.clipboard.writeText === "function") {
+      await nav.clipboard.writeText(href);
+      setShareStatus("Link copied.");
+      return;
+    }
+  } catch (err) {
+    /* fall through */
+  }
+  if (fallbackCopyText(href)) {
+    setShareStatus("Link copied.");
+    return;
+  }
+  setShareStatus("Copy failed. Copy from the address bar.");
+}
+
 function landscapeInsightForReport(report) {
   const landscape = (bootstrap && bootstrap.scenario_landscape) || {};
   const insights = landscape.insights || [];
@@ -625,6 +1074,17 @@ function landscapeInsightForReport(report) {
 function mostFascinatingScenario(report) {
   const lf = report.league_fallout || {};
   if (lf.result_kind === "baseline") return null;
+
+  // Results Brain v2: when Python already owns a strong hero package, do not
+  // place a competing "Most Fascinating Scenario" card on the results page.
+  // Landing Interesting Scenarios accordion behavior is unchanged.
+  const hero = heroPackageFromReport(report);
+  if (hero && hero.declaration && (hero.rabbit_holes || []).length) {
+    return null;
+  }
+  if (hero && hero.declaration && lf.result_kind === "material") {
+    return null;
+  }
 
   // Suppress the redundant winner/loser fallback — take-strip already covers that.
   const matched = landscapeInsightForReport(report);

@@ -106,14 +106,23 @@ class E1PartialCascadeSummaryTest(unittest.TestCase):
 
     def test_full_three_pick_order_bit_unchanged(self) -> None:
         _, _, _, _, story = _story(C32)
-        lead = story["lead"]
-        self.assertEqual(lead.get("candidate_class"), "whole_board_cascade")
-        summary = lead.get("summary") or ""
+        # Results Brain v2: Maxey organizational spine owns the hero; cascade
+        # still carries the three-pick order bit in its own summary.
+        cascade = next(
+            c
+            for c in story["candidates"]
+            if c.get("candidate_class") == "whole_board_cascade"
+        )
+        summary = cascade.get("summary") or ""
         self.assertTrue(
             summary.startswith(
                 "Bane goes first, Haliburton second, and Maxey third"
             ),
             msg=summary,
+        )
+        self.assertEqual(
+            story["lead"].get("candidate_id"),
+            "editorial-chain:maxey-philadelphia-lebron-2026",
         )
 
 
@@ -153,26 +162,31 @@ class E3CascadeQuickVerdictFramingTest(unittest.TestCase):
         return lf.get("result_line") or "", lf
 
     def test_cascade_result_line_stays_on_surface(self) -> None:
+        """Cascade framing remains inspectable; Maxey boards may hero a deeper spine."""
         for scenario in (C15, C32, SOFT1, SOFT2, SOFT3):
             result_line, lf = self._result_line(scenario)
             lead = (lf.get("lead_story") or {}).get("lead") or {}
+            cands = (lf.get("lead_story") or {}).get("candidates") or []
+            cascade = next(
+                (
+                    c
+                    for c in cands
+                    if str(c.get("candidate_id") or "").startswith("board-cascade:")
+                ),
+                None,
+            )
+            self.assertIsNotNone(cascade, msg=scenario["scenario_id"])
             self.assertTrue(
-                (lead.get("headline") or "").startswith(
+                (cascade.get("headline") or "").startswith(
                     ("Three picks erase", "This Top 3 erases")
                 ),
                 msg=scenario["scenario_id"],
             )
-            summary = lead.get("summary") or ""
             # First summary sentence must survive pick-slot abbreviations (No. N).
             self.assertFalse(
                 result_line.startswith(("Haliburton at No. Certainty", "Bane at No. Certainty")),
                 msg=result_line,
             )
-            if "land in the Top 3" in summary:
-                self.assertIn("land in the Top 3", result_line)
-            elif "goes first" in summary:
-                self.assertIn("goes first", result_line)
-            self.assertIn("Historical dependency: certain", result_line)
             self.assertNotIn("Certainty: certain", result_line)
             self.assertNotIn("gain +", result_line)
             self.assertNotIn("Warriors gain", result_line)
@@ -180,25 +194,38 @@ class E3CascadeQuickVerdictFramingTest(unittest.TestCase):
             winner = lf.get("biggest_winner") or {}
             self.assertTrue(winner.get("short_name") or winner.get("team_name"))
             self.assertIsNotNone(winner.get("peak_win_delta"))
+            # Hero package declaration is outcome-first when present.
+            hero = lead.get("hero_package") or {}
+            if hero.get("declaration"):
+                self.assertFalse(str(hero["declaration"]).strip().endswith("?"))
 
 
 class E4SoftMarginStillWinsTest(unittest.TestCase):
-    def test_soft_promoted_cascades_still_win(self) -> None:
+    def test_deeper_spines_outrank_soft_margin_cascades(self) -> None:
+        """Results Brain v2: dated spines beat cascades that used to soft-win.
+
+        Soft-margin cascade preference remains covered by synthetic tests in
+        test_whole_board_cascade.py; these calibration boards now prefer the
+        deeper Maxey/Bane organizational candidates when present.
+        """
         for scenario in (SOFT1, SOFT2, SOFT3):
             _, _, _, _, story = _story(scenario)
             lead = story["lead"]
-            self.assertEqual(lead.get("candidate_class"), "whole_board_cascade")
+            self.assertIn(
+                lead.get("candidate_class"),
+                {
+                    "dated_editorial_projection",
+                    "organizational_identity_chain",
+                },
+            )
             cands = story.get("candidates") or []
             cascade = next(
                 c for c in cands if c.get("candidate_class") == "whole_board_cascade"
             )
-            others = [
-                c for c in cands if c.get("candidate_id") != cascade.get("candidate_id")
-            ]
-            best_other = max(float(c.get("total_score") or 0) for c in others)
-            gap = best_other - float(cascade.get("total_score") or 0)
-            self.assertGreater(gap, 0)
-            self.assertLessEqual(gap, 1.5)
+            self.assertGreater(
+                float(lead.get("total_score") or 0),
+                float(cascade.get("total_score") or 0),
+            )
 
 
 class T1ResetWiringTest(unittest.TestCase):

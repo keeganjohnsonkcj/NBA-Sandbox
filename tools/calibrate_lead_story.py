@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Editorial calibration report for Lead Story Selector (lead_story_v1).
+Editorial calibration report for Lead Story Selector (lead_story_v2).
 
 Generates ~30 representative 2020 Top 3 scenarios, records inspectable ranking
 details, representation gaps, and a ranking audit. Does not tune weights.
@@ -172,6 +172,30 @@ CALIBRATION_SET: List[Dict[str, Any]] = [
         ),
     },
     {
+        "id": "GOLD_A",
+        "bucket": "results_brain_v2",
+        "label": "Hali / Maxey / Bane — Maxey→Philly→LeBron spine",
+        "why_included": "Results Brain v2 gold: dated organizational projection must beat cascade restatement",
+        "scenario": _sel(
+            "tyrese-haliburton",
+            "tyrese-maxey",
+            "desmond-bane",
+            "cal-gold-a-maxey-lebron",
+        ),
+    },
+    {
+        "id": "GOLD_D",
+        "bucket": "results_brain_v2",
+        "label": "Okongwu / Vassell / Avdija complementary Top 3",
+        "why_included": "Results Brain v2 gold: structural incentive consequence, no belittling copy",
+        "scenario": _sel(
+            "onyeka-okongwu",
+            "devin-vassell",
+            "deni-avdija",
+            "cal-gold-d-complementary",
+        ),
+    },
+    {
         "id": "C14",
         "bucket": "warriors_window",
         "label": "GSW drafts Haliburton #2, CHA takes Williams",
@@ -329,7 +353,7 @@ CALIBRATION_SET: List[Dict[str, Any]] = [
     },
     {
         "id": "C31",
-        "bucket": "no_meaningful_ripple",
+        "bucket": "localized_roster_consequence",
         "label": "CHA drafts Okoro #3",
         "why_included": "Likely weak outside story; identity loss may be the whole story",
         "scenario": _sel(
@@ -485,8 +509,8 @@ def _class_coverage(rows: Sequence[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]
                 for c in row.get("all_candidates") or []
             )
         ):
-            if row["id"] not in seen["no_meaningful_downstream_ripple"]:
-                seen["no_meaningful_downstream_ripple"].append(row["id"])
+            if row["id"] not in seen["localized_roster_consequence"]:
+                seen["localized_roster_consequence"].append(row["id"])
 
     # Hard gap: displaced player landing elsewhere is locked out.
     coverage = {}
@@ -699,7 +723,7 @@ def render_markdown(rows: List[Dict[str, Any]]) -> str:
     lines.append("# Lead Story Selector — Editorial Calibration Report")
     lines.append("")
     lines.append("**Status:** Awaiting human labels — do not tune from this file yet.")
-    lines.append("**Model:** `lead_story_v1`")
+    lines.append("**Model:** `lead_story_v2`")
     lines.append(
         "**Governing question:** What is the most important and compelling piece of "
         "recognizable NBA reality that changes in this scenario?"

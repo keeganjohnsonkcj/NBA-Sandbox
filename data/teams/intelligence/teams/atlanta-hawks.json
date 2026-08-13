@@ -1,0 +1,176 @@
+{
+  "model_version": "team_intelligence_v1",
+  "identity": {
+    "team_id": "atlanta-hawks",
+    "team_name": "Atlanta Hawks",
+    "conference": "east",
+    "division": "Southeast",
+    "research_depth": "scaffold",
+    "coverage_status": "priority_a_scaffold",
+    "coverage_start": "2020-draft",
+    "coverage_end": "2026-offseason",
+    "competitive_phase_2020": "retooling",
+    "organizational_direction_2020": "Build around Trae Young after lottery years.",
+    "core_players_2020": [
+      "name:trae-young",
+      "name:john-collins"
+    ],
+    "coach_2020": "Lloyd Pierce (2020-21)",
+    "decision_makers_2020": [
+      "Travis Schlenk"
+    ],
+    "public_roster_priorities": [
+      {
+        "text": "Build around Trae Young after lottery years.",
+        "claim_tier": "sourced_characterization",
+        "confidence": "Low",
+        "source_ids": [
+          "nba-2020-draft-results"
+        ]
+      }
+    ],
+    "draft_assets_and_constraints": "Owned 2020 No. 6 pick (Okongwu).",
+    "immediate_basketball_needs": [
+      "Defense",
+      "Wing depth"
+    ],
+    "team_identity_style": {
+      "text": "Trae-centered offense.",
+      "claim_tier": "sourced_characterization",
+      "confidence": "Low",
+      "source_ids": [
+        "nba-2020-draft-results"
+      ]
+    },
+    "locker_room_foundation": {
+      "text": "Scaffold coverage only — organizational culture not yet researched.",
+      "claim_tier": "strong_inference",
+      "confidence": "Low",
+      "source_ids": [
+        "nba-2020-draft-results"
+      ]
+    },
+    "starting_state_confidence": "Low",
+    "major_gaps": [
+      "Awaiting Round 2 research — scaffold only",
+      "Human context, hinges, and multi-source reactions not yet authored",
+      "Do not use as lead evidence until deep pack replaces this scaffold"
+    ]
+  },
+  "timeline_events": [
+    {
+      "event_id": "atl-2020-draft-okongwu-6",
+      "date": "2020-11-18",
+      "year": 2020,
+      "season_id": "2020-21",
+      "event_type": "draft_selection",
+      "teams": [
+        "atlanta-hawks"
+      ],
+      "players": [
+        "onyeka-okongwu"
+      ],
+      "description": "Atlanta selects Onyeka Okongwu at No. 6 overall.",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "basketball-reference-2020-draft"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": null,
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "draft_path"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "atl-2021-ecf-run",
+      "date": "2021-06-01",
+      "year": 2021,
+      "season_id": "2020-21",
+      "event_type": "playoff_outcome",
+      "teams": [
+        "atlanta-hawks"
+      ],
+      "players": [
+        "name:trae-young"
+      ],
+      "description": "Hawks reach 2021 Eastern Conference Finals.",
+      "source_ids": [
+        "nba-2020-draft-results"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "atl-2020-draft-okongwu-6",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "contender_window"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    }
+  ],
+  "human_context": [],
+  "hinges": [],
+  "reactions": [
+    {
+      "reaction_id": "atlanta-hawks-scaffold-placeholder",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "basketball-reference-2020-draft"
+      ],
+      "author_or_person": "Draft-record baseline",
+      "outlet_or_platform": "NBA.com / Basketball-Reference",
+      "publication_date": "2020-11-18",
+      "access_date": "2026-08-10",
+      "teams": [
+        "atlanta-hawks"
+      ],
+      "players": [],
+      "event_ids": [
+        "atl-2020-draft-okongwu-6"
+      ],
+      "audience_lane": "draft_scouting",
+      "reaction_timing": "draft_night",
+      "position_or_interpretation": "Scaffold: Trae-era Hawks exceeded expectations with 2021 ECF run.",
+      "sentiment_direction": "neutral_context",
+      "confidence": "Low",
+      "content_modes": [
+        "scouting"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Scaffold: Trae-era Hawks exceeded expectations with 2021 ECF run.",
+      "why_it_matters": "Placeholder until Round 2 reaction research.",
+      "usage_limitations": "Scaffold only — not lead support."
+    }
+  ],
+  "story_seeds": [],
+  "major_gaps": [
+    "Awaiting Round 2 research — scaffold only",
+    "Human context, hinges, and multi-source reactions not yet authored",
+    "Do not use as lead evidence until deep pack replaces this scaffold"
+  ],
+  "activation_note": "Research corpus only. Story seeds and hinges remain inactive / may_lead=false until human calibration.",
+  "notes": "Priority A scaffold — awaiting Round 2 deep research.",
+  "coverage_dimensions": {
+    "schema_completeness": "complete",
+    "factual_timeline_depth": "thin",
+    "human_organizational_depth": "thin",
+    "reaction_diversity": "thin",
+    "source_specificity": "moderate",
+    "causal_hinge_readiness": "thin",
+    "calibration_readiness": "not_ready"
+  }
+}

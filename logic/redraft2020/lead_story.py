@@ -2,22 +2,26 @@
 Lead Story Selector — two-stage consequence ranking for Redraft Lab: 2020.
 
 Stage 1 generates grounded candidate consequences from historical ripples,
-displacement paths, and drafting-team impact cards.
+displacement paths, drafting-team impact cards, and Results Brain v2 editorial
+event chains.
 
 Stage 2 scores those candidates on historical divergence, causal reach, fan
-relevance, specificity, surprise, franchise identity, confidence, and novelty.
+relevance, specificity, surprise, franchise identity, confidence, novelty, plus
+inspectable v2 signals (temporal distance, causal depth, organizational
+identity, editorial boldness, obviousness, and support).
 
 Governing question: what is the most important and compelling piece of
 recognizable NBA reality that changes in this scenario?
 
 Categories compete; none is an automatic winner. Multi-team reach is a scoring
 signal, not a hard preference. A highly significant local franchise consequence
-may correctly beat a weaker multi-team ripple.
+may correctly beat a weaker multi-team ripple. A deeper dated organizational
+spine may correctly beat a broader selection-restatement cascade.
 
 Locked constraints preserved:
 - deterministic, no LLM
 - stay-with-drafter (we report erased history; we do not invent replacement trades)
-- never promote speculative title / drought claims as the lead
+- never promote exact alternate championship/series/award winners as fact
 """
 
 from __future__ import annotations
@@ -25,11 +29,11 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from . import knowledge
+from . import editorial_brain, knowledge
 from .data_pack import DataPack
 from .win_delta import short_team_name
 
-LEAD_STORY_MODEL = "lead_story_v1"
+LEAD_STORY_MODEL = "lead_story_v2"
 
 CATEGORIES = (
     "downstream_trade",
@@ -70,10 +74,14 @@ CANDIDATE_CLASSES = (
     "draft_night_routing_changes",
     "local_roster_fit_is_biggest_story",
     "negative_outcome_avoided",
-    "no_meaningful_downstream_ripple",
+    "localized_roster_consequence",
     "explicit_top3_reassignment",
     # Synthesis across distinct board + erased-path clusters (not a score retune).
     "whole_board_cascade",
+    # Results Brain v2 — dated organizational / incentive spines.
+    "organizational_identity_chain",
+    "dated_editorial_projection",
+    "league_incentive_shift",
 )
 
 # Consequence classes that can count toward cascade breadth.
@@ -114,15 +122,6 @@ WARRIORS_NOVELTY_PATTERNS = (
     r"\bextended window\b",
 )
 
-SPECULATIVE_LEAD_BANS = (
-    r"\bdrought\b",
-    r"\bchampionship\b",
-    r"\btitle\b",
-    r"\bring\b",
-    r"\bfinals\b",
-)
-
-
 def build_lead_story(
     diff: Dict[str, Any],
     pack: DataPack,
@@ -133,9 +132,10 @@ def build_lead_story(
     cards = list((standings_delta or {}).get("impact_cards") or [])
     disp_entries = list((displacement or {}).get("entries") or [])
     material = bool((standings_delta or {}).get("material_standings_shift")) and bool(cards)
+    horizon = editorial_brain.editorial_horizon(pack)
 
     if not material:
-        return _baseline_lead_story()
+        return _baseline_lead_story(horizon)
 
     drafting_team_ids = {
         str(c.get("team_id")) for c in cards if c.get("team_id")
@@ -154,9 +154,20 @@ def build_lead_story(
     scored = _apply_cluster_novelty(scored)
 
     lead = _select_lead(scored, drafting_team_ids)
+    lead = dict(lead)
+    lead["hero_package"] = editorial_brain.build_hero_package(
+        lead, scored, pack, diff
+    )
+    # Compatibility: headline/summary mirror the declarative hero.
+    hero = lead["hero_package"]
+    if hero.get("declaration"):
+        lead["headline"] = hero["declaration"]
+    if hero.get("impact_summary"):
+        lead["summary"] = hero["impact_summary"]
     gaps = _representation_gaps(diff, pack, cards, disp_entries, scored)
     return {
         "model": LEAD_STORY_MODEL,
+        "editorial_consequence_horizon": horizon,
         "lead": lead,
         "candidates": scored,
         "selection_notes": list(lead.get("selection_notes") or []),
@@ -198,6 +209,12 @@ def generate_candidates(
     # Explicit Top 3 assignment synthesis first so impact-card stock copy can
     # share a cluster and lose to the more direct board-assignment wording.
     out.extend(_candidates_from_board_assignments(diff, pack, cards))
+    out.extend(
+        editorial_brain.candidates_from_editorial_chains(diff, pack, pulled_ids)
+    )
+    complementary = editorial_brain.complementary_board_candidate(diff, pack)
+    if complementary:
+        out.append(complementary)
     out.extend(_candidates_cross_franchise_synthesis(diff, pack, out))
     out.extend(_candidates_gain_plus_ripple_synthesis(diff, pack, out))
     out.extend(_candidates_whole_board_cascade(diff, pack, out))
@@ -205,17 +222,18 @@ def generate_candidates(
     for card in cards:
         out.append(_candidate_from_impact_card(card, pack))
 
-    out.extend(_candidates_low_impact_framing(diff, pack, cards, disp_entries, out))
+    out.extend(_candidates_localized_roster_framing(diff, pack, cards, disp_entries, out))
 
     # Deduplicate exact candidate ids while preserving first rich version.
     seen = set()
     unique: List[Dict[str, Any]] = []
     for cand in out:
-        cid = cand["candidate_id"]
+        enriched = editorial_brain.enrich_localized_roster_structural(cand)
+        cid = enriched["candidate_id"]
         if cid in seen:
             continue
         seen.add(cid)
-        unique.append(cand)
+        unique.append(enriched)
     return unique
 
 
@@ -235,6 +253,8 @@ def score_candidate(
         "confidence": _score_confidence(candidate),
         "novelty": _score_novelty(candidate),
     }
+    v2 = editorial_brain.score_v2_dimensions(candidate)
+    dims.update(v2)
 
     weighted = (
         dims["historical_divergence"] * 1.35
@@ -245,6 +265,14 @@ def score_candidate(
         + dims["franchise_identity"] * 1.10
         + dims["confidence"] * 0.90
         + dims["novelty"] * 0.85
+        + dims["temporal_distance"] * 0.55
+        + dims["causal_depth"] * 0.65
+        + dims["organizational_identity"] * 0.70
+        + dims["historical_specificity"] * 0.45
+        + dims["editorial_boldness"] * 0.50
+        + dims["causal_support"] * 0.55
+        + dims["league_reach"] * 0.25
+        - dims["obviousness"] * 0.90
     )
     priority = CATEGORY_PRIORITY.get(candidate.get("category") or "", 1.0)
     total = weighted * priority
@@ -277,26 +305,27 @@ def score_candidate(
         penalties.append({"code": "missing_causal_path", "amount": pen})
 
     certainty = candidate.get("certainty") or "strong_inference"
-    if certainty == "speculative":
+    if certainty == "speculative" and not candidate.get(
+        "allows_editorial_projection_lead"
+    ):
         pen = 20.0
         total -= pen
         penalties.append({"code": "speculative_overreach", "amount": pen})
         candidate = dict(candidate)
         candidate["lead_eligible"] = False
+    elif certainty == "speculative" and candidate.get("allows_editorial_projection_lead"):
+        # Evidence-gated editorial projections remain lead-eligible at Medium/Low.
+        pen = 4.0
+        total -= pen
+        penalties.append({"code": "labeled_editorial_projection", "amount": pen})
     elif certainty == "strong_inference" and dims["confidence"] < 4:
         pen = 4.0
         total -= pen
         penalties.append({"code": "thin_evidence", "amount": pen})
 
-    # Only the headline is disqualified for speculative drama language. Summaries
-    # may mention titles while refusing them ("not a title claim").
-    headline = (candidate.get("headline") or "").lower()
-    if _matches_any(headline, SPECULATIVE_LEAD_BANS) and certainty != "certain":
-        pen = 15.0
-        total -= pen
-        penalties.append({"code": "banned_speculative_lead_language", "amount": pen})
-        candidate = dict(candidate)
-        candidate["lead_eligible"] = False
+    total, penalties, candidate = editorial_brain.apply_claim_aware_guardrails(
+        candidate, total, penalties
+    )
 
     # Named certain events already score via divergence/confidence/specificity.
     # Only material hinges get a small extra nudge — never a flat +8 for every
@@ -320,6 +349,68 @@ def score_candidate(
             total += bonus
             bonuses.append({"code": "named_certain_historical_event", "amount": bonus})
 
+    if candidate.get("source") == "editorial_event_chain":
+        bonus = 6.0
+        # Supported multi-year spines earn the temporal nudge from year 4 onward
+        # (do not invent a later endpoint solely to clear a 5-year gate).
+        if int(candidate.get("supported_temporal_distance") or 0) >= 4:
+            bonus += 3.0
+        if candidate.get("allows_editorial_projection_lead"):
+            bonus += 2.0
+        total += bonus
+        bonuses.append({"code": "dated_organizational_spine", "amount": bonus})
+
+        # Light, inspectable package-signal influence (all six fields).
+        signals = candidate.get("package_signals") or {}
+        coherence = float(signals.get("causal_coherence") or 0)
+        hinge = float(signals.get("shared_hinge_strength") or 0)
+        downstream = float(signals.get("downstream_connectivity") or 0)
+        complexity = float(signals.get("bundle_complexity") or 0)
+        collision = float(signals.get("independent_hero_collision") or 0)
+        load = float(signals.get("reader_cognitive_load") or 0)
+        arch = str(candidate.get("package_architecture") or "")
+        signal_delta = 0.0
+        if coherence >= 8:
+            signal_delta += 1.5
+        if hinge >= 8 and arch == "causal_braid":
+            signal_delta += 1.0
+        if downstream >= 8:
+            signal_delta += 0.8
+        if complexity >= 7 and coherence < 8:
+            signal_delta -= 1.5
+        if collision >= 6:
+            signal_delta -= 1.2
+        if load >= 7:
+            signal_delta -= 1.0
+        if signal_delta:
+            total += signal_delta
+            bonuses.append(
+                {
+                    "code": "package_selection_signals",
+                    "amount": round(signal_delta, 3),
+                }
+            )
+
+    # Calibration: a singular franchise-face identity may lead when that player
+    # is visibly reassigned inside the Top 3 (not merely omitted). Transparent,
+    # architecture-gated rule — not a player-ID override.
+    arch = str(candidate.get("package_architecture") or "")
+    if (
+        arch.startswith("singular_")
+        and candidate.get("trigger_reassigned_in_top3")
+        and int(candidate.get("fan_relevance_rating") or candidate.get("fan_relevance") or 0)
+        >= 10
+        and int(candidate.get("significance") or 0) >= 10
+    ):
+        bonus = 14.0
+        total += bonus
+        bonuses.append({"code": "singular_franchise_face_dominance", "amount": bonus})
+
+    if candidate.get("candidate_class") == "league_incentive_shift":
+        bonus = 11.0 if candidate.get("allows_editorial_projection_lead") else 5.0
+        total += bonus
+        bonuses.append({"code": "structural_incentive_consequence", "amount": bonus})
+
     # Minor avoided-dead-end / low-sig named paths must not outrank star losses.
     if (
         candidate.get("category") == "negative_outcome_avoided"
@@ -329,10 +420,10 @@ def score_candidate(
         total -= pen
         penalties.append({"code": "minor_negative_outcome", "amount": pen})
 
-    if candidate.get("honest_low_impact"):
+    if candidate.get("localized_roster_framing"):
         bonus = 10.0
         total += bonus
-        bonuses.append({"code": "honest_low_impact_framing", "amount": bonus})
+        bonuses.append({"code": "localized_roster_consequence_framing", "amount": bonus})
 
     if candidate.get("board_role") == "loss_plus_ripple":
         # Cornerstone displacement (e.g. peak franchise-identity stars) can join
@@ -384,7 +475,7 @@ def _select_lead(
     if not eligible:
         return {
             "candidate_id": "none",
-            "headline": "The board changes, the standings barely do",
+            "headline": "The rewrite reshapes roster incentives more than the title board",
             "summary": "",
             "causal_path": "",
             "category": "immediate_fit",
@@ -447,7 +538,8 @@ def _select_lead(
 
     # Soft cascade preference: only when a qualifying whole-board cascade is
     # already competitive with the best standalone consequence (not a free win
-    # for mentioning more teams).
+    # for mentioning more teams). Yields to a deeper dated organizational spine
+    # that already outscores the cascade on transparent dimensions.
     cascades = [
         c
         for c in pool
@@ -461,7 +553,27 @@ def _select_lead(
         best_other = max(others, key=_lead_key) if others else None
         cascade_score = float(best_cascade.get("total_score") or 0)
         other_score = float(best_other.get("total_score") or 0) if best_other else 0.0
-        if best_other is None or cascade_score + 1e-9 >= other_score - _CASCADE_SCORE_MARGIN:
+        deeper_spine = bool(
+            best_other
+            and best_other.get("candidate_class")
+            in {
+                "organizational_identity_chain",
+                "dated_editorial_projection",
+                "league_incentive_shift",
+            }
+            and other_score + 1e-9 > cascade_score
+            and float((best_other.get("dimensions") or {}).get("temporal_distance") or 0)
+            >= 6.0
+            and float((best_other.get("dimensions") or {}).get("obviousness") or 10)
+            <= 4.0
+        )
+        if deeper_spine:
+            selection_notes.append(
+                "Dated organizational spine retained over whole-board cascade: "
+                "higher score with stronger temporal distance and lower obviousness."
+            )
+            lead = best_other
+        elif best_other is None or cascade_score + 1e-9 >= other_score - _CASCADE_SCORE_MARGIN:
             if lead.get("candidate_id") != best_cascade.get("candidate_id"):
                 selection_notes.append(
                     "Whole-board cascade preferred: ≥3 distinct franchise-path "
@@ -478,6 +590,13 @@ def _select_lead(
     lead = dict(lead)
     lead["invariant_applied"] = invariant_applied
     lead["selection_notes"] = selection_notes
+    # Human pairwise preferences: reorder named collisions without changing scores.
+    from .pairwise_calibration import apply_pairwise_preferences
+
+    lead, pairwise_notes = apply_pairwise_preferences(lead, pool)
+    for note in pairwise_notes:
+        if note not in lead["selection_notes"]:
+            lead["selection_notes"].append(note)
     lead["why_selected"] = _why_selected(lead, invariant_applied)
     lead["drafting_team_ids"] = sorted(drafting_team_ids)
     return lead
@@ -512,11 +631,14 @@ def _why_selected(lead: Dict[str, Any], invariant_applied: bool) -> str:
     return "; ".join(bits)
 
 
-def _baseline_lead_story() -> Dict[str, Any]:
+def _baseline_lead_story(
+    horizon: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    hero = editorial_brain.baseline_hero_package()
     lead = {
         "candidate_id": "baseline-reality",
-        "headline": "Reality holds",
-        "summary": "The Top 3 matches the real 2020 board, so there is no fallout to score.",
+        "headline": hero["declaration"],
+        "summary": hero["impact_summary"],
         "causal_path": "No pick changed, so no historical dependency is broken.",
         "category": "immediate_fit",
         "certainty": "certain",
@@ -534,9 +656,24 @@ def _baseline_lead_story() -> Dict[str, Any]:
         "multi_team": False,
         "franchise_defining": False,
         "named_event": False,
+        "hero_package": hero,
+        "start_year": 2020,
+        "end_year": 2020,
+        "time_span_label": hero["kicker"],
+        "confidence": "Medium",
     }
     return {
         "model": LEAD_STORY_MODEL,
+        "editorial_consequence_horizon": horizon
+        or {
+            "label": "2020 draft through 2026 offseason",
+            "start_year": 2020,
+            "end_year": 2026,
+            "note": (
+                "Editorial / historical consequence context only. "
+                "Numerical standings fallout remains locked through 2024-25."
+            ),
+        },
         "lead": lead,
         "candidates": [lead],
         "selection_notes": ["Baseline board."],
@@ -1039,14 +1176,14 @@ def _candidates_from_board_assignments(
     return out
 
 
-def _candidates_low_impact_framing(
+def _candidates_localized_roster_framing(
     diff: Dict[str, Any],
     pack: DataPack,
     cards: Sequence[Dict[str, Any]],
     disp_entries: Sequence[Dict[str, Any]],
     existing: Sequence[Dict[str, Any]],
 ) -> List[Dict[str, Any]]:
-    """Honest low-impact candidates when no major hinge or star rewrite exists."""
+    """Localized roster / continued team-building candidates when no star hinge dominates."""
     changes = _changed_picks(diff)
     if not changes:
         return []
@@ -1068,7 +1205,7 @@ def _candidates_low_impact_framing(
     if major_existing:
         return []
 
-    # Equivalent low-tier swap on a drafting team (e.g. Wiseman ↔ Hayes).
+    # Equivalent C/D-tier swap on a drafting team (e.g. Wiseman ↔ Hayes).
     out: List[Dict[str, Any]] = []
     for row in changes:
         alt_id = row["alt_player_id"]
@@ -1085,29 +1222,35 @@ def _candidates_low_impact_framing(
             )
             alt_name = row.get("alt_player_name") or pack.player_name(alt_id)
             real_name = row.get("real_player_name") or pack.player_name(real_id)
-            headline = f"{label} swaps one disappointing outcome for another"
+            headline = (
+                f"{label} trades one low-upside path for another — and keeps hunting "
+                f"a higher-ceiling identity"
+            )
             out.append(
                 {
-                    "candidate_id": f"low-impact-swap:{row.get('team_id')}:{alt_id}",
+                    "candidate_id": f"localized-roster-swap:{row.get('team_id')}:{alt_id}",
                     "source": "board_assignment",
                     "category": "roster_construction",
-                    "candidate_class": "no_meaningful_downstream_ripple",
+                    "candidate_class": "localized_roster_consequence",
                     "scope": "drafting_team",
                     "headline": headline,
                     "summary": (
-                        f"{label} replaces {real_name} with {alt_name}, but neither "
-                        f"path is a major historical hinge in this model."
+                        f"{label} replaces {real_name} with {alt_name} and still lacks "
+                        f"a transformative creation engine, so the meaningful consequence "
+                        f"is continued team-building pressure rather than a finished "
+                        f"contention turn."
                     ),
                     "causal_path": (
                         f"Pick {row.get('pick_number')}: {alt_name} instead of "
                         f"{real_name} on {label}. Impact tiers {real_tier}→{alt_tier} "
-                        f"with low peak-win values — roles change more than league history."
+                        f"with modest peak-win values — localized roster and succession "
+                        f"pressure shift inside the franchise."
                     ),
                     "certainty": "strong_inference",
                     "confidence": "Low",
                     "significance": 5,
                     "fan_relevance_rating": 4,
-                    "honest_low_impact": True,
+                    "localized_roster_framing": True,
                     "teams": [row.get("team_id")],
                     "players": [alt_id, real_id],
                     "multi_team": False,
@@ -1123,39 +1266,43 @@ def _candidates_low_impact_framing(
                     "trigger_player_id": alt_id,
                     "lead_eligible": True,
                     "cluster_key": f"pick-change:{row.get('pick_number')}:{row.get('team_id')}",
-                    "board_role": "low_impact",
+                    "board_role": "localized_roster",
                 }
             )
 
     if out:
         return out
 
-    # Generic modest-ripple framing when only weak displacement/ripples exist.
+    # Generic structural framing when only weak displacement/ripples exist.
     max_sig = 0
     for c in existing:
         max_sig = max(max_sig, int(c.get("significance") or 0))
     if max_sig <= 5:
         out.append(
             {
-                "candidate_id": "low-impact:no-major-hinge",
+                "candidate_id": "localized-roster:structural-pressure",
                 "source": "board_assignment",
                 "category": "roster_construction",
-                "candidate_class": "no_meaningful_downstream_ripple",
+                "candidate_class": "localized_roster_consequence",
                 "scope": "league",
-                "headline": "The rewrite changes roles more than NBA history",
+                "headline": (
+                    "The rewrite reshapes roster incentives more than the title board"
+                ),
                 "summary": (
                     "No major franchise-star displacement or famous historical hinge "
-                    "dominates this board."
+                    "dominates this board, so the lead stays on structural roles and "
+                    "draft-value incentives."
                 ),
                 "causal_path": (
-                    "Changed Top 3 picks alter roster roles and minor paths, but the "
-                    "available historical dependencies do not support a larger lead claim."
+                    "Changed Top 3 picks alter roster roles and minor paths; the "
+                    "available historical dependencies support a structural incentive "
+                    "claim rather than a louder franchise-star hinge."
                 ),
                 "certainty": "strong_inference",
                 "confidence": "Low",
                 "significance": 4,
                 "fan_relevance_rating": 3,
-                "honest_low_impact": True,
+                "localized_roster_framing": True,
                 "teams": [r.get("team_id") for r in changes if r.get("team_id")],
                 "players": [],
                 "multi_team": len(changes) > 1,
@@ -1165,8 +1312,8 @@ def _candidates_low_impact_framing(
                 "drafting_team_id": (changes[0].get("team_id") if changes else None),
                 "trigger_player_id": None,
                 "lead_eligible": True,
-                "cluster_key": "low-impact:board",
-                "board_role": "low_impact",
+                "cluster_key": "localized-roster:board",
+                "board_role": "localized_roster",
             }
         )
     return out
@@ -1642,7 +1789,7 @@ def _candidates_whole_board_cascade(
     for raw in existing:
         if not raw.get("lead_eligible", True):
             continue
-        if raw.get("honest_low_impact"):
+        if raw.get("localized_roster_framing") or raw.get("board_role") == "localized_roster":
             continue
         if raw.get("certainty") != "certain":
             # Strong inferences may inform explanation later; they cannot anchor.
@@ -1907,6 +2054,16 @@ def _candidate_from_ripple(
         "trigger_player_id": event.get("player_id"),
         "lead_eligible": True,
         "cluster_key": f"event:{event.get('event_id')}",
+        "claim_tier": event.get("claim_tier")
+        or (
+            "fact"
+            if (event.get("erasure_certainty") or "") == "certain"
+            else "strong_inference"
+        ),
+        "source_ids": list(event.get("source_ids") or []),
+        "verified_path_fact": bool(event.get("verified_path_fact")),
+        "research_gated": bool(event.get("research_gated")),
+        "public_eligible": event.get("public_eligible"),
     }
 
 
@@ -1965,6 +2122,21 @@ def _candidate_from_inference(
         "trigger_player_id": event.get("player_id"),
         "lead_eligible": lead_eligible,
         "cluster_key": f"event:{event.get('event_id')}",
+        "claim_tier": inference.get("claim_tier")
+        or (
+            "strong_inference"
+            if certainty == "strong_inference"
+            else "editorial_projection"
+            if certainty == "speculative"
+            else "sourced_characterization"
+        ),
+        "source_ids": list(
+            inference.get("source_ids") or event.get("source_ids") or []
+        ),
+        "research_gated": bool(
+            inference.get("research_gated") or event.get("research_gated")
+        ),
+        "public_eligible": inference.get("public_eligible", event.get("public_eligible")),
     }
 
 
@@ -2049,10 +2221,10 @@ def _candidate_from_displacement(
             "franchise_turning_point": "franchise_era_or_identity_disappears",
             "avoided_contract": "bad_draft_or_extension_avoided",
             "negative_outcome_avoided": "negative_outcome_avoided",
-            "roster_construction": "no_meaningful_downstream_ripple"
+            "roster_construction": "localized_roster_consequence"
             if tier == "low"
             else "franchise_era_or_identity_disappears",
-        }.get(category, "no_meaningful_downstream_ripple"),
+        }.get(category, "localized_roster_consequence"),
         "scope": "league",
         "headline": headline,
         "summary": entry.get("value_lost_summary") or entry.get("why_it_mattered") or "",

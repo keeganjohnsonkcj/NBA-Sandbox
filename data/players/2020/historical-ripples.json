@@ -155,21 +155,32 @@
       "franchise_defining": false,
       "named_event": true,
       "erasure_certainty": "certain",
-      "headline": "The Avdija trade path to Portland disappears",
-      "summary": "Pulling Avdija into the Top 3 erases Washington's later trade chip and Portland's breakout starting-forward runway via that deal.",
-      "causal_path": "Counterfactual Top 3 consumes Avdija → Washington never holds that asset → the historical Wizards-to-Blazers pathway cannot occur → Portland never receives that breakout connector via that trade.",
+      "headline": "The exact Avdija trade path to Portland disappears",
+      "summary": "If Avdija is consumed in the Top 3, Washington never possesses the same Avdija asset and the exact historical Washington→Portland transaction cannot occur.",
+      "causal_path": "Counterfactual Top 3 consumes Avdija → Washington never holds that asset → the exact July 2024 Wizards-to-Blazers package cannot occur.",
+      "claim_tier": "fact",
+      "source_ids": [
+        "ti-avdija-blazers-acquire-official",
+        "ti-avdija-wizards-trade-official"
+      ],
       "downstream_inferences": [
         {
-          "claim": "Portland's young-core forward construction changes",
+          "claim": "Portland loses the historical development runway it received from acquiring Avdija",
           "certainty": "strong_inference",
+          "claim_tier": "strong_inference",
           "teams": ["portland-trail-blazers"],
-          "significance": 6
+          "significance": 6,
+          "source_ids": [
+            "ti-avdija-blazers-acquire-official",
+            "ti-avdija-athletic-breakout",
+            "ti-portland-2025-26-preview"
+          ]
         }
       ],
       "confidence": "Medium",
       "verified_path_fact": true,
       "input_kind": "mixed_fact_and_assumption",
-      "source_notes": "Trade pathway identity is reviewed. Replacement roster construction is unmodeled."
+      "source_notes": "Exact trade package is source-backed. Portland development/runway interpretation is a separate strong inference — not automatic lead or title proof."
     },
     {
       "event_id": "nesmith-celtics-to-pacers-trade",

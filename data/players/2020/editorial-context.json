@@ -1,0 +1,113 @@
+{
+  "year": 2020,
+  "model_version": "editorial_context_v1",
+  "description": "Time-scoped human and organizational characterizations for Results Brain v2. Sourced characterizations are paraphrased, reviewed, and separate from historical facts and house/editorial inference. Runtime and export remain network-free.",
+  "records": [
+    {
+      "context_id": "maxey-sixers-organizational-identity-2025",
+      "subject_type": "player",
+      "subject_id": "tyrese-maxey",
+      "teams": ["philadelphia-76ers"],
+      "start_season": "2020-21",
+      "end_season": "2025-26",
+      "impact_domains": [
+        "leadership",
+        "locker_room",
+        "organizational_identity",
+        "relationship_building",
+        "emotional_tone",
+        "recruitment_attractiveness"
+      ],
+      "characterization": "Maxey became Philadelphia's energetic, relentless, relationship-building leader and competitive centerpiece beside Embiid — an on-court elevation and organizational presence that made him part of the roster's attractiveness, not only a scoring upgrade.",
+      "input_kind": "sourced_characterization",
+      "review_status": "reviewed",
+      "confidence": "Medium",
+      "source_ids": [
+        "nba-maxey-effect-community-assist",
+        "nba-athletic-maxey-heart-and-soul",
+        "nba-mvp-ladder-jan-2026"
+      ]
+    },
+    {
+      "context_id": "maxey-sixers-all-in-direction-inference-2025",
+      "subject_type": "player",
+      "subject_id": "tyrese-maxey",
+      "teams": ["philadelphia-76ers"],
+      "start_season": "2022-23",
+      "end_season": "2025-26",
+      "impact_domains": [
+        "front_office_confidence",
+        "organizational_identity"
+      ],
+      "characterization": "Strong inference: Maxey's presence as that competitive and cultural foundation helped sustain Philadelphia's all-in organizational direction around Embiid rather than a reset — a causal front-office conclusion, not a sourced universal fact.",
+      "input_kind": "strong_inference",
+      "review_status": "reviewed",
+      "confidence": "Medium",
+      "source_ids": [
+        "nba-athletic-maxey-heart-and-soul",
+        "nba-mvp-ladder-jan-2026",
+        "nba-lebron-sixers-fit"
+      ]
+    },
+    {
+      "context_id": "bane-memphis-shooting-secondary-creation",
+      "subject_type": "player",
+      "subject_id": "desmond-bane",
+      "teams": ["memphis-grizzlies"],
+      "start_season": "2020-21",
+      "end_season": "2021-22",
+      "impact_domains": [
+        "shooting",
+        "secondary_creation",
+        "team_culture"
+      ],
+      "characterization": "Bane developed into one of the league's most improved wings — a low-maintenance shooter and secondary creator who became a co-star presence beside Memphis's young core.",
+      "input_kind": "sourced_characterization",
+      "review_status": "reviewed",
+      "confidence": "Medium",
+      "source_ids": [
+        "nba-bane-most-improved",
+        "nba-bane-growth-grizzlies-co-star"
+      ]
+    },
+    {
+      "context_id": "bane-warriors-grizzlies-2022-series-role",
+      "subject_type": "player",
+      "subject_id": "desmond-bane",
+      "teams": ["memphis-grizzlies", "golden-state-warriors"],
+      "start_season": "2021-22",
+      "end_season": "2021-22",
+      "impact_domains": [
+        "rivalry",
+        "contender_window"
+      ],
+      "characterization": "Bane was a material participant in the 2022 Western Conference semifinal matchup between Memphis and Golden State — part of the recognized rising-Grizzlies vs Warriors rivalry landscape.",
+      "input_kind": "sourced_characterization",
+      "review_status": "reviewed",
+      "confidence": "Medium",
+      "source_ids": [
+        "nba-2022-west-semifinal-2",
+        "nba-grizzlies-warriors-game5-takeaways-2022"
+      ]
+    },
+    {
+      "context_id": "complementary-lottery-archetype-pressure",
+      "subject_type": "league",
+      "subject_id": "lottery-complementary-archetypes",
+      "teams": [],
+      "start_season": "2020-21",
+      "end_season": "2024-25",
+      "impact_domains": [
+        "draft_incentives",
+        "tanking_perception",
+        "archetype_valuation",
+        "rebuild_duration"
+      ],
+      "characterization": "A Top 3 that stacks defense, shooting, and complementary two-way value without a primary offensive engine keeps lottery teams hunting creation later and sharpens skepticism about whether complementary archetypes alone shorten a rebuild.",
+      "input_kind": "editorial_projection",
+      "review_status": "reviewed",
+      "confidence": "Low",
+      "source_ids": []
+    }
+  ]
+}

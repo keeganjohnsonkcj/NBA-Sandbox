@@ -1,0 +1,17 @@
+{
+  "version": "chaos-pool-v1",
+  "description": "Curated butterfly-effect Top 3 rewrites for the Chaos control. Not a ranking engine.",
+  "notes": [
+    "Each key is an existing quality-gated cache scenario.",
+    "Famous forks, Gold A, landscape extrema, and the reality baseline are omitted; they already have dedicated entry points.",
+    "The pool prefers a small initial rewrite with a specific later identity, named-event, or long-horizon payoff."
+  ],
+  "scenario_keys": [
+    "p1=anthony-edwards|p2=desmond-bane|p3=lamelo-ball",
+    "p1=anthony-edwards|p2=james-wiseman|p3=tyrese-haliburton",
+    "p1=anthony-edwards|p2=james-wiseman|p3=tyrese-maxey",
+    "p1=anthony-edwards|p2=tyrese-maxey|p3=lamelo-ball",
+    "p1=onyeka-okongwu|p2=deni-avdija|p3=devin-vassell",
+    "p1=lamelo-ball|p2=james-wiseman|p3=anthony-edwards"
+  ]
+}

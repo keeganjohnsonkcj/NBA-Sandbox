@@ -31,4 +31,12 @@ GitHub Pages CI runs the same quality gate on `main` before uploading `_site/` f
 
 ## What employers should click
 
-Open **Interesting Scenarios**, load a Famous fork (“Ball to Minnesota”, “Warriors skip Wiseman”, or “Later stars go Top 3”) or a landscape card, then skim the Quick Verdict, Most Fascinating Scenario, and 5-year timeline story.
+Open **Interesting Scenarios**, load a Famous fork (“Ball to Minnesota”, “Warriors skip Wiseman”, or “Later stars go Top 3”), use **Chaos** for a curated butterfly-effect rewrite, or paste a shared `?s=` scenario link. Then skim the Quick Verdict, receipts, and 5-year timeline story.
+
+## Shareable scenario URLs
+
+Completed timelines use a query parameter, not a hash and not a server route:
+
+`https://YOUR_USERNAME.github.io/redraft-lab-2020/?s=lamelo-ball.anthony-edwards.james-wiseman`
+
+The token is the three stable player ids in pick order. Query parameters keep GitHub Pages subdirectory hosting and hard refresh working without a router, and they do not collide with in-page section hashes. Reset clears the `s` parameter. Invalid tokens return to the normal entry state.

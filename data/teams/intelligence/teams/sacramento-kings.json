@@ -1,0 +1,614 @@
+{
+  "model_version": "team_intelligence_v1",
+  "identity": {
+    "team_id": "sacramento-kings",
+    "team_name": "Sacramento Kings",
+    "conference": "west",
+    "division": "Pacific",
+    "research_depth": "deep",
+    "coverage_status": "priority_a_round1",
+    "coverage_start": "2020-draft",
+    "coverage_end": "2026-offseason",
+    "competitive_phase_2020": "stalled",
+    "organizational_direction_2020": "End lottery cycling by stabilizing creation and frontcourt balance.",
+    "core_players_2020": [
+      "name:deaaron-fox",
+      "name:buddy-hield"
+    ],
+    "coach_2020": "Luke Walton (2020-21)",
+    "decision_makers_2020": [
+      "Monte McNair"
+    ],
+    "public_roster_priorities": [
+      {
+        "text": "Add creation/shooting balance around Fox.",
+        "claim_tier": "sourced_characterization",
+        "confidence": "Medium",
+        "source_ids": [
+          "ti-sabonis-trade-nba",
+          "nba-2020-draft-results"
+        ]
+      }
+    ],
+    "draft_assets_and_constraints": "Owned 2020 No. 12 pick (Haliburton path).",
+    "immediate_basketball_needs": [
+      "Secondary creation",
+      "Shooting",
+      "Two-way guard value"
+    ],
+    "team_identity_style": {
+      "text": "Long-running lottery franchise hunting a stable complementary engine.",
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "source_ids": [
+        "ti-sabonis-trade-sacbee",
+        "ti-kings-playoff-return-2023"
+      ]
+    },
+    "locker_room_foundation": {
+      "text": "Fox as face; culture still unsettled entering 2020.",
+      "claim_tier": "strong_inference",
+      "confidence": "Low",
+      "source_ids": [
+        "ti-sabonis-trade-sacbee"
+      ]
+    },
+    "starting_state_confidence": "Medium",
+    "major_gaps": [
+      "Local drought-narrative primary sources still thin"
+    ]
+  },
+  "timeline_events": [
+    {
+      "event_id": "sac-2020-draft-haliburton-12",
+      "date": "2020-11-18",
+      "year": 2020,
+      "season_id": "2020-21",
+      "event_type": "draft_selection",
+      "teams": [
+        "sacramento-kings"
+      ],
+      "players": [
+        "tyrese-haliburton"
+      ],
+      "description": "Sacramento selects Tyrese Haliburton at No. 12.",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "basketball-reference-2020-draft"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": null,
+      "downstream_event_ids": [
+        "sac-hali-sabonis-trade-2022"
+      ],
+      "impact_domains": [
+        "draft_path"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "sac-hali-sabonis-trade-2022",
+      "date": "2022-02-08",
+      "year": 2022,
+      "season_id": "2021-22",
+      "event_type": "trade",
+      "teams": [
+        "sacramento-kings",
+        "indiana-pacers"
+      ],
+      "players": [
+        "tyrese-haliburton",
+        "name:domantas-sabonis"
+      ],
+      "description": "Sacramento trades Haliburton to Indiana for Domantas Sabonis (historical package identity).",
+      "source_ids": [
+        "ti-sabonis-trade-nba",
+        "ti-sabonis-trade-sacbee",
+        "ti-sabonis-trade-si"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "sac-2020-draft-haliburton-12",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "downstream_trade",
+        "team_building"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "sac-fox-all-star-2023",
+      "date": "2023-02-19",
+      "year": 2023,
+      "season_id": "2022-23",
+      "event_type": "award_identity",
+      "teams": [
+        "sacramento-kings"
+      ],
+      "players": [
+        "name:deaaron-fox"
+      ],
+      "description": "De'Aaron Fox selected as an NBA All-Star during Sabonis era.",
+      "source_ids": [
+        "ti-kings-playoff-return-2023",
+        "ti-sabonis-trade-sacbee"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "sac-hali-sabonis-trade-2022",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "organizational_identity"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "sac-playoff-return-2023",
+      "date": "2023-03-30",
+      "year": 2023,
+      "season_id": "2022-23",
+      "event_type": "playoff_outcome",
+      "teams": [
+        "sacramento-kings"
+      ],
+      "players": [
+        "name:deaaron-fox",
+        "name:domantas-sabonis"
+      ],
+      "description": "Kings end long playoff drought, clinching postseason berth.",
+      "source_ids": [
+        "ti-kings-playoff-return-2023",
+        "ti-sabonis-trade-sacbee"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "sac-hali-sabonis-trade-2022",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "contender_window"
+      ],
+      "counterfactual_candidate": true,
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false,
+      "dependency_claim_tier": "strong_inference",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [
+        "ti-sabonis-trade-nba",
+        "ti-sabonis-trade-athletic"
+      ],
+      "dependency_note": "Playoff return in coverage tied to post-Haliburton Sabonis-Fox construction."
+    },
+    {
+      "event_id": "sac-mcnair-extension-2022",
+      "date": "2022-06-01",
+      "year": 2022,
+      "season_id": "2021-22",
+      "event_type": "front_office_change",
+      "teams": [
+        "sacramento-kings"
+      ],
+      "players": [],
+      "description": "Monte McNair receives extension after trade-deadline roster pivot.",
+      "source_ids": [
+        "ti-sabonis-trade-sacbee",
+        "ti-sabonis-trade-nba"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "sac-hali-sabonis-trade-2022",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "front_office_direction"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "sac-2024-playoff-exit",
+      "date": "2024-04-20",
+      "year": 2024,
+      "season_id": "2023-24",
+      "event_type": "playoff_outcome",
+      "teams": [
+        "sacramento-kings"
+      ],
+      "players": [
+        "name:domantas-sabonis"
+      ],
+      "description": "Kings eliminated in 2024 playoffs after sustained regular-season success.",
+      "source_ids": [
+        "ti-kings-playoff-return-2023",
+        "ti-sabonis-trade-sacbee"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "sac-playoff-return-2023",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "contender_window"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    }
+  ],
+  "human_context": [
+    {
+      "context_id": "sac-sabonis-recenter",
+      "subject": "name:domantas-sabonis",
+      "start_season": "2021-22",
+      "end_season": "2024-25",
+      "impact_domains": [
+        "organizational_identity",
+        "team_building"
+      ],
+      "source_said": "Post-trade coverage reframes Sacramento around Sabonis–Fox pairing.",
+      "multi_source_agreement": "Trade is treated as the hinge ending one construction and starting another.",
+      "brain_inference": "If Haliburton never lands in Sacramento, this exact trade cannot occur.",
+      "editorial_projection": "",
+      "cannot_safely_conclude": "Cannot declare drought ending as certain in counterfactuals.",
+      "source_ids": [
+        "ti-sabonis-trade-nba",
+        "ti-sabonis-trade-sacbee"
+      ],
+      "claim_tier": "strong_inference",
+      "confidence": "Medium",
+      "universal_trait": false
+    },
+    {
+      "context_id": "sac-drought-pressure",
+      "subject": "sacramento-kings",
+      "start_season": "2020-21",
+      "end_season": "2022-23",
+      "impact_domains": [
+        "fan_connection",
+        "front_office_confidence"
+      ],
+      "source_said": "Local coverage framed Haliburton trade as franchise-risking move to escape drought.",
+      "multi_source_agreement": "National desks split on whether Sacramento gave up the better long-term asset.",
+      "brain_inference": "Top 3 Haliburton boards erase both the trade hinge and drought-ending narrative path.",
+      "editorial_projection": "",
+      "cannot_safely_conclude": "Cannot invent replacement Fox partners as fact.",
+      "source_ids": [
+        "ti-sabonis-trade-sacbee",
+        "ti-sabonis-trade-athletic",
+        "ti-sabonis-trade-si"
+      ],
+      "claim_tier": "sourced_characterization",
+      "confidence": "Medium",
+      "universal_trait": false
+    }
+  ],
+  "hinges": [
+    {
+      "hinge_id": "sac-hali-sabonis-trade-hinge",
+      "required_prior_facts": [
+        "Haliburton is a Sacramento asset in Feb 2022"
+      ],
+      "causal_nodes": [
+        {
+          "event_id": "sac-2020-draft-haliburton-12",
+          "role": "trigger"
+        },
+        {
+          "event_id": "sac-hali-sabonis-trade-2022",
+          "role": "erasure_point"
+        }
+      ],
+      "broken_path": "No Sacramento Haliburton means no Haliburton-for-Sabonis trade in historical form.",
+      "teams_reached": [
+        "sacramento-kings",
+        "indiana-pacers"
+      ],
+      "players_reached": [
+        "tyrese-haliburton",
+        "name:domantas-sabonis"
+      ],
+      "immediate_team_impact": "Sacramento loses both the Haliburton path and Sabonis return path.",
+      "league_impact": "Two franchise identities lose their hinge.",
+      "long_range_consequence": "West and East constructions diverge from real history.",
+      "human_organizational_consequence": "FO credibility narratives tied to that swing trade rewrite.",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "ti-sabonis-trade-nba"
+      ],
+      "terminal_claim_tier": "fact",
+      "confidence": "High",
+      "cannot_safely_conclude": "Do not invent replacement trade packages or drought outcomes as fact.",
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false
+    },
+    {
+      "hinge_id": "sac-drought-end-hinge",
+      "required_prior_facts": [
+        "Sabonis trade completed",
+        "2023 playoff return"
+      ],
+      "causal_nodes": [
+        {
+          "event_id": "sac-hali-sabonis-trade-2022",
+          "role": "trigger"
+        },
+        {
+          "event_id": "sac-playoff-return-2023",
+          "role": "outcome"
+        }
+      ],
+      "broken_path": "Without Haliburton asset path, Sacramento's drought-ending sequence may not replay.",
+      "teams_reached": [
+        "sacramento-kings"
+      ],
+      "players_reached": [
+        "tyrese-haliburton",
+        "name:deaaron-fox"
+      ],
+      "immediate_team_impact": "Fox era loses its historical co-star/trade pivot.",
+      "league_impact": "West play-in/playoff picture shifts.",
+      "long_range_consequence": "Kings identity without Haliburton-Sabonis hinge differs.",
+      "human_organizational_consequence": "Fan relief narrative around drought ends differently.",
+      "source_ids": [
+        "ti-kings-playoff-return-2023",
+        "ti-sabonis-trade-sacbee",
+        "ti-sabonis-trade-nba"
+      ],
+      "terminal_claim_tier": "strong_inference",
+      "confidence": "Medium",
+      "cannot_safely_conclude": "No invented drought-ending certainty.",
+      "lead_eligibility": "inactive_future_lead",
+      "may_lead": false
+    }
+  ],
+  "reactions": [
+    {
+      "reaction_id": "sac-hali-draft-scouting",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "basketball-reference-2020-draft"
+      ],
+      "author_or_person": "Draft record",
+      "outlet_or_platform": "NBA.com / Basketball-Reference",
+      "publication_date": "2020-11-18",
+      "access_date": "2026-08-10",
+      "teams": [
+        "sacramento-kings"
+      ],
+      "players": [
+        "tyrese-haliburton"
+      ],
+      "event_ids": [
+        "sac-2020-draft-haliburton-12"
+      ],
+      "audience_lane": "draft_scouting",
+      "reaction_timing": "draft_night",
+      "position_or_interpretation": "Haliburton valued as polished connector at No. 12.",
+      "sentiment_direction": "positive",
+      "confidence": "Medium",
+      "content_modes": [
+        "scouting"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Draft record anchors Haliburton-as-asset fact before 2022 trade hinge.",
+      "why_it_matters": "Scouting-lane baseline for famous-trade pack.",
+      "usage_limitations": "Record fact; not scouting consensus archive."
+    },
+    {
+      "reaction_id": "sac-trade-night-shock",
+      "source_ids": [
+        "ti-sabonis-trade-nba",
+        "ti-sabonis-trade-si",
+        "ti-sabonis-trade-athletic"
+      ],
+      "author_or_person": "National NBA desks",
+      "outlet_or_platform": "SI / Athletic / NBA.com",
+      "publication_date": "2022-02-08",
+      "access_date": "2026-08-10",
+      "teams": [
+        "sacramento-kings",
+        "indiana-pacers"
+      ],
+      "players": [
+        "tyrese-haliburton",
+        "name:domantas-sabonis"
+      ],
+      "event_ids": [
+        "sac-hali-sabonis-trade-2022"
+      ],
+      "audience_lane": "transaction_reporting",
+      "reaction_timing": "immediate_aftermath",
+      "position_or_interpretation": "Shock swap of young creation for established big.",
+      "sentiment_direction": "polarized",
+      "confidence": "Medium",
+      "content_modes": [
+        "reporting",
+        "opinion"
+      ],
+      "consensus_label": "contested",
+      "paraphrase": "Immediate reaction split between process skepticism and fit optimism.",
+      "why_it_matters": "Famous trade hinges need contested contemporary reaction.",
+      "usage_limitations": "Aftermath polarity ≠ final truth."
+    },
+    {
+      "reaction_id": "sac-trade-local-sacbee",
+      "source_ids": [
+        "ti-sabonis-trade-sacbee",
+        "ti-sabonis-trade-nba"
+      ],
+      "author_or_person": "Sacramento Bee beat",
+      "outlet_or_platform": "Sacramento Bee",
+      "publication_date": "2022-02-08",
+      "access_date": "2026-08-10",
+      "teams": [
+        "sacramento-kings"
+      ],
+      "players": [
+        "tyrese-haliburton"
+      ],
+      "event_ids": [
+        "sac-hali-sabonis-trade-2022"
+      ],
+      "audience_lane": "local_beat_reporting",
+      "reaction_timing": "immediate_aftermath",
+      "position_or_interpretation": "Local market processes another bold FO swing amid drought pressure.",
+      "sentiment_direction": "anxious",
+      "confidence": "Medium",
+      "content_modes": [
+        "reporting"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Bee coverage emphasized franchise stakes of trading Haliburton.",
+      "why_it_matters": "Local beat lens on famous trade.",
+      "usage_limitations": "Single-market framing."
+    },
+    {
+      "reaction_id": "sac-playoff-return-local",
+      "source_ids": [
+        "ti-kings-playoff-return-2023",
+        "ti-sabonis-trade-sacbee"
+      ],
+      "author_or_person": "Sacramento Bee / NBA.com",
+      "outlet_or_platform": "Sacramento Bee",
+      "publication_date": "2023-03-30",
+      "access_date": "2026-08-10",
+      "teams": [
+        "sacramento-kings"
+      ],
+      "players": [
+        "name:deaaron-fox"
+      ],
+      "event_ids": [
+        "sac-playoff-return-2023"
+      ],
+      "audience_lane": "local_beat_reporting",
+      "reaction_timing": "one_season_reassessment",
+      "position_or_interpretation": "Playoff return validates McNair-Sabonis pivot for drought-weary fans.",
+      "sentiment_direction": "relieved",
+      "confidence": "Medium",
+      "content_modes": [
+        "reporting",
+        "opinion"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Local and league sources aligned on drought-ending milestone.",
+      "why_it_matters": "Post-trade validation narrative.",
+      "usage_limitations": "One-season reassessment; not multi-year consensus."
+    },
+    {
+      "reaction_id": "sac-hali-hindsight-national",
+      "source_ids": [
+        "ti-hali-hindsight-ringer",
+        "ti-sabonis-trade-athletic"
+      ],
+      "author_or_person": "Hindsight analysts",
+      "outlet_or_platform": "The Ringer / Athletic",
+      "publication_date": "2024-05-10",
+      "access_date": "2026-08-10",
+      "teams": [
+        "indiana-pacers"
+      ],
+      "players": [
+        "tyrese-haliburton"
+      ],
+      "event_ids": [
+        "sac-hali-sabonis-trade-2022"
+      ],
+      "audience_lane": "hindsight_retrospective",
+      "reaction_timing": "multi_year_hindsight",
+      "position_or_interpretation": "Sacramento side remembered as giving up the long-term win.",
+      "sentiment_direction": "critical",
+      "confidence": "Medium",
+      "content_modes": [
+        "retrospective",
+        "opinion"
+      ],
+      "consensus_label": "meaningful_minority",
+      "paraphrase": "Hindsight often grades Kings as losers of the swap.",
+      "why_it_matters": "Contrast with Indiana hindsight win narrative.",
+      "usage_limitations": "Winner/loser hindsight can over-smooth trade-night uncertainty."
+    }
+  ],
+  "story_seeds": [
+    {
+      "seed_id": "sac-seed-famous-trade",
+      "pattern_id": "famous_trade_never_possible",
+      "summary": "Pulling Haliburton into Top 3 erases Sabonis trade hinge.",
+      "teams": [
+        "sacramento-kings",
+        "indiana-pacers"
+      ],
+      "players": [
+        "tyrese-haliburton"
+      ],
+      "hinge_ids": [
+        "sac-hali-sabonis-trade-hinge"
+      ],
+      "claim_tier": "fact",
+      "status": "inactive",
+      "may_lead": false,
+      "recommended_status": "ready_for_calibration",
+      "evidence_readiness": "high",
+      "cover_worthiness": "high"
+    },
+    {
+      "seed_id": "sac-seed-drought-path",
+      "pattern_id": "rebuild_ends_earlier",
+      "summary": "Haliburton Top 3 pull rewrites Sacramento drought-ending path.",
+      "teams": [
+        "sacramento-kings"
+      ],
+      "players": [
+        "tyrese-haliburton"
+      ],
+      "hinge_ids": [
+        "sac-drought-end-hinge"
+      ],
+      "claim_tier": "strong_inference",
+      "status": "inactive",
+      "may_lead": false,
+      "recommended_status": "supporting_only",
+      "evidence_readiness": "medium",
+      "cover_worthiness": "supporting"
+    }
+  ],
+  "major_gaps": [
+    "Local drought-narrative primary sources still thin"
+  ],
+  "activation_note": "Research corpus only. Story seeds and hinges remain inactive / may_lead=false until human calibration.",
+  "notes": "",
+  "coverage_dimensions": {
+    "schema_completeness": "complete",
+    "factual_timeline_depth": "substantial",
+    "human_organizational_depth": "moderate",
+    "reaction_diversity": "substantial",
+    "source_specificity": "substantial",
+    "causal_hinge_readiness": "substantial",
+    "calibration_readiness": "ready_with_gaps"
+  }
+}

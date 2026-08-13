@@ -1,0 +1,140 @@
+{
+  "model_version": "team_intelligence_v1",
+  "identity": {
+    "team_id": "houston-rockets",
+    "team_name": "Houston Rockets",
+    "conference": "west",
+    "division": "Southwest",
+    "research_depth": "skeleton",
+    "coverage_status": "priority_b_league_context",
+    "coverage_start": "2020-draft",
+    "coverage_end": "2026-offseason",
+    "competitive_phase_2020": "rebuilding",
+    "organizational_direction_2020": "Tear down the Harden era into a youth/asset machine, then climb with Sengun/Green/Amen/etc.",
+    "core_players_2020": [
+      "name:john-wall",
+      "name:christian-wood"
+    ],
+    "coach_2020": "Stephen Silas (2020)",
+    "decision_makers_2020": [
+      "Rafael Stone"
+    ],
+    "public_roster_priorities": [
+      {
+        "text": "Tear down the Harden era into a youth/asset machine, then climb with Sengun/Green/Amen/etc.",
+        "claim_tier": "sourced_characterization",
+        "confidence": "Low",
+        "source_ids": [
+          "nba-com-coverage",
+          "team-beat-coverage"
+        ]
+      }
+    ],
+    "draft_assets_and_constraints": "No 2020 Top 3 pick; major West tanking context.",
+    "immediate_basketball_needs": [
+      "Culture reset",
+      "Youth development",
+      "Defense"
+    ],
+    "team_identity_style": {
+      "text": "Lottery-to-rise rebuild after star teardown.",
+      "claim_tier": "sourced_characterization",
+      "confidence": "Low",
+      "source_ids": [
+        "nba-com-coverage",
+        "team-beat-coverage"
+      ]
+    },
+    "locker_room_foundation": {
+      "text": "Skeleton coverage only — deepen before using as lead evidence.",
+      "claim_tier": "strong_inference",
+      "confidence": "Low",
+      "source_ids": [
+        "team-beat-coverage"
+      ]
+    },
+    "starting_state_confidence": "Low",
+    "major_gaps": [
+      "Full young-core timeline not authored",
+      "Local culture reporting pending"
+    ]
+  },
+  "timeline_events": [
+    {
+      "event_id": "hou-harden-exit-2021",
+      "date": "2021-01-14",
+      "year": 2021,
+      "season_id": "2020-21",
+      "event_type": "star_departure",
+      "teams": [
+        "houston-rockets",
+        "brooklyn-nets"
+      ],
+      "players": [
+        "name:james-harden"
+      ],
+      "description": "Harden era ends; Houston pivots into deep rebuild.",
+      "source_ids": [
+        "nba-com-coverage",
+        "espn-retrospectives"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": null,
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "rebuild_decision"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    }
+  ],
+  "human_context": [],
+  "hinges": [],
+  "reactions": [
+    {
+      "reaction_id": "houston-rockets-skeleton-league-context",
+      "source_ids": [
+        "nba-com-coverage",
+        "espn-retrospectives",
+        "nba-2024-25-standings"
+      ],
+      "author_or_person": "League-context desks",
+      "outlet_or_platform": "NBA.com / ESPN / standings baselines",
+      "publication_date": "2024-04-15",
+      "access_date": "2026-08-10",
+      "teams": [
+        "houston-rockets"
+      ],
+      "players": [],
+      "event_ids": [
+        "hou-harden-exit-2021"
+      ],
+      "audience_lane": "national_analysis",
+      "reaction_timing": "multi_year_hindsight",
+      "position_or_interpretation": "Houston became a central example of post-star asset collection in the early 2020s.",
+      "sentiment_direction": "neutral_context",
+      "confidence": "Low",
+      "content_modes": [
+        "opinion",
+        "reporting"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Houston became a central example of post-star asset collection in the early 2020s.",
+      "why_it_matters": "Keeps Priority B teams visible for league reactions without fake depth.",
+      "usage_limitations": "Skeleton only — not lead support; not fan consensus."
+    }
+  ],
+  "story_seeds": [],
+  "major_gaps": [
+    "Full young-core timeline not authored",
+    "Local culture reporting pending"
+  ],
+  "activation_note": "Research corpus only. Story seeds and hinges remain inactive / may_lead=false until human calibration.",
+  "notes": "Priority B skeleton — verified starting-state / major-event coverage only."
+}

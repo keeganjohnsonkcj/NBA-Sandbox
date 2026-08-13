@@ -1,0 +1,136 @@
+{
+  "model_version": "team_intelligence_v1",
+  "identity": {
+    "team_id": "new-orleans-pelicans",
+    "team_name": "New Orleans Pelicans",
+    "conference": "west",
+    "division": "Southwest",
+    "research_depth": "skeleton",
+    "coverage_status": "priority_b_league_context",
+    "coverage_start": "2020-draft",
+    "coverage_end": "2026-offseason",
+    "competitive_phase_2020": "retooling",
+    "organizational_direction_2020": "Build around Zion Williamson / Brandon Ingram while managing availability and later resets.",
+    "core_players_2020": [
+      "name:zion-williamson",
+      "name:brandon-ingram"
+    ],
+    "coach_2020": "Stan Van Gundy (2020)",
+    "decision_makers_2020": [
+      "David Griffin"
+    ],
+    "public_roster_priorities": [
+      {
+        "text": "Build around Zion Williamson / Brandon Ingram while managing availability and later resets.",
+        "claim_tier": "sourced_characterization",
+        "confidence": "Low",
+        "source_ids": [
+          "nba-com-coverage",
+          "team-beat-coverage"
+        ]
+      }
+    ],
+    "draft_assets_and_constraints": "No 2020 Top 3 pick.",
+    "immediate_basketball_needs": [
+      "Health",
+      "Defense",
+      "Creation stability"
+    ],
+    "team_identity_style": {
+      "text": "Upside-heavy roster constrained by availability and fit.",
+      "claim_tier": "sourced_characterization",
+      "confidence": "Low",
+      "source_ids": [
+        "nba-com-coverage",
+        "team-beat-coverage"
+      ]
+    },
+    "locker_room_foundation": {
+      "text": "Skeleton coverage only — deepen before using as lead evidence.",
+      "claim_tier": "strong_inference",
+      "confidence": "Low",
+      "source_ids": [
+        "team-beat-coverage"
+      ]
+    },
+    "starting_state_confidence": "Low",
+    "major_gaps": [
+      "Later Zion departure/reset nodes not fully authored",
+      "Local beat depth pending"
+    ]
+  },
+  "timeline_events": [
+    {
+      "event_id": "nop-zion-era-volatility",
+      "date": "2020-11-18",
+      "year": 2020,
+      "season_id": "2020-21",
+      "event_type": "organizational_direction",
+      "teams": [
+        "new-orleans-pelicans"
+      ],
+      "players": [
+        "name:zion-williamson"
+      ],
+      "description": "Pelicans enter 2020s trying to build a Zion-centered contender path.",
+      "source_ids": [
+        "nba-com-coverage",
+        "team-beat-coverage"
+      ],
+      "claim_tier": "sourced_characterization",
+      "certainty": "strong_inference",
+      "required_prior_event_id": null,
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "contender_window",
+        "organizational_identity"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false
+    }
+  ],
+  "human_context": [],
+  "hinges": [],
+  "reactions": [
+    {
+      "reaction_id": "new-orleans-pelicans-skeleton-league-context",
+      "source_ids": [
+        "nba-com-coverage",
+        "espn-retrospectives",
+        "nba-2024-25-standings"
+      ],
+      "author_or_person": "League-context desks",
+      "outlet_or_platform": "NBA.com / ESPN / standings baselines",
+      "publication_date": "2024-04-15",
+      "access_date": "2026-08-10",
+      "teams": [
+        "new-orleans-pelicans"
+      ],
+      "players": [],
+      "event_ids": [
+        "nop-zion-era-volatility"
+      ],
+      "audience_lane": "national_analysis",
+      "reaction_timing": "multi_year_hindsight",
+      "position_or_interpretation": "Zion era remembered as immense upside with unresolved availability trust.",
+      "sentiment_direction": "neutral_context",
+      "confidence": "Low",
+      "content_modes": [
+        "opinion",
+        "reporting"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Zion era remembered as immense upside with unresolved availability trust.",
+      "why_it_matters": "Keeps Priority B teams visible for league reactions without fake depth.",
+      "usage_limitations": "Skeleton only — not lead support; not fan consensus."
+    }
+  ],
+  "story_seeds": [],
+  "major_gaps": [
+    "Later Zion departure/reset nodes not fully authored",
+    "Local beat depth pending"
+  ],
+  "activation_note": "Research corpus only. Story seeds and hinges remain inactive / may_lead=false until human calibration.",
+  "notes": "Priority B skeleton — verified starting-state / major-event coverage only."
+}

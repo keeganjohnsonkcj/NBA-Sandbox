@@ -1,0 +1,25 @@
+{
+  "model_version": "pairwise_preferences_v1",
+  "description": "Human pairwise lead preferences. Preferences reorder only the named pair when both are lead-eligible; scores stay unchanged and inspectable. Future drafts add rows here rather than new code branches.",
+  "preferences": [
+    {
+      "preference_id": "maxey-lebron-over-edwards-reassignment-v1",
+      "status": "active",
+      "calibration_version": "v1.1.1-final",
+      "winner_candidate_id": "editorial-chain:maxey-philadelphia-lebron-2026",
+      "loser_candidate_id": "editorial-chain:edwards-minnesota-franchise-identity",
+      "triggering_condition": {
+        "type": "both_lead_eligible",
+        "requires_loser_field_equals": {
+          "trigger_reassigned_in_top3": true
+        }
+      },
+      "rationale": "Maxey’s chain reaches the sharper terminal consequence (Philadelphia organizational direction → 2026 LeBron destination). Edwards reassigned inside the Top 3 is an enormous Supporting consequence that deepens the result but does not displace the Maxey→LeBron cover.",
+      "human_source": "Keegan direct calibration 2026-08-11 — Maxey/Edwards/Bane collision board",
+      "raw_response_ref": "data/teams/intelligence/calibration/human-responses-v1.1.1-raw.md#maxey-edwards-bane-collision",
+      "scores_remain_visible": true,
+      "affects_relative_order_only": true,
+      "selection_note": "Human pairwise calibration: Maxey→Philadelphia→2026 LeBron ranks above Minnesota-loses-Edwards when both are lead-eligible; scores unchanged."
+    }
+  ]
+}

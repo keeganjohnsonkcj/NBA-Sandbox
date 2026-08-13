@@ -1,0 +1,177 @@
+{
+  "model_version": "team_intelligence_v1",
+  "identity": {
+    "team_id": "chicago-bulls",
+    "team_name": "Chicago Bulls",
+    "conference": "east",
+    "division": "Central",
+    "research_depth": "scaffold",
+    "coverage_status": "priority_a_scaffold",
+    "coverage_start": "2020-draft",
+    "coverage_end": "2026-offseason",
+    "competitive_phase_2020": "retooling",
+    "organizational_direction_2020": "Convert veteran talent into a real East playoff identity.",
+    "core_players_2020": [
+      "name:zach-lavine",
+      "name:coby-white"
+    ],
+    "coach_2020": "Billy Donovan",
+    "decision_makers_2020": [
+      "Artūras Karnišovas"
+    ],
+    "public_roster_priorities": [
+      {
+        "text": "Convert veteran talent into a real East playoff identity.",
+        "claim_tier": "sourced_characterization",
+        "confidence": "Low",
+        "source_ids": [
+          "nba-2020-draft-results"
+        ]
+      }
+    ],
+    "draft_assets_and_constraints": "No 2020 Top 3 pick.",
+    "immediate_basketball_needs": [
+      "Two-way wing",
+      "Defensive identity"
+    ],
+    "team_identity_style": {
+      "text": "Star-scoring Bulls searching for complementary two-way culture.",
+      "claim_tier": "sourced_characterization",
+      "confidence": "Low",
+      "source_ids": [
+        "nba-2020-draft-results"
+      ]
+    },
+    "locker_room_foundation": {
+      "text": "Scaffold coverage only — organizational culture not yet researched.",
+      "claim_tier": "strong_inference",
+      "confidence": "Low",
+      "source_ids": [
+        "nba-2020-draft-results"
+      ]
+    },
+    "starting_state_confidence": "Low",
+    "major_gaps": [
+      "Awaiting Round 2 research — scaffold only",
+      "Human context, hinges, and multi-source reactions not yet authored",
+      "Do not use as lead evidence until deep pack replaces this scaffold"
+    ]
+  },
+  "timeline_events": [
+    {
+      "event_id": "chi-2020-draft-patrick-williams-4",
+      "date": "2020-11-18",
+      "year": 2020,
+      "season_id": "2020-21",
+      "event_type": "draft_selection",
+      "teams": [
+        "chicago-bulls"
+      ],
+      "players": [
+        "patrick-williams"
+      ],
+      "description": "Chicago selects Patrick Williams at No. 4 overall.",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "basketball-reference-2020-draft"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": null,
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "draft_path"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    },
+    {
+      "event_id": "chi-2021-vucevic-trade",
+      "date": "2021-03-25",
+      "year": 2021,
+      "season_id": "2020-21",
+      "event_type": "trade",
+      "teams": [
+        "chicago-bulls"
+      ],
+      "players": [
+        "name:nikola-vucevic",
+        "name:zach-lavine"
+      ],
+      "description": "Bulls acquire Vucevic, signaling a Lavine-centered playoff push.",
+      "source_ids": [
+        "nba-2020-draft-results"
+      ],
+      "claim_tier": "fact",
+      "certainty": "certain",
+      "required_prior_event_id": "chi-2020-draft-patrick-williams-4",
+      "downstream_event_ids": [],
+      "impact_domains": [
+        "contender_window"
+      ],
+      "counterfactual_candidate": false,
+      "lead_eligibility": "inactive_support_only",
+      "may_lead": false,
+      "dependency_claim_tier": "none",
+      "dependency_confidence": "Medium",
+      "dependency_source_ids": [],
+      "dependency_note": ""
+    }
+  ],
+  "human_context": [],
+  "hinges": [],
+  "reactions": [
+    {
+      "reaction_id": "chicago-bulls-scaffold-placeholder",
+      "source_ids": [
+        "nba-2020-draft-results",
+        "basketball-reference-2020-draft"
+      ],
+      "author_or_person": "Draft-record baseline",
+      "outlet_or_platform": "NBA.com / Basketball-Reference",
+      "publication_date": "2020-11-18",
+      "access_date": "2026-08-10",
+      "teams": [
+        "chicago-bulls"
+      ],
+      "players": [],
+      "event_ids": [
+        "chi-2020-draft-patrick-williams-4"
+      ],
+      "audience_lane": "draft_scouting",
+      "reaction_timing": "draft_night",
+      "position_or_interpretation": "Scaffold: Bulls entered 2020-21 retooling around Lavine with lottery-adjacent youth.",
+      "sentiment_direction": "neutral_context",
+      "confidence": "Low",
+      "content_modes": [
+        "scouting"
+      ],
+      "consensus_label": "representative_anecdote",
+      "paraphrase": "Scaffold: Bulls entered 2020-21 retooling around Lavine with lottery-adjacent youth.",
+      "why_it_matters": "Placeholder until Round 2 reaction research.",
+      "usage_limitations": "Scaffold only — not lead support."
+    }
+  ],
+  "story_seeds": [],
+  "major_gaps": [
+    "Awaiting Round 2 research — scaffold only",
+    "Human context, hinges, and multi-source reactions not yet authored",
+    "Do not use as lead evidence until deep pack replaces this scaffold"
+  ],
+  "activation_note": "Research corpus only. Story seeds and hinges remain inactive / may_lead=false until human calibration.",
+  "notes": "Priority A scaffold — awaiting Round 2 deep research.",
+  "coverage_dimensions": {
+    "schema_completeness": "complete",
+    "factual_timeline_depth": "thin",
+    "human_organizational_depth": "thin",
+    "reaction_diversity": "thin",
+    "source_specificity": "moderate",
+    "causal_hinge_readiness": "thin",
+    "calibration_readiness": "not_ready"
+  }
+}

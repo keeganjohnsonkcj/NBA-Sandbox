@@ -11,7 +11,7 @@
 
 Do **not** build generic multi-lab platform infrastructure or other labs yet. Future branches stay in `docs/roadmap.md` and `docs/future-ideas.md` only.
 
-Redraft Lab: 2020 lets you rewrite the 2020 Top 3, then read a **plausible five-year alternate timeline** (through **2024–25**). It is an alternate-history NBA sandbox — not a fantasy league, prediction oracle, or game-by-game sports simulator. Analysis uses a **scenario builder**, **deterministic draft diff**, **static local data pack**, **transparent assumption layer**, and a **deterministic mock report** (`deterministic_mock_v1`) rendered as a **timeline results view** (rewrite → verdict → season arc → team fallout → why → trust).
+Redraft Lab: 2020 lets you rewrite the 2020 Top 3, then read a **plausible five-year alternate timeline** (standings through **2024–25**) with an outcome-first Results Brain hero that may reference dated editorial/historical consequences through the **2026 offseason**. It is an alternate-history NBA sandbox — not a fantasy league, prediction oracle, or game-by-game sports simulator. Analysis uses a **scenario builder**, **deterministic draft diff**, **static local data pack**, **transparent assumption layer**, and a **deterministic mock report** (`deterministic_mock_v1`) rendered as a **timeline results view** (verdict → rewrite → season arc → team fallout → why → trust).
 
 ## Final MVP definition (locked)
 
@@ -26,7 +26,7 @@ Redraft Lab: 2020 lets you rewrite the 2020 Top 3, then read a **plausible five-
 | Editable picks | 1–3 |
 | Read-only context | Picks **4–14** (real outcomes) |
 | Player pool | 15-name curated board (see `docs/mvp-decisions.md`) |
-| Horizon | Dossier prose through **2022–23**; **five-year standings fallout through 2024–25** |
+| Horizon | Dossier prose through **2022–23**; **five-year standings fallout through 2024–25**; editorial consequence context through the **2026 offseason** (no 2025–26 standings math) |
 | Movement | Stay-with-drafter; **no exceptions** |
 | Data | Static local JSON in app and export — **no live APIs at runtime** |
 | Report | Schema-validated deterministic mock → **2025 League Fallout Dashboard** |
@@ -101,6 +101,7 @@ Rebuild the shareable artifacts:
 ```bash
 python3 tools/build_scenario_cache.py         # only if the model or data pack changed (~20s)
 python3 tools/build_scenario_landscape.py     # derive Scenario Landscape from the cache
+python3 tools/build_lead_audits.py            # lead-distribution + board-calibration audits
 python3 app/export/build_demo_html.py
 python3 tools/audit_export.py
 # or all of it, including dist/ and the zip (default: verifies cache + landscape freshness):
@@ -109,7 +110,7 @@ python3 tools/build_release.py
 python3 tools/build_release.py --rebuild-cache
 ```
 
-Recommended pre-publish command (unit tests → cache check → landscape check → export audit → release build):
+Recommended pre-publish command (unit tests → cache check → landscape check → lead-audit check → export audit → release build):
 
 ```bash
 python3 tools/quality_gate.py
