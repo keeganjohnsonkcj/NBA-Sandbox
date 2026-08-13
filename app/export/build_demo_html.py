@@ -95,7 +95,7 @@ DEMO_BANNER_CSS = """
 BODY = """
   <main class="app-shell">
     <div class="demo-banner">
-      <strong>Internal concept demo.</strong>
+      <strong>Plausible alternate-history sandbox.</strong>
       Static local data. Not a prediction engine. No live APIs — open this file offline.
     </div>
     <header class="topbar">
