@@ -100,6 +100,11 @@ class ExportBuildTest(unittest.TestCase):
             "readonlyPicks",
             "generateBtn",
             "resetBtn",
+            "chaosBtn",
+            "chaosHint",
+            "shareBtn",
+            "shareStatus",
+            "reportHeading",
             "reportPanel",
             "reportRoot",
             "materialBadge",
@@ -388,7 +393,7 @@ class ResultsPageFormatTest(unittest.TestCase):
         ]
         # Positions inside renderReport's template, not function definitions.
         report_fn = self.app_js.index("function renderReport(report")
-        report_body = self.app_js[report_fn : report_fn + 1600]
+        report_body = self.app_js[report_fn : report_fn + 2500]
         positions = [report_body.index(marker) for marker in order]
         self.assertEqual(positions, sorted(positions))
 
@@ -511,13 +516,22 @@ class ResultsPageFormatTest(unittest.TestCase):
             "mostFascinatingScenario",
             "seasonBeatProse",
             "timelineArcSummary",
+            "hydrateFromLocation",
+            "onChaos",
+            "onShare",
+            "chooseChaosScenarioKey",
+            "compactTokenFromPlayerIds",
+            "writeScenarioUrl",
         ):
             self.assertIn(f"function {symbol}", self.app_js, symbol)
         self.assertIn("featured-card", self.app_js)
         self.assertIn("interestingScenariosPanel", self.app_js)
+        self.assertIn("SCENARIO_QUERY_PARAM", self.app_js)
         self.assertIn(".featured-grid", self.app_css)
         self.assertIn(".interesting-scenarios", self.app_css)
         self.assertIn(".fascinating-scenario", self.app_css)
+        self.assertIn(".share-control", self.app_css)
+        self.assertIn(".visually-hidden", self.app_css)
         # Closed <details> must hide non-summary children (Chromium flex-summary leak).
         self.assertIn(
             ".quiet-details:not([open]) > *:not(summary)",

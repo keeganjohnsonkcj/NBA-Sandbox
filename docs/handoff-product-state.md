@@ -52,6 +52,10 @@ Recent completed passes:
     - Coverage audit: `tools/build_team_intelligence_audit.py`
     - Human packet: `docs/reports/human-calibration-packet-team-intelligence-v1.1.md`
     - Opportunity report: `docs/reports/team-intelligence-opportunity-report-v1.1.md`
+15. **Shareable scenario URLs + curated Chaos**
+    - Completed timelines get a stable `?s=` query token (three player ids). Hash fragments stay for in-page section jumps.
+    - Share copies that URL (native share sheet when available, clipboard fallback).
+    - Chaos, next to Reset, loads a random scenario from `app/chaos_pool.json` — an explicit cache-backed butterfly-effect list, not a ranking engine.
 
 Current results page order:
 

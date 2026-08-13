@@ -52,7 +52,7 @@ Optional offline collectors (`nba_api`, `sportsipy`) live under `tools/collector
 
 ## Explicit non-goals (still)
 
-- Live APIs · LLM calls · accounts · sharing · trades · salary cap · full season simulation · other years · multi-lab shell · polished design system  
+- Live APIs · LLM calls · accounts · social-network sharing · trades · salary cap · full season simulation · other years · multi-lab shell · polished design system  
 
 ## Files
 
