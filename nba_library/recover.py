@@ -295,11 +295,23 @@ def verify_backup(source):
 
 def destination_entries(home):
     home = Path(home)
+    if home.is_symlink():
+        raise ValueError(f"Restore destination is a symbolic link: {home}")
     if not home.exists():
         return []
     if not home.is_dir():
         raise ValueError(f"Restore destination is not a directory: {home}")
-    return sorted(path.name for path in home.iterdir() if path.name != ".writer")
+    return sorted(path.name for path in home.iterdir())
+
+
+def require_empty_destination(home):
+    occupied = destination_entries(home)
+    if occupied:
+        raise ValueError("Restore requires a new or empty destination "
+                         f"({', '.join(occupied)}). The replacement flag does not "
+                         "overwrite an occupied restore destination. Use "
+                         "install-inputs --replace only on a disposable checkout.")
+    return occupied
 
 
 def expected_backup_files(manifest):
@@ -321,32 +333,13 @@ def verify_staged_restore(staging, manifest):
 
 
 def publish_restore(staging, home):
-    home = Path(home)
-    staging = Path(staging)
-    if not home.exists():
-        os.replace(staging, home)
-        return
-    hold = home.with_name(home.name + ".restore-hold")
-    if hold.exists():
-        raise ValueError(f"Restore hold path already exists: {hold}")
-    home.rename(hold)
-    try:
-        os.replace(staging, home)
-    except Exception:
-        hold.rename(home)
-        raise
-    hold.rmdir()
+    os.replace(staging, home)
 
 
 def restore(source, home=DEFAULT_HOME, replace=False):
     source, home = Path(source), Path(home)
     manifest = verify_backup(source)
-    occupied = destination_entries(home)
-    if occupied:
-        raise ValueError("Restore requires a new or empty destination "
-                         f"({', '.join(occupied)}). The replacement flag does not "
-                         "overwrite an occupied restore destination. Use "
-                         "install-inputs --replace only on a disposable checkout.")
+    require_empty_destination(home)
     parent = home.parent
     parent.mkdir(parents=True, exist_ok=True)
     staging = Path(tempfile.mkdtemp(prefix=f".{home.name}.restore-", dir=parent))
@@ -357,9 +350,7 @@ def restore(source, home=DEFAULT_HOME, replace=False):
         if imports_src.is_dir():
             shutil.copytree(imports_src, staging / IMPORTS)
         verify_staged_restore(staging, manifest)
-        if occupied := destination_entries(home):
-            raise ValueError("Restore destination became occupied before publish "
-                             f"({', '.join(occupied)})")
+        require_empty_destination(home)
         publish_restore(staging, home)
         published = True
     finally:

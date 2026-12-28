@@ -24,7 +24,7 @@ Keep the backup directory outside Git. `nba_library/local/` is gitignored, but a
 
 ## Restore
 
-Restore copies a verified backup into a new or empty library home. It rejects an occupied destination before writing, including when the old `--replace` flag is supplied. It stages and verifies the complete database and import tree, then publishes that tree. A failed restore leaves the previous destination untouched.
+Restore copies a verified backup into a nonexistent path or an actual empty directory. It rejects every existing entry, including a leftover `.writer` lock, and rejects a destination symlink, including a dangling link, even when the old `--replace` flag is supplied. It stages and verifies the complete database and import tree, then publishes that tree with one directory rename. A failed restore leaves the previous destination untouched.
 
 ```sh
 python3 -B -m nba_library --home /path/to/empty-home restore --from /path/outside/this/repo/nba-library-backup

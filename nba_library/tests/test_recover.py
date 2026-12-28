@@ -1,6 +1,7 @@
 """Backup and restore use disposable copies. They never write the live collection."""
 
 import json
+import shutil
 import unittest
 from contextlib import closing
 from pathlib import Path
@@ -188,3 +189,109 @@ class RecoveryTests(unittest.TestCase):
                 with self.assertRaisesRegex(OSError, "copy interrupted"):
                     restore(archive, missing)
             self.assertFalse(missing.exists())
+
+    def _assert_restore_rejected(self, archive, dest, replace):
+        hold = dest.with_name(dest.name + ".restore-hold")
+        with self.assertRaises(ValueError):
+            restore(archive, dest, replace=replace)
+        self.assertFalse((dest / DATABASE).exists())
+        self.assertFalse(hold.exists())
+        self.assertFalse(hold.is_symlink())
+
+    def test_restore_rejects_writer_lock_left_by_failed_build(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            home = root / "home"
+            build(home, starter=home, previous=home)
+            archive = root / "backup"
+            backup(archive, home)
+            checkout = root / "checkout"
+            shutil.copytree(Path(__file__).resolve().parents[2], checkout,
+                            ignore=shutil.ignore_patterns(".git", "local"))
+            missing = checkout / "data/reality/2020/actual-draft.json"
+            self.assertTrue(missing.is_file())
+            missing.unlink()
+            dest = root / "failed-home"
+            with self.assertRaisesRegex(ValueError, "actual-draft.json"):
+                build(dest, root=checkout, starter=dest, previous=dest)
+            self.assertEqual([".writer"], sorted(path.name for path in dest.iterdir()))
+            for replace in (False, True):
+                self._assert_restore_rejected(archive, dest, replace)
+                self.assertEqual([".writer"], sorted(path.name for path in dest.iterdir()))
+                self.assertTrue((dest / ".writer").is_file())
+
+    def test_restore_rejects_destination_symlink_to_empty_directory(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            home = root / "home"
+            build(home, starter=home, previous=home)
+            archive = root / "backup"
+            backup(archive, home)
+            target = root / "link-target"
+            target.mkdir()
+            dest = root / "link-home"
+            dest.symlink_to(target)
+            for replace in (False, True):
+                self._assert_restore_rejected(archive, dest, replace)
+                self.assertTrue(dest.is_symlink())
+                self.assertEqual(target.resolve(), dest.resolve())
+                self.assertEqual([], list(target.iterdir()))
+                self.assertFalse((target / DATABASE).exists())
+
+    def test_restore_rejects_dangling_destination_symlink(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            home = root / "home"
+            build(home, starter=home, previous=home)
+            archive = root / "backup"
+            backup(archive, home)
+            dest = root / "dangling-home"
+            dest.symlink_to(root / "missing-target")
+            for replace in (False, True):
+                with self.assertRaisesRegex(ValueError, "symbolic link"):
+                    restore(archive, dest, replace=replace)
+                self.assertTrue(dest.is_symlink())
+                self.assertFalse(dest.exists())
+                self.assertFalse((dest / DATABASE).exists())
+                self.assertFalse(dest.with_name(dest.name + ".restore-hold").exists())
+
+    def test_restore_succeeds_into_new_and_empty_directories(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            home = root / "home"
+            build(home, starter=home, previous=home)
+            archive = root / "backup"
+            backup(archive, home)
+            missing = root / "new-home"
+            result = restore(archive, missing)
+            self.assertEqual(file_hash(home / DATABASE), result["sha256"])
+            self.assertTrue((missing / DATABASE).is_file())
+            empty = root / "empty-home"
+            empty.mkdir()
+            result = restore(archive, empty)
+            self.assertEqual(file_hash(home / DATABASE), result["sha256"])
+            self.assertTrue((empty / DATABASE).is_file())
+            self.assertFalse(empty.with_name(empty.name + ".restore-hold").exists())
+
+    def test_failed_publish_leaves_destination_untouched(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            home = root / "home"
+            build(home, starter=home, previous=home)
+            archive = root / "backup"
+            backup(archive, home)
+            empty = root / "empty-home"
+            empty.mkdir()
+            with patch("nba_library.recover.os.replace", side_effect=OSError("publish interrupted")):
+                with self.assertRaisesRegex(OSError, "publish interrupted"):
+                    restore(archive, empty)
+            self.assertTrue(empty.is_dir())
+            self.assertEqual([], list(empty.iterdir()))
+            self.assertFalse((empty / DATABASE).exists())
+            self.assertFalse(empty.with_name(empty.name + ".restore-hold").exists())
+            missing = root / "missing-home"
+            with patch("nba_library.recover.os.replace", side_effect=OSError("publish interrupted")):
+                with self.assertRaisesRegex(OSError, "publish interrupted"):
+                    restore(archive, missing)
+            self.assertFalse(missing.exists())
+            self.assertFalse(missing.with_name(missing.name + ".restore-hold").exists())
