@@ -4,7 +4,9 @@ Phase 1A built a local evidence library for NBA Sandbox and populated it from ma
 
 The working index is `nba_library/local/collection.sqlite3`. Rebuild with `python3 -B -m nba_library build`. Full usage is in [README.md](README.md).
 
-This Phase 1A change set is the `nba_library/` package and these two documents. The research pack the library reads (`knowledge/`, `scenarios/`, `standards/`, `taste/`, `what_if_app/`, and related untracked files) was already in the working tree and is not added to git by this handoff.
+This Phase 1A change set is the `nba_library/` package and its documents. The research pack the library reads (`knowledge/`, `scenarios/`, `standards/`, `taste/`, `what_if_app/`, and related untracked files) was already in the working tree and is not added to git by this handoff.
+
+A clean Git checkout builds a partial index from the committed pack. Private recovery is documented in [RECOVERY.md](RECOVERY.md). Closeout results are at the end of this handoff.
 
 ## What was built
 
@@ -208,3 +210,13 @@ Add sourced files in place, or drop a recovered statistics file and sidecar into
 
 **What should Phase 1B build upon?**  
 This library, its provenance rules, and the statistics import path. Phase 1B should fill real missing records and resolve flagged conflicts, not treat the current collection as complete history.
+
+## Closeout
+
+The committed `1b87d33` build failed because it imported untracked private code. Optional packs are now skipped when absent. A proposed Git snapshot was built twice in a blank directory with a clean home: 1,008 records, 160 flags, 14 picks, 150 standings rows, fingerprint `f0bd543c270937e061ad5c6ed57630d8fd9032647ff97c5112fa100a697a006b`. The second build was a no-op.
+
+That clean index can answer pick 12 and its sources, a Haliburton lookup, and the provisional 2020-21 Golden State standing. It reports missing finance, cases, taste notes, picks 15–60, and historical statistics. It cannot answer the private 60-pick draft, saved cases, contracts, or taste notes.
+
+The original collection was copied to a private safety directory outside Git before restore tests. That local copy is not an off-device backup. An isolated restore matched the original file hash, 1,563 records, 184 flags, revision 6, and 100 prior versions. A cold rebuild matched the active fingerprint and had revision 1 with no versions. After restore, another rebuild stayed `unchanged` and kept the 100 versions. The fingerprint excludes `versions`. Restore now verifies every backed-up file, requires a new or empty destination even if `--replace` is supplied, and publishes only after the staged database and import tree match the backup. A separate on-device recovery package holds the collection and the inputs needed beyond Git. That package currently has 186 manifest entries for 182 distinct paths. Git alone is partial. The private package needs a separate off-device copy. Machine-specific package locations stay out of Git.
+
+Closeout library tests: 38 run on this private tree and on the restored checkout; 22 passed and 16 skipped on the clean snapshot. `test_library.py` needs the private research pack. The coverage-loss guard that removes the private 60-pick file also needs that file. The 2,730-scenario export audit passed and the export was left unchanged. The Team Intelligence URL freshness check still fails on the 2026-08-11 audit date; dates were not changed.

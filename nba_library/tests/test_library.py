@@ -1,4 +1,4 @@
-"""Integration checks against the live, uncommitted research pack, never the live DB."""
+"""Private-pack integration checks. These need the uncommitted research files."""
 
 import io
 import json
@@ -14,11 +14,13 @@ from nba_library.__main__ import main
 from nba_library.build import DATABASE, ROOT, build, open_library
 from nba_library.investigations import BANE, HALI, MITCHELL, SUBJECTS
 from nba_library.judgment import RAW, TASTE
+from nba_library.optional import private_pack
 from nba_library.store import file_hash
-from tools.cap_calculator import transaction_comparison
-from what_if_app.cases import Catalog
+
+PRIVATE = private_pack(ROOT)
 
 
+@unittest.skipUnless(PRIVATE, "Private research pack is not in this checkout")
 class LibraryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -156,6 +158,7 @@ class LibraryTests(unittest.TestCase):
         self.assertTrue(any("Top-two" in r["terms"] for r in row["movements"]))
         self.assertEqual("2025-26", self.record("trade_hit:bane-2025:desmond-bane")["season"])
         result = self.record("comparison:bane-2025:MEM")
+        from tools.cap_calculator import transaction_comparison
         raw = json.loads((ROOT / "knowledge/transactions/step5-cap-events.json").read_text())
         self.assertEqual(transaction_comparison(raw["bane-2025"], "MEM"), result["payload"])
         self.assertEqual(("derived", "listed_contracts_not_legality"), (result["layer"], result["tier"]))
@@ -176,6 +179,7 @@ class LibraryTests(unittest.TestCase):
         self.assertTrue(any("2026-07-06" in r["detail"] for r in queries.gaps(self.db, "conflict", "PHI")))
 
     def test_saved_investigations_keep_approval_and_source_documents(self):
+        from what_if_app.cases import Catalog
         catalog = Catalog()
         for slug in SUBJECTS:
             saved = catalog.load(slug)

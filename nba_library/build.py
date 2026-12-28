@@ -85,6 +85,11 @@ def fingerprint(db):
     return h.hexdigest()
 
 
+def coverage_counts(db):
+    return {kind: db.execute("SELECT count(*) FROM records WHERE kind=?", (kind,)).fetchone()[0]
+            for kind in ("pick", "standing", "case", "transaction", "contract", "payroll")}
+
+
 def preserve_versions(old, new, revision, allow_removals):
     def inputs(db):
         return {row[0] for row in db.execute("SELECT path FROM resources WHERE treatment!='excluded'")}
@@ -150,6 +155,12 @@ def build(home=DEFAULT_HOME, *, root=ROOT, starter=None, previous=None, allow_re
                     revision = int(meta["revision"])
                     if meta["fingerprint"] == checksum and fingerprint(old) == checksum:
                         return dict(result, status="unchanged", revision=revision)
+                    lost = {kind: (before, after) for kind, before in coverage_counts(old).items()
+                            if (after := coverage_counts(db)[kind]) < before}
+                    if lost and not allow_removals:
+                        detail = ", ".join(f"{kind} {before}->{after}" for kind, (before, after) in lost.items())
+                        raise ValueError("Unexpected loss of existing coverage (restore the missing inputs "
+                                         "or use --allow-removals): " + detail)
                     changes = preserve_versions(old, db, revision, allow_removals)
                     if changes:
                         result["changed_recipes"] = changes

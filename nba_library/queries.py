@@ -202,6 +202,7 @@ def coverage(db):
         "transactions": count("records WHERE kind='transaction'"),
         "named_movements": count("movements"),
         "route_assessments": count("routes"),
+        "picks": count("records WHERE kind='pick'"),
         "standings": count("records WHERE kind='standing'"),
         "reviewed_standings": count("records WHERE kind='standing' AND status='reviewed'"),
         "distinct_external_rows": db.execute("SELECT count(DISTINCT grain) FROM observations WHERE value IS NOT NULL").fetchone()[0],

@@ -3,6 +3,7 @@
 import re
 
 from .investigations import document
+from .optional import HEROES, TASTE as TASTE_PATH, present
 from .redraft import TI
 from .store import digest
 
@@ -17,6 +18,9 @@ NOTES = [(7, 7), (13, 13), (17, 17), (21, 21), (26, 26), (30, 30),
 
 
 def taste(s):
+    if not present(s.root, TASTE_PATH):
+        s.issue("missing_resource", None, "Taste notes not present: " + TASTE_PATH)
+        return
     text = s.text(TASTE, "Mixed AI proposals and personal annotations")
     doc = document(s, TASTE, "editorial", "mixed_draft", text=text)
     if digest(text) != ANNOTATED_DRAFT:
@@ -93,12 +97,15 @@ def calibration(s):
 
 
 def evaluations(s):
-    path = "evals/golden/redraft-heroes.json"
-    golden = s.json(path, "Frozen deterministic front pages")
-    for i, row in enumerate(golden["cases"]):
-        s.add("hero", row["id"], row["id"], "alternate", "frozen_example", row, path, f"/cases/{i}",
-              author="deterministic_mock_v1", tier="model_output", period=golden["captured_on"],
-              entities=[s.player(pid) for pid in row["picks"]])
+    path = HEROES
+    if present(s.root, path):
+        golden = s.json(path, "Frozen deterministic front pages")
+        for i, row in enumerate(golden["cases"]):
+            s.add("hero", row["id"], row["id"], "alternate", "frozen_example", row, path, f"/cases/{i}",
+                  author="deterministic_mock_v1", tier="model_output", period=golden["captured_on"],
+                  entities=[s.player(pid) for pid in row["picks"]])
+    else:
+        s.issue("missing_resource", None, "Frozen Redraft heroes not present: " + path)
     path = "data/generated/redraft2020/lead-story-calibration-labels.json"
     report = s.json(path, "Unique provisional editorial labels, not a generated fact source")
     sample = report["source_report"]

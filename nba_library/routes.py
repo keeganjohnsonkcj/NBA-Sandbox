@@ -25,9 +25,17 @@ def transfers(s, rid, legs):
         s.move(rid, asset, s.team(sender), s.team(recipient), terms[0] if terms else "")
 
 
+def present_record(s, rid):
+    return bool(s.db.execute("SELECT 1 FROM records WHERE id=?", (rid,)).fetchone())
+
+
 def route(s, earlier, later, via, relation, explanation, evidence, *, converted_to=None):
     """Only manually identified exact legs. A contextual link has no blocking semantics."""
     first, second = "transaction:" + earlier, "transaction:" + later
+    if not present_record(s, first) or not present_record(s, second) or (evidence and not present_record(s, evidence)):
+        s.issue("missing_resource", None,
+                f"Route {earlier} → {later} skipped; a required transaction or evidence record is not indexed.")
+        return
     asset = asset_id(s, via)
     if relation == "hard_asset_dependency":
         outgoing = asset_id(s, converted_to) if converted_to else asset
@@ -58,6 +66,10 @@ class Ledger:
                   row["path"], row["loc"], period=period or row["date"], season=season,
                   tier="recorded_exchange" if legs else "recorded_action", entities=parties,
                   cutoff=row["cutoff"], transform="curated from historical column")
+        elif not present_record(s, rid):
+            s.issue("missing_resource", None,
+                    f"{key}: finance transaction not indexed; ledger route skipped.")
+            return None
         else:  # same transaction as a financial event, not a second transaction
             s.origin(rid, row["path"], row["loc"], "additional dated account")
         refs = [(url, label) for url, label in row["refs"] if not labels or label in labels]
@@ -101,7 +113,8 @@ def sacramento(s, rows):
     tx("walsh-jones-2023", "rights to Jordan Walsh", "Sacramento trades Walsh rights for Colby Jones", [
         ("SAC", "BOS", "rights:jordan-walsh", "No. 38 from Indiana"),
         ("BOS", "SAC", "rights:colby-jones")])
-    s.mention("transaction:walsh-jones-2023", [asset_id(s, "pick:IND-2023-second")], "conveyed_as_rights")
+    if present_record(s, "transaction:walsh-jones-2023"):
+        s.mention("transaction:walsh-jones-2023", [asset_id(s, "pick:IND-2023-second")], "conveyed_as_rights")
     route(s, root, "walsh-jones-2023", "pick:IND-2023-second", "conditional_hard_dependency",
           "The actual pick became Walsh’s rights. No alternate slot is fixed.", "branch_read:haliburton:june-2023")
     tx("siakam-2024", "Indiana acquired Pascal Siakam", None)
@@ -129,8 +142,10 @@ def sacramento(s, rows):
         ("ATL", "NOP", "rights:derik-queen", "No. 13 via Sacramento"),
         ("NOP", "ATL", "rights:asa-newell", "No. 23"),
         ("NOP", "ATL", "pick:NOP-leg-2026-first")])
-    s.mention("transaction:queen-newell-2025", [asset_id(s, "pick:SAC-conditional-first-2022")], "conveyed_as_rights")
-    s.link("transaction:queen-newell-2025", "ledger:haliburton:may-12-2025", "actual_conveyance")
+    if present_record(s, "transaction:queen-newell-2025"):
+        s.mention("transaction:queen-newell-2025", [asset_id(s, "pick:SAC-conditional-first-2022")], "conveyed_as_rights")
+        if present_record(s, "ledger:haliburton:may-12-2025"):
+            s.link("transaction:queen-newell-2025", "ledger:haliburton:may-12-2025", "actual_conveyance")
     route(s, "huerter-2022", "queen-newell-2025", "pick:SAC-conditional-first-2022",
           "conditional_hard_dependency", "The protected first conveyed at No. 13 in reality, not an alternate draft.",
           "branch_read:haliburton:june-25-2025")
@@ -150,6 +165,9 @@ def memphis(s, rows):
                        ("2029-first-round-swap", "ORL-2029-swap"),
                        ("orlando-2030-unprotected-first", "ORL-2030-first")):
         record = f"asset_path:{BANE}:{rid}"
+        if not present_record(s, record) or not present_record(s, "transaction:bane-2025"):
+            s.issue("missing_resource", None, "Bane asset path skipped; the finance transaction is not indexed.")
+            continue
         s.mention(record, [asset_id(s, "pick:" + asset)], "consideration")
         s.link(record, "transaction:bane-2025", "asset_evidence")
     evidence = tx("coward-2025", "Memphis gets Cedric Coward", "Portland / Memphis · Coward rights", [
@@ -158,7 +176,8 @@ def memphis(s, rows):
         ("MEM", "POR", "pick:ORL-2028-first"),
         ("MEM", "POR", "pick:ATL-2027-second"), ("MEM", "POR", "pick:SAC-2028-second")],
         labels=["NBA Coward trade"])
-    s.mention("transaction:coward-2025", [asset_id(s, "pick:ORL-2025-16")], "conveyed_as_rights")
+    if present_record(s, "transaction:coward-2025"):
+        s.mention("transaction:coward-2025", [asset_id(s, "pick:ORL-2025-16")], "conveyed_as_rights")
     route(s, "bane-2025", "coward-2025", "pick:ORL-2028-first", "hard_asset_dependency",
           "Memphis included Orlando’s 2028 first in the recorded Coward exchange.", evidence)
     route(s, "bane-2025", "coward-2025", "pick:ORL-2025-16", "hard_asset_dependency",
@@ -170,7 +189,8 @@ def memphis(s, rows):
     result = tx("okorie-lopez-2026", "Memphis then sends Okorie", "Okorie / López rights", [
         ("MEM", "DET", "rights:ebuka-okorie"), ("DET", "MEM", "rights:karim-lopez")],
         labels=["NBA on the two trades"])
-    s.mention("transaction:stirtz-okorie-2026", [asset_id(s, "pick:ORL-2026-entitlement")], "conveyed_as_rights")
+    if present_record(s, "transaction:stirtz-okorie-2026"):
+        s.mention("transaction:stirtz-okorie-2026", [asset_id(s, "pick:ORL-2026-entitlement")], "conveyed_as_rights")
     route(s, "bane-2025", "stirtz-okorie-2026", "pick:ORL-2026-entitlement", "conditional_hard_dependency",
           "The actual entitlement resolved to Phoenix’s No. 16; alternate draft order stays open.", stirtz)
     route(s, "stirtz-okorie-2026", "okorie-lopez-2026", "rights:ebuka-okorie", "hard_asset_dependency",
@@ -191,9 +211,20 @@ def memphis(s, rows):
 
 
 def maxey_and_wiseman(s, rows):
+    if MAXEY in rows:
+        maxey_routes(s, rows)
+    if WISEMAN in rows:
+        wiseman_routes(s, rows)
+
+
+def maxey_routes(s, rows):
     tx = Ledger(s, rows, MAXEY).transaction
     tx("lowry-2021", "Miami received Kyle Lowry", None)
-    s.link("transaction:lowry-2021", "pick:NBA:2020:20", "actual_achiuwa_route_only")
+    if present_record(s, "transaction:lowry-2021") and present_record(s, "pick:NBA:2020:20"):
+        s.link("transaction:lowry-2021", "pick:NBA:2020:20", "actual_achiuwa_route_only")
+    elif present_record(s, "transaction:lowry-2021"):
+        s.issue("missing_resource", "transaction:lowry-2021",
+                "Pick 20 is not indexed; the Achiuwa selection link was skipped.")
     anunoby = tx("anunoby-2023", "Toronto sent OG Anunoby", "Toronto / New York · Anunoby package", [
         ("TOR", "NYK", "og-anunoby"), ("TOR", "NYK", "precious-achiuwa"), ("TOR", "NYK", "malachi-flynn"),
         ("NYK", "TOR", "rj-barrett"), ("NYK", "TOR", "immanuel-quickley"), ("NYK", "TOR", "pick:DET-2024-second")],
@@ -206,6 +237,9 @@ def maxey_and_wiseman(s, rows):
         labels=["Miami trade release", "Charlotte Observer on protection"], season="2023-24")
     route(s, "lowry-2021", "rozier-2024", "kyle-lowry", "conditional_hard_dependency",
           "Miami must hold Lowry and the protected first for this exact deal.", rozier)
+
+
+def wiseman_routes(s, rows):
     tx = Ledger(s, rows, WISEMAN).transaction
     tx("wiseman-detroit-2023", "Golden State sent Wiseman", "Wiseman to Detroit · four-team deal (partial)", [
         ("GSW", "DET", "james-wiseman"), ("POR", "GSW", "gary-payton-ii"),
@@ -251,10 +285,19 @@ def mitchell(s, notes):
 
 
 def ingest(s, rows, notes):
-    sacramento(s, rows)
-    memphis(s, rows)
-    maxey_and_wiseman(s, rows)
-    mitchell(s, notes)
+    if rows:
+        if HALI in rows:
+            sacramento(s, rows)
+        if BANE in rows:
+            memphis(s, rows)
+        if MAXEY in rows or WISEMAN in rows:
+            maxey_and_wiseman(s, rows)
+    else:
+        s.issue("missing_resource", None, "Saved-case ledgers not present; historical routes from those cases were not indexed.")
+    if notes:
+        mitchell(s, notes)
+    else:
+        s.issue("missing_resource", None, "Private Mitchell source note not present; those transactions were not indexed.")
     for key, related in {
         "haliburton-sabonis-2022": ["timeline:ind-hali-acquired-2022", "timeline:sac-hali-sabonis-trade-2022",
                                     "ripple:haliburton-sabonis-trade-2022"],
@@ -263,5 +306,9 @@ def ingest(s, rows, notes):
         "wiseman-detroit-2023": ["timeline:gsw-wiseman-path-fails"],
         "bane-2025": ["ripple:bane-draft-night-routing-2020"],
     }.items():
+        txn = "transaction:" + key
+        if not s.db.execute("SELECT 1 FROM records WHERE id=?", (txn,)).fetchone():
+            continue
         for record in related:
-            s.link(record, "transaction:" + key, "related_account_not_causation")
+            if s.db.execute("SELECT 1 FROM records WHERE id=?", (record,)).fetchone():
+                s.link(record, txn, "related_account_not_causation")

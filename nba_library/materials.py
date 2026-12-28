@@ -6,6 +6,7 @@ from datetime import date
 
 from .investigations import BANE, HALI, MAXEY, WISEMAN, document
 from .judgment import CAL
+from .optional import EXCERPTS, present
 from .routes import asset_id, route, transfers
 from .store import file_hash, parse_json, urls
 
@@ -79,7 +80,10 @@ def project(s):
             s.register(path, reason, treatment="excluded")
             if reason.startswith("No reviewed"):
                 s.issue("adapter", None, path + ": " + reason)
-    earlier_examples(s)
+    if all(present(s.root, path) for path in EXCERPTS):
+        earlier_examples(s)
+    else:
+        s.issue("missing_resource", None, "Corrected historical excerpts not present: " + ", ".join(EXCERPTS))
 
 
 def source_audit(s):
@@ -163,14 +167,21 @@ def companions(s, starter, previous):
                      author="Kylor guide / starter kit")
     else:
         s.issue("missing_resource", None, "Kylor guide and starter kit not present at configured path.")
-    if not (previous / "NBA_PROJECT_CHARTER.md").is_file() or previous.resolve() == s.root.resolve():
+    comparison = [CAL + "/pairwise-preferences-v1.json", "data/players/2020/editorial-event-chains.json",
+                  "data/sources/verification-notes.json", "data/pack-meta.json", "design/product-voice.md"]
+    if previous.resolve() == s.root.resolve() or not (
+            (previous / "NBA_PROJECT_CHARTER.md").is_file()
+            or any((previous / local).is_file() for local in comparison)):
         s.issue("missing_resource", None, "Earlier checkout not available separately.")
         return
     # Only differing interpretation, registry and policy inputs; never a second live pack.
-    for local in [CAL + "/pairwise-preferences-v1.json", "data/players/2020/editorial-event-chains.json",
-                  "data/sources/verification-notes.json", "data/pack-meta.json", "design/product-voice.md"]:
+    for local in comparison:
         file = previous / local
-        if not file.is_file() or file.is_symlink() or file_hash(file) == file_hash(s.root / local):
+        local_file = s.root / local
+        if not local_file.is_file():
+            s.issue("missing_resource", None, "Local comparison file not present: " + local)
+            continue
+        if not file.is_file() or file.is_symlink() or file_hash(file) == file_hash(local_file):
             continue
         path = "@previous/" + local
         if file.suffix == ".md":
@@ -201,7 +212,12 @@ def conflicts(s):
          "Wiseman: July 5 register vs July 4 tracker", "conflict", "transaction:wiseman-indiana-2024",
          ["james-wiseman"]),
     ]:
-        for n, line in enumerate(s.files[path].read_text().splitlines(), 1):
+        if not present(s.root, path):
+            continue
+        if not s.db.execute("SELECT 1 FROM records WHERE id=?", (related,)).fetchone():
+            continue
+        text = s.files[path].read_text() if path in s.files else s.text(path, "Source-difference note")
+        for n, line in enumerate(text.splitlines(), 1):
             if anchor in line:
                 rid = s.add("difference", key, topic, "verification", "reported_difference", line,
                             path, f"L{n}", entities=[s.player(p) for p in people], tier=category)
@@ -213,11 +229,17 @@ def conflicts(s):
             s.issue("adapter", related, "Revisit changed source-difference note: " + path)
     # A timeline anchor is not necessarily the effective transaction date.
     ledger = "ledger:maxey:january-december-2026"
-    text = s.db.execute("SELECT title FROM records WHERE id=?", (ledger,)).fetchone()[0]
+    found = s.db.execute("SELECT title FROM records WHERE id=?", (ledger,)).fetchone()
+    if not found or MAXEY not in s.cases:
+        return
+    text = found[0]
     for key, name, pattern in (("phi-jaylen-brown-2026", "Jaylen Brown", r"Jaylen Brown on July (\d+)"),
                                ("phi-lebron-2026", "LeBron James", r"LeBron James July (\d+)")):
         rid = "timeline:" + key
-        when = s.db.execute("SELECT period FROM records WHERE id=?", (rid,)).fetchone()[0]
+        row = s.db.execute("SELECT period FROM records WHERE id=?", (rid,)).fetchone()
+        if not row:
+            continue
+        when = row[0]
         match = re.search(pattern, text)
         if match and (reported := f"2026-07-{int(match[1]):02}") != when:
             s.link(rid, ledger, "different_date")
@@ -238,9 +260,16 @@ def connect(s):
         SELECT record, 'verification:data/teams/intelligence/', 'field_policy_only'
         FROM origins WHERE path LIKE 'data/teams/intelligence/teams/%'
     """)
-    s.link("pick:NBA:2020:14", "document:data/reality/2020/sources.md", "conveyance_review")
-    s.link("verification:data/drafts/2020/picks.json", "document:data/drafts/README.md", "status_disagreement")
-    s.link("verification:data/drafts/2020/picks.json", "document:data/drafts/2020/meta.md", "slot_review")
+    def linked(left, right, relation):
+        if all(s.db.execute("SELECT 1 FROM records WHERE id=?", (key,)).fetchone() for key in (left, right)):
+            s.link(left, right, relation)
+        else:
+            s.issue("missing_resource", None, f"Link skipped; missing {left} or {right}.")
+
+    if s.db.execute("SELECT 1 FROM records WHERE id=?", ("pick:NBA:2020:14",)).fetchone():
+        linked("pick:NBA:2020:14", "document:data/reality/2020/sources.md", "conveyance_review")
+    linked("verification:data/drafts/2020/picks.json", "document:data/drafts/README.md", "status_disagreement")
+    linked("verification:data/drafts/2020/picks.json", "document:data/drafts/2020/meta.md", "slot_review")
     # A trade title rarely names every asset. Make its recorded legs searchable too.
     for (txn,) in s.db.execute("SELECT id FROM records WHERE kind='transaction'"):
         names = [r[0] for r in s.db.execute("""
@@ -274,8 +303,13 @@ def connect(s):
             s.mention(rid, [player], "text_mention_only")
     for rid, num in [("haliburton:nov-18-2020", 12), ("maxey:october-november-2020", 20),
                      ("maxey:october-november-2020", 21), ("wiseman:nov-18-2020", 2)]:
-        s.link("ledger:" + rid, f"pick:NBA:2020:{num}", "selection_reference")
+        ledger, pick = "ledger:" + rid, f"pick:NBA:2020:{num}"
+        if all(s.db.execute("SELECT 1 FROM records WHERE id=?", (key,)).fetchone() for key in (ledger, pick)):
+            s.link(ledger, pick, "selection_reference")
     for key, anchor in (("huerter-2022", "2022-07-06"), ("fox-lavine-2025", "2025-02-03"),
                         ("hield-phi-2024", "2024-02-08")):
+        txn = "transaction:" + key
+        if not s.db.execute("SELECT 1 FROM records WHERE id=?", (txn,)).fetchone():
+            continue
         for (rid,) in s.db.execute("SELECT id FROM records WHERE kind='cap_need' AND period=?", (anchor,)):
-            s.link(rid, "transaction:" + key, "dated_financial_requirements")
+            s.link(rid, txn, "dated_financial_requirements")

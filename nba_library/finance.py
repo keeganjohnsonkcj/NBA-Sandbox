@@ -3,8 +3,7 @@
 import re
 from datetime import date
 
-from tools import cap_calculator as calc
-
+from .optional import FINANCE, skip
 from .store import digest, encode
 
 RULES = "knowledge/cap-rules/season-thresholds.json"
@@ -22,6 +21,7 @@ TITLES = {
 
 
 def payrolls(s, limits):
+    calc = s.calc
     seen = {}
     for path in BOOKS:
         for i, book in enumerate(s.json(path, "Payroll snapshots, not transaction-date books")):
@@ -52,6 +52,7 @@ def payrolls(s, limits):
 
 
 def transactions(s):
+    calc = s.calc
     for path in EVENTS:
         for key, row in s.json(path, "Trade participants and reported contract amounts").items():
             calc.require_sources(row)
@@ -99,6 +100,11 @@ def transactions(s):
 
 
 def ingest(s):
+    if skip(s, "Finance pack", FINANCE):
+        return
+    from tools import cap_calculator as calc
+
+    s.calc = calc
     s.register(CALCULATOR, "Existing calculator; transformation, not an independent source")
     s.register(CONTRACTS, "Contract schedules including alternate accounting bases")
     s.register(RULES, "League lines by season and applicable rule")
@@ -122,6 +128,13 @@ def ingest(s):
             s.issue("missing_input", rid, "Unrecorded cap hit or option exercise date; not zero.")
     payrolls(s, limits)
     transactions(s)
+    if CASE_INPUT not in s.files and not (s.root / CASE_INPUT).is_file():
+        s.issue("missing_resource", None, "Haliburton cap-input plan not present: " + CASE_INPUT)
+        return
+    if "haliburton-never-traded" not in s.cases:
+        s.issue("missing_resource", None, "Haliburton case missing; cap-input plan not attached.")
+        return
+    calc = s.calc
     plan = s.json(CASE_INPUT, "Unresolved financial prerequisites in the Haliburton branch")
     case = s.cases["haliburton-never-traded"]
     for i, move in enumerate(plan["later_moves"]):

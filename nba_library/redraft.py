@@ -3,6 +3,7 @@
 import re
 from collections import defaultdict
 
+from .optional import BEYOND_DRAFT, present
 from .store import TEAMS, encode
 
 TI = "data/teams/intelligence"
@@ -64,17 +65,26 @@ def franchises(s):
 
 def draft(s):
     rows = defaultdict(list)
-    for path in ("data/reality/2020/actual-draft.json", "data/reality/2020/reality-beyond-rewrite.json"):
+    sources = ["data/reality/2020/actual-draft.json"]
+    if present(s.root, BEYOND_DRAFT):
+        sources.append(BEYOND_DRAFT)
+    else:
+        s.issue("missing_resource", None,
+                "Committed baseline has actual selections 1–14 only. "
+                "Picks 15–60 need data/reality/2020/reality-beyond-rewrite.json.")
+    for path in sources:
         data = s.json(path, "Draft-night selections, not eventual rights destinations")
         for i, pick in enumerate(data["picks"]):
             rows[pick["pick_number"]].append((path, i, pick, access_date(data) or access_date(pick)))
-    if set(rows) != set(range(1, 61)):
-        raise ValueError("Incomplete 2020 draft: expected selections 1 through 60")
+    expected = set(range(1, 61)) if BEYOND_DRAFT in sources else set(range(1, 15))
+    if set(rows) != expected:
+        raise ValueError("Incomplete 2020 draft: expected selections "
+                         + ("1 through 60" if expected == set(range(1, 61)) else "1 through 14"))
     for number, group in sorted(rows.items()):
         candidates = {(p["player_id"], p.get("selection_team_id", p.get("team_id")))
                       for _, _, p, _ in group}
         status = "conflict" if len(candidates) > 1 else "reviewed" if all(
-            p["verified"] and s.datasets[path]["verified"] for path, _, p, _ in group) else "unverified"
+            p["verified"] and s.datasets.get(path, {}).get("verified") for path, _, p, _ in group) else "unverified"
         claims = []
         entities = []
         for path, _, p, _ in group:
@@ -92,7 +102,7 @@ def draft(s):
                     entities=entities, transform="reconcile by league, draft year and pick")
         for path, i, p, retrieved in group:
             s.origin(rid, path, f"/picks/{i}", "additional selection record")
-            for sid in p.get("source_ids", s.datasets[path]["source_ids"]):
+            for sid in p.get("source_ids", s.datasets.get(path, {}).get("source_ids", [])):
                 s.cite(rid, sid, retrieved=retrieved)
         if status == "conflict":
             s.issue("conflict", rid, "Selection records disagree. No single player/team chosen.")
@@ -101,15 +111,22 @@ def draft(s):
     data = s.json(path, "Slot ownership; product flags are not basketball evidence")
     for i, slot in enumerate(data["picks"]):
         number = slot["pick_number"]
+        if number not in rows:
+            s.issue("coverage", None, f"Slot {number} has no indexed selection record.")
+            continue
         rid = f"pick:NBA:2020:{number}"
         s.origin(rid, path, f"/picks/{i}", "slot holder only; not a conveyance or player source")
         for sid in s.datasets[path]["source_ids"]:
             s.cite(rid, sid, retrieved=access_date(data), role="slot_holder")
-        if slot["team_id"] != rows[number][0][2]["team_id"]:
+        selected = rows[number][0][2]
+        if slot["team_id"] != selected.get("team_id", selected.get("selection_team_id")):
             s.issue("conflict", rid, "Slot holder differs from draft-night selection: " + slot["team_id"])
         if "PLACEHOLDER" in slot.get("pick_origin_note", ""):
             s.issue("unverified", rid, slot["pick_origin_note"])
-    if "pending human verification" in (s.root / "data/drafts/README.md").read_text():
+    readme = s.root / "data/drafts/README.md"
+    if not readme.is_file():
+        s.issue("missing_resource", None, "Draft README not present: data/drafts/README.md")
+    elif "pending human verification" in readme.read_text():
         s.issue("conflict", "verification:" + path,
                 "Draft README says pending; slot metadata and registry describe reviewed holders.")
     return rows
@@ -153,6 +170,9 @@ def standings(s):
     path = "data/standings/thresholds.json"
     for i, row in enumerate(s.json(path, "Derived Redraft seeding bands")["seasons"]):
         season = row["season_id"]
+        if season not in reviewed:
+            s.issue("missing_resource", None, f"Standings season not present: data/standings/{season}.json")
+            continue
         s.add("seed_lines", season, f"{season} seed bands", "derived",
               "reviewed_input" if reviewed[season] else "provisional_input",
               row, path, f"/seasons/{i}", season=season, author="Redraft Lab")
@@ -171,14 +191,18 @@ def profiles(s, picks):
                     entities=[player, team], period="2020 draft", season="2020-21",
                     tier="identity", sources=board["identity_source_ids"], retrieved=access_date(row),
                     transform="board identity only; see registry for reviewed field subset")
-        s.link(rid, f"pick:NBA:2020:{number}", "selection_reference")
+        pick = f"pick:NBA:2020:{number}"
+        if s.db.execute("SELECT 1 FROM records WHERE id=?", (pick,)).fetchone():
+            s.link(rid, pick, "selection_reference")
+            if not any(p["player_id"] == key and p.get("team_id", p.get("selection_team_id")) ==
+                       row["original_team_id"] for _, _, p, _ in picks[number]):
+                s.issue("conflict", rid, "Curated identity differs from selection records.")
+        else:
+            s.issue("coverage", rid, f"No indexed selection for board pick {number}.")
         if "position" not in identity:
             s.add("position", key, f"{name} · {row['position']}", "research", "board_label",
                   row["position"], path, where + "/position", entities=[player], period="2020 board",
                   transform="board fact_fields, outside registry verified_fields")
-        if not any(p["player_id"] == key and p.get("team_id", p.get("selection_team_id")) ==
-                   row["original_team_id"] for _, _, p, _ in picks[number]):
-            s.issue("conflict", rid, "Curated identity differs from selection records.")
         for field, frame in (("pre_draft_profile", "reconstructed pre-draft view"),
                              ("real_world_outcome_summary", "retrospective through 2022-23"),
                              ("archetype_tags", "curated role assessment")):

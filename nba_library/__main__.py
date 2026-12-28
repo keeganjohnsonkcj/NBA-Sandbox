@@ -9,6 +9,7 @@ from pathlib import Path
 
 from . import queries
 from .build import DATABASE, DEFAULT_HOME, build, open_library
+from .recover import backup, install_inputs, inventory, package, restore, verify_package
 
 
 def parser():
@@ -49,6 +50,23 @@ def parser():
     g.add_argument("--entity")
     r = action("resources", "Input register including exclusions and file hashes")
     r.add_argument("treatment", choices=("included", "reference", "excluded"), nargs="?")
+    action("inventory", "List Git, private, external and collection state")
+    bkp = action("backup", "Copy the private collection and import recipes to a new directory")
+    bkp.add_argument("--out", type=Path, required=True, help="New backup directory; must not already exist")
+    rst = action("restore", "Restore a backup into the private home after integrity checks")
+    rst.add_argument("--from", dest="source", type=Path, required=True, help="Backup directory")
+    rst.add_argument("--replace", action="store_true",
+                     help="Accepted for older commands; restore still requires a new or empty destination")
+    pkg = action("package", "Write a verified local recovery package outside Git")
+    pkg.add_argument("--out", type=Path, required=True, help="New package directory; must not already exist")
+    pkg.add_argument("--starter", type=Path, help="Root containing AGENTIFY-GUIDE.md and starter-kit")
+    pkg.add_argument("--previous", type=Path, help="Earlier NBA Sandbox checkout")
+    ver = action("verify-package", "Check a recovery package without restoring it")
+    ver.add_argument("--from", dest="source", type=Path, required=True, help="Recovery package directory")
+    inst = action("install-inputs", "Copy verified recovery inputs into a checkout without running them")
+    inst.add_argument("--from", dest="source", type=Path, required=True, help="Recovery package directory")
+    inst.add_argument("--root", type=Path, required=True, help="Checkout that should receive the copied inputs")
+    inst.add_argument("--replace", action="store_true", help="Overwrite differing checkout files after confirmation")
     return p
 
 
@@ -58,6 +76,20 @@ def run(opts):
     args.pop("json")
     if action == "build":
         return build(home, **args)
+    if action == "inventory":
+        return inventory(home)
+    if action == "backup":
+        return backup(opts.out, home)
+    if action == "restore":
+        return restore(opts.source, home, opts.replace)
+    if action == "package":
+        return package(opts.out, home, starter=opts.starter, previous=opts.previous)
+    if action == "verify-package":
+        manifest = verify_package(opts.source)
+        return {"files": len(manifest["files"]), "records": manifest["collection"]["records"],
+                "versions": manifest["versions"]["count"], "note": manifest["note"]}
+    if action == "install-inputs":
+        return install_inputs(opts.source, opts.root, opts.replace)
     with closing(open_library(home / DATABASE)) as db:
         if action in ("about", "search"):
             if opts.limit < 1 or opts.offset < 0:

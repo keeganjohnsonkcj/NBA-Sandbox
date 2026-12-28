@@ -2,8 +2,7 @@
 
 import re
 
-from what_if_app.cases import Catalog
-
+from .optional import CASE_CODE, CASES, MITCHELL as MITCHELL_FILES, SCENARIOS, skip
 from .store import clean_key, digest, urls
 
 
@@ -176,10 +175,18 @@ def cap_questions(s, slug, text, path, cutoff):
 
 
 def saved_cases(s):
+    if skip(s, "Saved what-if cases", CASE_CODE + (CASES, SCENARIOS)):
+        return None
+    from what_if_app.cases import Catalog
+
     s.register(CATALOG, "Saved case presentations and approval digests")
     catalog = Catalog(s.root / CATALOG, s.root / "scenarios")
     for i, (slug, card) in enumerate(catalog.records.items()):
-        data = catalog.load(slug)
+        try:
+            data = catalog.load(slug)
+        except (FileNotFoundError, OSError, ValueError) as error:
+            s.issue("missing_resource", None, f"Saved case {slug} not loaded: {error}")
+            continue
         docs = data["documents"]
         cutoff = "2026-12-11" if "December 11, 2026" in docs["research"] else None
         status = data["status"]
@@ -216,7 +223,11 @@ def saved_cases(s):
 
 def extract(s, catalog):
     result = {}
+    if catalog is None:
+        return result
     for slug in SUBJECTS:
+        if slug not in s.cases:
+            continue
         data = catalog.load(slug)["documents"]
         cutoff = "2026-12-11" if "December 11, 2026" in data["research"] else None
         base = f"scenarios/{slug}/"
@@ -226,6 +237,8 @@ def extract(s, catalog):
 
 
 def prototype(s):
+    if skip(s, "Private Mitchell prototype", MITCHELL_FILES):
+        return None
     case = s.cases[MITCHELL] = s.entity("case", MITCHELL, "Denver keeps Mitchell’s rights")
     entities = [case, s.team("DEN"), s.team("UTA"), s.player("donovan-mitchell")]
     text = s.text(PROTOTYPE, "Private Trade Timeline; selected labeled passages only")

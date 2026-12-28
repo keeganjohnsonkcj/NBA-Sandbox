@@ -4,6 +4,8 @@ This package is a private, rebuildable index of basketball material already on d
 
 The live collection is `nba_library/local/collection.sqlite3`. That file is gitignored. Rebuild it from the working tree.
 
+A clean Git checkout can build from the committed Redraft pack: 14 actual 2020 selections and five standings seasons. Private research, finance files, saved cases, taste notes, and the full 60-pick draft file are optional. If they are missing, the build records that gap instead of failing. If they later disappear from an existing richer index, the rebuild refuses to replace that index unless `--allow-removals` is given.
+
 ## Build
 
 From the repository root, with Python 3.9+ and the standard library only:
@@ -59,6 +61,12 @@ python3 -B -m unittest discover -s nba_library/tests -v
 ```
 
 These tests build disposable indexes. They do not write the live collection.
+
+`test_public.py`, `test_stats.py`, and `test_recover.py` run on a clean checkout. `test_library.py` needs the private research pack and skips when those files are absent.
+
+## Backup and restore
+
+See [RECOVERY.md](RECOVERY.md). A local restore test or recovery package is not an off-device backup.
 
 ## What this collection is not
 

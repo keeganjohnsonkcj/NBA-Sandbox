@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 
 from nba_library import queries
 from nba_library.build import DATABASE, ROOT, build, open_library
+from nba_library.optional import present
 from nba_library.store import file_hash
 
 
@@ -59,7 +60,8 @@ class StatisticalImports(unittest.TestCase):
         with closing(open_library(self.dbfile)) as db:
             cov = queries.coverage(db)["counts"]
             self.assertEqual((30, 60), (cov["distinct_external_rows"], cov["external_numeric_observations"]))
-            self.assertEqual(162, cov["quantitative_team_seasons"])
+            expected_team_seasons = 162 if present(ROOT, "knowledge/contracts/team-payrolls.json") else 150
+            self.assertEqual(expected_team_seasons, cov["quantitative_team_seasons"])
             standing = queries.show(db, "standing:NBA:2020-21:sacramento-kings")
             self.assertEqual("provisional", standing["status"])
             self.assertEqual(2, sum(r["relation"] == "also_reported_not_verification" for r in standing["links"]))
